@@ -31,6 +31,11 @@ packages = ["src/mediatrack_api"]
 [tool.ruff]
 line-length = 100
 target-version = "py312"
+# Our code lives in src/; this keeps first-party import grouping correct and
+# stops the top-level alembic/ dir from being misread as a local package.
+src = ["src"]
+# Generated Alembic revisions follow the tool's template, not our style.
+extend-exclude = ["alembic/versions"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
