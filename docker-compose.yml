@@ -1,0 +1,25 @@
+# Local development stack.
+# Credentials here are dev-only defaults — never used in production.
+services:
+  db:
+    image: pgvector/pgvector:pg18
+    environment:
+      POSTGRES_USER: mediatrack
+      POSTGRES_PASSWORD: mediatrack
+      POSTGRES_DB: mediatrack
+    ports:
+      # Host 5432 is often already taken locally; map a free host port.
+      # The API connects on localhost:5434; the container still listens on 5432.
+      - "5434:5432"
+    volumes:
+      # PostgreSQL 18 stores data under /var/lib/postgresql/18/docker;
+      # mount the parent so the named volume persists across restarts.
+      - pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U mediatrack -d mediatrack"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+volumes:
+  pgdata:
