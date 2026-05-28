@@ -1,0 +1,20 @@
+# MediTrack — data exploration environment (tmp/, untracked)
+#
+# Intent, not a lockfile: each lower bound is the minimum version with the feature
+# we actually use — nothing here is pinned to "whatever installed today". Exact
+# versions are resolved at install time. NOT the app runtime (see apps/api/pyproject.toml).
+#
+# Recreate with:
+#   uv venv --python 3.12 tmp/.venv
+#   uv pip install --python tmp/.venv/bin/python -r tmp/requirements.txt
+
+# Data wrangling
+polars>=1.0      # lazy scan_parquet API, unpivot, replace_strict — all landed in 1.0
+lxml>=5.0        # xpath() string()/boolean() extraction (5.x is the current major)
+pypdf>=4.0       # modern PdfReader API
+requests>=2.31   # includes the CVE-2023-32681 fix
+tqdm>=4.66       # progress bars for long downloads
+
+# Notebooks
+ipykernel>=6.0   # kernel so the IDE / Jupyter can run explore_npl.ipynb
+jupyterlab>=4.0  # interactive notebook UI (also provides nbconvert)
