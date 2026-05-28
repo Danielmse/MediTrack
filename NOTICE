@@ -1,0 +1,27 @@
+MediTrack
+Copyright 2026 Daniel Maturana
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+================================================================================
+Data
+================================================================================
+This project uses the Nationellt produktregister för läkemedel (NPL),
+© Läkemedelsverket (Swedish Medical Products Agency), licensed under
+Creative Commons Attribution 4.0 International (CC BY 4.0).
+
+  Source:  https://www.lakemedelsverket.se/sv/e-tjanster-och-hjalpmedel/substans-och-produktregister/npl
+  Terms:   https://www.lakemedelsverket.se/sv/om-webbplatsen/oppna-data#om-lakemedelsverkets-oppna-data
+  License: https://www.lakemedelsverket.se/contentassets/67596daa863c4fd3a5a55b398771ef2b/creativecommons-erkannande-4.0.pdf
+
+The data is parsed and aggregated for analysis; the raw NPL dataset is not
+redistributed in this repository.
+
+================================================================================
+Third-party dependencies
+================================================================================
+This project's Apache-2.0 license does not extend to its dependencies. Every
+dependency — direct or transitive — remains under its own license, owned by its
+respective authors. They are declared and used (not vendored or redistributed
+here), and their license and copyright notices are left intact. Their licensing
+is the authors' to set; ours says nothing about them.

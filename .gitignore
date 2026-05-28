@@ -216,3 +216,10 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Untracked planning and temporary files
+tmp/
+
+# Raw source datasets (large, license-bound) — placed locally, never committed.
+# See notebooks/README.md for what goes here.
+raw_data/**
