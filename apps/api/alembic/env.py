@@ -6,6 +6,7 @@ from sqlalchemy import pool
 from sqlalchemy.engine import Connection
 from sqlalchemy.ext.asyncio import async_engine_from_config
 
+from mediatrack_api import models  # noqa: F401  -- registers tables on Base.metadata
 from mediatrack_api.config import settings
 from mediatrack_api.database import Base
 
