@@ -1,0 +1,80 @@
+import asyncio
+from collections.abc import AsyncIterator
+
+import pytest
+import pytest_asyncio
+from httpx import ASGITransport, AsyncClient
+from sqlalchemy import text
+from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
+
+from mediatrack_api.database import Base, get_db_session
+from mediatrack_api.main import app
+from mediatrack_api.models import Medication
+
+# A throwaway database on the dev container — never the dev database itself.
+TEST_DB = "mediatrack_test"
+TEST_URL = f"postgresql+asyncpg://mediatrack:mediatrack@localhost:5434/{TEST_DB}"
+ADMIN_URL = "postgresql+asyncpg://mediatrack:mediatrack@localhost:5434/postgres"
+
+SEED = [
+    {"nplid": "00000000000001", "name": "Alvedon", "atc": "N02BE01", "form": "TABLET",
+     "form_name": "Tablett", "strength": "500 mg", "route": "Oral användning"},
+    {"nplid": "00000000000002", "name": "Aspirin", "atc": "N02BA01", "form": "TABLET",
+     "form_name": "Tablett", "strength": "500 mg", "route": "Oral användning"},
+    {"nplid": "00000000000003", "name": "Furix", "atc": "C03CA01", "form": "TABLET",
+     "form_name": "Tablett", "strength": "40 mg", "route": None},
+    # The pair below differ only by a literal '%': a LIKE wildcard for "5%" would
+    # match both, a literal match only "Glukos 5%". Used to pin wildcard escaping.
+    {"nplid": "00000000000004", "name": "Glukos 5%", "atc": "B05BA03", "form": "SOLINF",
+     "form_name": "Infusionsvätska, lösning", "strength": "50 mg/ml", "route": None},
+    {"nplid": "00000000000005", "name": "Glukos 50 mg/ml", "atc": "B05BA03", "form": "SOLINF",
+     "form_name": "Infusionsvätska, lösning", "strength": "50 mg/ml", "route": None},
+]
+
+
+async def _build_and_seed() -> None:
+    """Create the test database if needed, build the schema, and seed it once."""
+    admin = create_async_engine(ADMIN_URL, isolation_level="AUTOCOMMIT")
+    try:
+        async with admin.connect() as conn:
+            if not await conn.scalar(text("SELECT 1 FROM pg_database WHERE datname = :n"), {"n": TEST_DB}):
+                await conn.execute(text(f'CREATE DATABASE "{TEST_DB}"'))
+    finally:
+        await admin.dispose()
+
+    engine = create_async_engine(TEST_URL)
+    try:
+        async with engine.begin() as conn:
+            await conn.run_sync(Base.metadata.drop_all)  # one clean slate for the whole run
+            await conn.run_sync(Base.metadata.create_all)
+        async with async_sessionmaker(engine, expire_on_commit=False)() as session:
+            session.add_all(Medication(**row) for row in SEED)
+            await session.commit()
+    finally:
+        await engine.dispose()
+
+
+@pytest.fixture(scope="session", autouse=True)
+def seeded_database() -> None:
+    """Build and seed the throwaway test database once for the suite. The tests are
+    read-only, so a single shared seed is correct, simple, and fast."""
+    asyncio.run(_build_and_seed())
+
+
+@pytest_asyncio.fixture
+async def client() -> AsyncIterator[AsyncClient]:
+    """An HTTP client bound to the app, reading the seeded test database."""
+    engine = create_async_engine(TEST_URL)
+    sessions = async_sessionmaker(engine, expire_on_commit=False)
+
+    async def override() -> AsyncIterator[AsyncSession]:
+        async with sessions() as session:
+            yield session
+
+    app.dependency_overrides[get_db_session] = override
+    transport = ASGITransport(app=app)
+    async with AsyncClient(transport=transport, base_url="http://test") as http_client:
+        yield http_client
+
+    app.dependency_overrides.clear()
+    await engine.dispose()
