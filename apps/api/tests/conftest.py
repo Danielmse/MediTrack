@@ -1,5 +1,6 @@
 import asyncio
 from collections.abc import AsyncIterator
+from datetime import date, timedelta
 
 import pytest
 import pytest_asyncio
@@ -9,7 +10,7 @@ from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_asyn
 
 from mediatrack_api.database import Base, get_db_session
 from mediatrack_api.main import app
-from mediatrack_api.models import Medication
+from mediatrack_api.models import Medication, Package
 
 # A throwaway database on the dev container — never the dev database itself.
 TEST_DB = "mediatrack_test"
@@ -31,6 +32,21 @@ SEED = [
      "form_name": "Infusionsvätska, lösning", "strength": "50 mg/ml", "route": None},
 ]
 
+# Alvedon owns one of each status; Aspirin one active; Furix none. Dates are relative
+# to today so the time-dependent status stays correct whenever the suite runs.
+_PAST = date.today() - timedelta(days=30)
+_FUTURE = date.today() + timedelta(days=30)
+PACKAGES = [
+    {"nplpackid": "00000000000011", "nplid": "00000000000001",
+     "pack_text": "Blister, 20 tabletter", "withdrawal_date": None},          # active
+    {"nplpackid": "00000000000012", "nplid": "00000000000001",
+     "pack_text": "Burk, 100 tabletter", "withdrawal_date": _PAST},           # withdrawn
+    {"nplpackid": "00000000000013", "nplid": "00000000000001",
+     "pack_text": "Dospåse, 30 st", "withdrawal_date": _FUTURE},              # scheduled
+    {"nplpackid": "00000000000021", "nplid": "00000000000002",
+     "pack_text": "Blister, 10 tabletter", "withdrawal_date": None},          # active
+]
+
 
 async def _build_and_seed() -> None:
     """Create the test database if needed, build the schema, and seed it once."""
@@ -49,6 +65,8 @@ async def _build_and_seed() -> None:
             await conn.run_sync(Base.metadata.create_all)
         async with async_sessionmaker(engine, expire_on_commit=False)() as session:
             session.add_all(Medication(**row) for row in SEED)
+            await session.flush()  # medications before packages, for the foreign key
+            session.add_all(Package(**row) for row in PACKAGES)
             await session.commit()
     finally:
         await engine.dispose()
