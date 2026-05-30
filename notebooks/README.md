@@ -8,6 +8,7 @@ schema and the ADRs, the notebooks themselves stay here as the evidence trail.
 | Notebook | What it does |
 |---|---|
 | `explore_npl.ipynb` | Profiles the Swedish NPL register (product + package level) to decide what the `Medication` model must look like. Ends in a *findings → modeling implications* table. |
+| `explore_packages.ipynb` | Profiles the **package** (orderable `nplpackid`) level column-by-column to refine the `Package` model — in particular how to represent withdrawal/orderability (store the date, derive a 3-state status). |
 
 ## Where to place the data
 
