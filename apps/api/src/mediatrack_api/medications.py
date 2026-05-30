@@ -1,11 +1,12 @@
+from collections.abc import Sequence
 from typing import Annotated
 
 from fastapi import APIRouter, Query
 from sqlalchemy import func, select
 
 from .deps import SessionDep, get_or_404
-from .models import Medication
-from .schemas import MedicationPage, MedicationRead
+from .models import Medication, Package
+from .schemas import MedicationPage, MedicationRead, PackageRead
 
 router = APIRouter(prefix="/medications", tags=["medications"])
 
@@ -40,3 +41,17 @@ async def list_medications(
 async def get_medication(nplid: str, session: SessionDep) -> Medication:
     """Fetch a single medication by its NPL id."""
     return await get_or_404(session, Medication, nplid, "medication not found")
+
+
+@router.get("/{nplid}/packages", response_model=list[PackageRead])
+async def list_medication_packages(
+    nplid: str,
+    session: SessionDep,
+    live: Annotated[bool | None, Query(description="true = orderable, false = withdrawn")] = None,
+) -> Sequence[Package]:
+    """List the packages under a medication. 404 if the medication does not exist."""
+    await get_or_404(session, Medication, nplid, "medication not found")
+    stmt = select(Package).where(Package.nplid == nplid)
+    if live is not None:
+        stmt = stmt.where(Package.orderable if live else ~Package.orderable)
+    return (await session.scalars(stmt.order_by(Package.nplpackid))).all()

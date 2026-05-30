@@ -1,4 +1,8 @@
+from datetime import date
+
 from pydantic import BaseModel, ConfigDict
+
+from .models import PackageStatus
 
 
 class MedicationRead(BaseModel):
@@ -22,3 +26,20 @@ class MedicationPage(BaseModel):
     total: int
     limit: int
     offset: int
+
+
+class PackageRead(BaseModel):
+    """A package (orderable SKU) under a medication, as returned by the API.
+
+    `status` and `orderable` are derived from `withdrawal_date` (a future date means
+    the pack is scheduled for withdrawal but still orderable today).
+    """
+
+    model_config = ConfigDict(from_attributes=True)
+
+    nplpackid: str
+    nplid: str
+    pack_text: str
+    withdrawal_date: date | None
+    status: PackageStatus
+    orderable: bool
