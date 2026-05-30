@@ -15,7 +15,11 @@ This project is a fullstack application that demonstrates:
 
 ## Status
 
-This project is under active development as part of a technical interview process.
+Under active development as part of a technical interview process.
+
+**Implemented** — the backend medication register: async FastAPI + PostgreSQL (18 / pgvector), the `Medication` domain model with Alembic migrations, an idempotent ingest of the NPL dataset (~43.5k products), and a REST API to list, filter, and fetch medications, covered by an async test suite.
+
+**Next** — orderable packages and stock, the ordering workflow, and the frontend.
 
 ## Data Sources & Licenses
 
@@ -36,9 +40,15 @@ MediTrack uses transformed data from **Läkemedelsverkets Nationella produktregi
 
 Full attribution and licensing details are also available in the [NOTICE](NOTICE) file.
 
-## Getting Started (Coming soon)
+## Getting Started
 
-Instructions for running the application locally will be added once the initial implementation is complete.
+The backend lives in [`apps/api/`](apps/api/README.md), which documents running PostgreSQL, applying migrations, loading the register, and starting the API. In short:
+
+```bash
+docker compose up -d db
+cd apps/api && uv sync --extra dev && uv run alembic upgrade head
+uv run fastapi dev src/mediatrack_api/main.py   # http://127.0.0.1:8000/docs
+```
 
 ## License
 
