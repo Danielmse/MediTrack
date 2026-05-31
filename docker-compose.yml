@@ -21,5 +21,17 @@ services:
       timeout: 3s
       retries: 5
 
+  # S3-compatible object store for document blobs (SmPC PDFs). The S3 API is on 8333;
+  # a single static identity guards it (dev-only creds, mirrored in the API settings).
+  seaweedfs:
+    image: chrislusf/seaweedfs:3.80
+    command: "server -s3 -s3.config=/etc/seaweedfs/s3.json -dir=/data"
+    ports:
+      - "8333:8333"  # S3 API
+    volumes:
+      - seaweed_data:/data
+      - ./docker/seaweedfs/s3.json:/etc/seaweedfs/s3.json:ro
+
 volumes:
   pgdata:
+  seaweed_data:

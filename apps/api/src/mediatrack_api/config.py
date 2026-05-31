@@ -8,6 +8,12 @@ class Settings(BaseSettings):
 
     database_url: str = "postgresql+asyncpg://mediatrack:mediatrack@localhost:5434/mediatrack"
 
+    # Object store (SeaweedFS via the S3 API) for document blobs — see docker-compose.
+    s3_endpoint_url: str = "http://localhost:8333"
+    s3_access_key: str = "meditrack"
+    s3_secret_key: str = "meditracksecret"
+    s3_bucket: str = "meditrack-documents"
+
     app_name: str = "MediTrack API"
     debug: bool = False
     api_v1_prefix: str = "/api/v1"
