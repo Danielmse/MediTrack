@@ -13,6 +13,7 @@ dependencies = [
     "alembic>=1.16",
     "boto3>=1.43.19",
     "pypdf>=6.12.2",
+    "pgvector>=0.4.2",
 ]
 
 [project.optional-dependencies]

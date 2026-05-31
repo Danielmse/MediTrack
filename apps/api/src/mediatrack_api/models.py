@@ -1,11 +1,15 @@
 from datetime import date, datetime
 from enum import StrEnum
 
+from pgvector.sqlalchemy import Vector
 from sqlalchemy import ColumnElement, Date, DateTime, ForeignKey, String, Text, case, func, or_
 from sqlalchemy.ext.hybrid import hybrid_property
 from sqlalchemy.orm import Mapped, mapped_column
 
 from .database import Base
+
+# One embedding per medication (the purchasable product), produced by Qwen3-Embedding-0.6B.
+EMBEDDING_DIM = 1024
 
 
 class Medication(Base):
@@ -39,6 +43,10 @@ class Medication(Base):
     substance_mpa_id: Mapped[str | None] = mapped_column(
         String(16), ForeignKey("substances.mpa_id"), index=True
     )
+
+    # One vector per product, composed from its identity, substance, and clinical document
+    # text (Qwen3-Embedding-0.6B, 1024-dim) — for semantic search. Populated after ingest, nullable.
+    embedding: Mapped[list[float] | None] = mapped_column(Vector(EMBEDDING_DIM))
 
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
     updated_at: Mapped[datetime] = mapped_column(

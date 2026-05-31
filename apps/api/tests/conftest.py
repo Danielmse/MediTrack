@@ -128,6 +128,9 @@ async def _build_and_seed() -> None:
     engine = create_async_engine(TEST_URL)
     try:
         async with engine.begin() as conn:
+            # The migrations enable pgvector; create_all does not, so enable it here for
+            # the medications.embedding (vector) column.
+            await conn.execute(text("CREATE EXTENSION IF NOT EXISTS vector"))
             await conn.run_sync(Base.metadata.drop_all)  # one clean slate for the whole run
             await conn.run_sync(Base.metadata.create_all)
         async with async_sessionmaker(engine, expire_on_commit=False)() as session:
