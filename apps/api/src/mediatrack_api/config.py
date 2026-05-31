@@ -14,6 +14,10 @@ class Settings(BaseSettings):
     s3_secret_key: str = "meditracksecret"
     s3_bucket: str = "meditrack-documents"
 
+    # Self-hosted embedding service (Qwen3-Embedding-0.6B) — see docker-compose.
+    embedding_url: str = "http://localhost:8081"
+    embedding_model: str = "Qwen/Qwen3-Embedding-0.6B"
+
     app_name: str = "MediTrack API"
     debug: bool = False
     api_v1_prefix: str = "/api/v1"
