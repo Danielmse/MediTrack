@@ -1,7 +1,7 @@
 from datetime import date, datetime
 from enum import StrEnum
 
-from sqlalchemy import ColumnElement, Date, DateTime, ForeignKey, String, case, func, or_
+from sqlalchemy import ColumnElement, Date, DateTime, ForeignKey, String, Text, case, func, or_
 from sqlalchemy.ext.hybrid import hybrid_property
 from sqlalchemy.orm import Mapped, mapped_column
 
@@ -127,3 +127,50 @@ class Package(Base):
     @classmethod
     def _orderable_expression(cls) -> ColumnElement[bool]:
         return or_(cls.withdrawal_date.is_(None), cls.withdrawal_date > func.current_date())
+
+
+class Document(Base):
+    """A clinical product document — currently the SmPC (produktresumé), the source of
+    indications, dosing, and side effects. One row per *unique* PDF: the same SmPC is
+    reused across product variants, so documents are deduplicated and linked to
+    medications many-to-many through `medication_documents`.
+
+    The PDF itself lives in object storage (`object_key` → SeaweedFS); the row keeps
+    the searchable `text` and metadata. `sha256`, `object_key`, and `text` are filled
+    when the blob is stored, so they are nullable until then. See explore_documents.ipynb.
+    """
+
+    __tablename__ = "documents"
+
+    # A stable id derived from the source link (the fetcher names the file the same way).
+    id: Mapped[str] = mapped_column(String(32), primary_key=True)
+    typ: Mapped[str] = mapped_column(String(8))  # SmPC, PL, EPAR, … (SmPC for now)
+    language: Mapped[str] = mapped_column(String)  # Svensk / Engelsk
+    version_date: Mapped[date | None] = mapped_column(Date)  # approval date; absent for some
+    name: Mapped[str] = mapped_column(String)  # the document's name
+    source_url: Mapped[str] = mapped_column(String)  # the open-data PDF link
+
+    sha256: Mapped[str | None] = mapped_column(String(64))  # content hash, set when stored
+    object_key: Mapped[str | None] = mapped_column(String)  # key into the object store
+    text: Mapped[str | None] = mapped_column(Text)  # extracted clinical text, for search/embedding
+
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), onupdate=func.now()
+    )
+
+
+class MedicationDocument(Base):
+    """The many-to-many link between a medication and a document: one SmPC can serve
+    many product variants, and a medication can carry several (versions/forms)."""
+
+    __tablename__ = "medication_documents"
+
+    nplid: Mapped[str] = mapped_column(
+        String(14), ForeignKey("medications.nplid"), primary_key=True
+    )
+    document_id: Mapped[str] = mapped_column(
+        String(32), ForeignKey("documents.id"), primary_key=True
+    )
+
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
