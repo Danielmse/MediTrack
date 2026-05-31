@@ -19,6 +19,13 @@ class MedicationRead(BaseModel):
     route: str | None
 
 
+class MedicationHit(MedicationRead):
+    """A semantic-search result: a medication with its relevance score (1 = identical,
+    0 = unrelated), derived from the cosine similarity of the query and product vectors."""
+
+    score: float
+
+
 class MedicationPage(BaseModel):
     """A page of medications together with the total matching the filters."""
 

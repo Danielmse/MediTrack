@@ -4,9 +4,10 @@ from typing import Annotated
 from fastapi import APIRouter, Query
 from sqlalchemy import func, select
 
+from . import embeddings
 from .deps import SessionDep, get_or_404
 from .models import Medication, Package
-from .schemas import MedicationPage, MedicationRead, PackageRead
+from .schemas import MedicationHit, MedicationPage, MedicationRead, PackageRead
 
 router = APIRouter(prefix="/medications", tags=["medications"])
 
@@ -35,6 +36,37 @@ async def list_medications(
     rows = (await session.scalars(stmt.order_by(Medication.name).limit(limit).offset(offset))).all()
     items = [MedicationRead.model_validate(row) for row in rows]
     return MedicationPage(items=items, total=total, limit=limit, offset=offset)
+
+
+@router.get("/search", response_model=list[MedicationHit])
+async def search_medications(
+    session: SessionDep,
+    q: Annotated[str, Query(min_length=1, description="Natural-language query, e.g. 'mot feber'")],
+    limit: Annotated[int, Query(ge=1, le=50)] = 20,
+) -> list[MedicationHit]:
+    """Semantically search medications by what they treat and contain.
+
+    The query is embedded with the same model as the products and ranked by cosine
+    similarity over the medication vectors (pgvector, HNSW). Products not yet embedded
+    are skipped. Declared before `/{nplid}` so the literal path wins the route match.
+    """
+    [vector] = await embeddings.embed([q], is_query=True)
+    distance = Medication.embedding.cosine_distance(vector)
+    rows = (
+        await session.execute(
+            select(Medication, distance.label("distance"))
+            .where(Medication.embedding.is_not(None))
+            .order_by(distance)
+            .limit(limit)
+        )
+    ).all()
+    return [
+        MedicationHit(
+            **MedicationRead.model_validate(m).model_dump(),
+            score=round(1.0 - float(distance), 4),
+        )
+        for m, distance in rows
+    ]
 
 
 @router.get("/{nplid}", response_model=MedicationRead)

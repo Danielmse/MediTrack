@@ -10,7 +10,7 @@ from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_asyn
 
 from mediatrack_api.database import Base, get_db_session
 from mediatrack_api.main import app
-from mediatrack_api.models import Medication, Package, Substance
+from mediatrack_api.models import EMBEDDING_DIM, Medication, Package, Substance
 
 # A throwaway database on the dev container — never the dev database itself.
 TEST_DB = "mediatrack_test"
@@ -112,6 +112,15 @@ PACKAGES = [
 ]
 
 
+def _unit_vector(axis: int) -> list[float]:
+    """A distinct unit embedding along one axis. Seeding each medication with an orthogonal
+    vector gives well-separated, deterministic embeddings, so semantic-search ranking is
+    exercisable without calling the real model (the query vector is faked in the test)."""
+    vector = [0.0] * EMBEDDING_DIM
+    vector[axis] = 1.0
+    return vector
+
+
 async def _build_and_seed() -> None:
     """Create the test database if needed, build the schema, and seed it once."""
     admin = create_async_engine(ADMIN_URL, isolation_level="AUTOCOMMIT")
@@ -136,7 +145,10 @@ async def _build_and_seed() -> None:
         async with async_sessionmaker(engine, expire_on_commit=False)() as session:
             session.add_all(Substance(**row) for row in SUBSTANCES)
             await session.flush()  # substances before medications, for the foreign key
-            session.add_all(Medication(**row) for row in SEED)
+            meds = [Medication(**row) for row in SEED]
+            for axis, med in enumerate(meds):
+                med.embedding = _unit_vector(axis)  # orthogonal per medication
+            session.add_all(meds)
             await session.flush()  # medications before packages, for the foreign key
             session.add_all(Package(**row) for row in PACKAGES)
             await session.commit()
