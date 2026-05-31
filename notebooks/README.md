@@ -44,6 +44,34 @@ licensed Creative Commons Erkännande 4.0 / [CC BY 4.0](https://www.lakemedelsve
    mv <export>/Data_Lakemedel_NPL/{Productdata,Lexicondata,Schemas} raw_data/npl/
    ```
 
+**Product documents (SmPC) — Produktdokument för läkemedel**
+([öppna data](https://www.lakemedelsverket.se/sv/om-webbplatsen/oppna-data/produktdokument-for-lakemedel-som-oppen-data),
+CC BY 4.0): the clinical layer (`explore_documents.ipynb`). A separate XML *index* lists every
+document with its `NplId` and a link to a PDF; the SmPC bodies are the PDFs themselves.
+
+1. **Download the index** to `raw_data/documents/produktdokument.xml`:
+
+   ```bash
+   mkdir -p raw_data/documents
+   curl -sL "https://docetp.mpa.se/LMF/Reports/Lakemedelsfakta%20produktdokument-1.1.xml" \
+     -o raw_data/documents/produktdokument.xml
+   ```
+
+2. **Fetch the SmPC PDFs** (validated, resumable, deduplicated by link) with the helper script:
+
+   ```bash
+   python scripts/fetch_documents.py --types SmPC      # ~8k unique PDFs, ~0.8 GB
+   ```
+
+   The layout becomes:
+
+   ```
+   raw_data/documents/
+   ├── produktdokument.xml      # the document index (one row per document)
+   ├── pdfs/                    # one PDF per unique SmPC
+   └── smpc_manifest.jsonl      # nplid → file map, written by the fetcher
+   ```
+
 Derived caches (Parquet) are written to `raw_data/_cache/` on first run and reused after;
 they're disposable and also gitignored.
 
