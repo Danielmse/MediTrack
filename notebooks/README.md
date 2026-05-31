@@ -9,6 +9,7 @@ schema and the ADRs, the notebooks themselves stay here as the evidence trail.
 |---|---|
 | `explore_npl.ipynb` | Profiles the Swedish NPL register (product + package level) to decide what the `Medication` model must look like. Ends in a *findings → modeling implications* table. |
 | `explore_packages.ipynb` | Profiles the **package** (orderable `nplpackid`) level column-by-column to refine the `Package` model — in particular how to represent withdrawal/orderability (store the date, derive a 3-state status). |
+| `explore_substances.ipynb` | Profiles the **substance** level to derive the `Substance` enrichment — which of NPL's two substance encodings resolves to a name (the product-level `MPA…` descriptor), at what cardinality (0-or-1), and coverage (~52%). |
 
 ## Where to place the data
 
