@@ -47,12 +47,14 @@ export default async function Page({
     <div className="flex flex-1 flex-col gap-4 p-4 md:p-6">
       <form className="flex flex-col gap-2 sm:flex-row">
         <Input
+          key={`q-${q ?? ""}`}
           name="q"
           defaultValue={q ?? ""}
           placeholder="Search by name…"
           className="sm:max-w-xs"
         />
         <Input
+          key={`atc-${atc ?? ""}`}
           name="atc"
           defaultValue={atc ?? ""}
           placeholder="ATC prefix, e.g. N02"
