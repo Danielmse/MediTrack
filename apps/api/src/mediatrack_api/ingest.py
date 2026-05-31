@@ -1,10 +1,10 @@
 """Load the Swedish NPL medication register into the database.
 
 Parses the Nationell Produktlista product XML (one file per nplid), decodes the
-pharmaceutical-form and route lexicons to their Swedish terms, and upserts one
-Medication row per product plus one Package row per orderable nplpackid beneath
-it. Idempotent: re-running refreshes the data and updated_at without creating
-duplicates.
+pharmaceutical-form and route lexicons to their Swedish terms, loads the substance
+lexicon as a reference table, and upserts one Medication row per product (linked to
+its substance) plus one Package row per orderable nplpackid beneath it. Idempotent:
+re-running refreshes the data and updated_at without creating duplicates.
 
     python -m mediatrack_api.ingest <path-to-npl-dir>
 
@@ -15,8 +15,9 @@ The XPath queries mirror the profiling notebook, but use the stdlib XML parser
 so the service stays dependency-light; the values are identical.
 
 The load is atomic: everything is parsed first, then written in a single
-transaction (medications before packages, so the foreign key holds). A product
-missing a required field or carrying a form code not in the lexicon is skipped;
+transaction (substances, then medications, then packages, so every foreign key
+holds). A product missing a required field or carrying a form code not in the
+lexicon is skipped;
 a malformed XML file is reported and aborts the write — so the register is
 written whole or not at all.
 """
@@ -37,7 +38,7 @@ from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from .database import async_session_factory
-from .models import Medication, Package
+from .models import Medication, Package, Substance
 
 # Product XML carries two namespaces; the lexicons use a third. A value lives
 # either as element text (nplid, strength) or in a @v attribute (the rest).
@@ -46,7 +47,8 @@ LEX = {"lx": "urn:schemas-npl:lexicon:5"}
 XML_LANG = "{http://www.w3.org/XML/1998/namespace}lang"
 
 # Columns refreshed on conflict; created_at keeps its original server default.
-_MED_REFRESHED = ("name", "atc", "form", "form_name", "strength", "route")
+_SUBST_REFRESHED = ("name_sv", "name_en")
+_MED_REFRESHED = ("name", "atc", "form", "form_name", "strength", "route", "substance_mpa_id")
 _PKG_REFRESHED = ("nplid", "pack_text", "withdrawal_date")
 
 
@@ -55,6 +57,7 @@ class IngestError(Exception):
 
 
 class ParsedRegister(NamedTuple):
+    substances: list[dict[str, str | None]]
     medications: list[dict[str, str | None]]
     packages: list[dict[str, str | date | None]]
     failures: list[tuple[str, str]]
@@ -86,13 +89,36 @@ def load_lexicon(path: Path) -> dict[str, str]:
     return terms
 
 
+def load_substances(path: Path) -> list[dict[str, str | None]]:
+    """The substance lexicon -> one row per substance: {mpa_id, name_sv, name_en}.
+
+    Both languages are kept (the source carries an English term too, usually equal
+    to the Swedish). A substance without a Swedish name is skipped — name_sv is the
+    one required field.
+    """
+    if not path.is_file():
+        raise IngestError(f"substance lexicon not found: {path}")
+    root = ET.parse(path).getroot()
+    substances: list[dict[str, str | None]] = []
+    for term in root.findall(".//lx:commonTerm", LEX):
+        mpa_id = _text(term.find("lx:mpaId", LEX))
+        names = {tn.get(XML_LANG): tn.get("v") for tn in term.findall("lx:term-name", LEX)}
+        if mpa_id and names.get("sv"):
+            substances.append(
+                {"mpa_id": mpa_id, "name_sv": names["sv"], "name_en": names.get("en")}
+            )
+    return substances
+
+
 def parse_product(
-    root: ET.Element, forms: dict[str, str], routes: dict[str, str]
+    root: ET.Element, forms: dict[str, str], routes: dict[str, str], substances: set[str]
 ) -> dict[str, str | None] | None:
     """A product XML root -> a Medication row, or None if it is not a usable
     register entry: a required field (nplid, name, atc) is missing, or the form
     code is absent from the lexicon (form_name is required). An absent or unknown
-    route decodes to NULL, as route is missing for ~47% of products.
+    route decodes to NULL, as route is missing for ~47% of products. The product's
+    substance descriptor links the row to a Substance; an absent or unknown code
+    links to NULL, so the foreign key always holds.
     """
     nplid = _text(root.find(".//mpa:nplid", NPL))
     name = _attr(root.find(".//mpa:medprodname", NPL), "v")
@@ -103,6 +129,7 @@ def parse_product(
         return None  # missing the required spine, or a form code we can't decode
 
     route = _attr(root.find(".//mpa:route-of-administration-lx", NPL), "v")
+    substance = _attr(root.find(".//mpa:substance-description-lx", NPL), "v")
     return {
         "nplid": nplid,
         "name": name,
@@ -111,6 +138,7 @@ def parse_product(
         "form_name": form_name,
         "strength": _text(root.find(".//mpa:strength-text/mpa:v", NPL)),
         "route": routes.get(route) if route else None,
+        "substance_mpa_id": substance if substance in substances else None,
     }
 
 
@@ -155,6 +183,8 @@ def parse_register(npl_dir: Path) -> ParsedRegister:
 
     forms = load_lexicon(lex_dir / "pharmaceutical-form-lx.xml")
     routes = load_lexicon(lex_dir / "route-of-administration-lx.xml")
+    substances = load_substances(lex_dir / "substance-description-lx.xml")
+    substance_ids = {mpa_id for s in substances if (mpa_id := s["mpa_id"])}
 
     files = sorted(prod_dir.glob("*.xml"))
     if not files:
@@ -170,18 +200,18 @@ def parse_register(npl_dir: Path) -> ParsedRegister:
         except (ET.ParseError, OSError) as exc:
             failures.append((path.name, str(exc)))
             continue
-        medication = parse_product(root, forms, routes)
+        medication = parse_product(root, forms, routes, substance_ids)
         if medication is None:
             skipped += 1
             continue
         medications.append(medication)
         packages.extend(parse_packages(root))
-    return ParsedRegister(medications, packages, failures, skipped)
+    return ParsedRegister(substances, medications, packages, failures, skipped)
 
 
 async def _upsert(
     session: AsyncSession,
-    table: type[Medication] | type[Package],
+    table: type[Medication] | type[Package] | type[Substance],
     rows: Sequence[Mapping[str, str | date | None]],
     key: str,
     refreshed: tuple[str, ...],
@@ -199,28 +229,39 @@ async def _upsert(
 
 async def ingest(
     npl_dir: Path, *, chunk_size: int = 1000
-) -> tuple[int, int, list[tuple[str, str]], int]:
+) -> tuple[int, int, int, list[tuple[str, str]], int]:
     """Parse the register and, only if every file parsed cleanly, upsert it in one
-    transaction. Returns (medications, packages, failures, skipped); writes nothing
-    when there are failures, so the database is never left partially loaded.
+    transaction. Returns (substances, medications, packages, failures, skipped);
+    writes nothing when there are failures, so the database is never left partially
+    loaded.
     """
     parsed = parse_register(npl_dir)
     if parsed.failures:
-        return 0, 0, parsed.failures, parsed.skipped
+        return 0, 0, 0, parsed.failures, parsed.skipped
 
     async with async_session_factory() as session:
-        # Medications before packages so the package -> medication foreign key holds.
+        # Substances first (medications reference them), then medications, then packages,
+        # so every foreign key holds.
+        await _upsert(session, Substance, parsed.substances, "mpa_id", _SUBST_REFRESHED, chunk_size)
         await _upsert(session, Medication, parsed.medications, "nplid", _MED_REFRESHED, chunk_size)
         await _upsert(session, Package, parsed.packages, "nplpackid", _PKG_REFRESHED, chunk_size)
         await session.commit()  # single commit — the whole load is one transaction
-    return len(parsed.medications), len(parsed.packages), parsed.failures, parsed.skipped
+    return (
+        len(parsed.substances),
+        len(parsed.medications),
+        len(parsed.packages),
+        parsed.failures,
+        parsed.skipped,
+    )
 
 
 def main() -> None:
     if len(sys.argv) != 2:
         sys.exit("usage: python -m mediatrack_api.ingest <path-to-npl-dir>")
     try:
-        medications, packages, failures, skipped = asyncio.run(ingest(Path(sys.argv[1])))
+        substances, medications, packages, failures, skipped = asyncio.run(
+            ingest(Path(sys.argv[1]))
+        )
     except IngestError as exc:
         sys.exit(f"ingest failed: {exc}")
 
@@ -228,7 +269,7 @@ def main() -> None:
         print(f"  {name}: {reason}", file=sys.stderr)
     if failures:
         sys.exit(f"aborted: {len(failures)} file(s) failed to parse; nothing was written")
-    summary = f"ingested {medications} medications and {packages} packages"
+    summary = f"ingested {substances} substances, {medications} medications and {packages} packages"
     if skipped:
         summary += f"; skipped {skipped} products (missing field or unknown form)"
     print(summary)

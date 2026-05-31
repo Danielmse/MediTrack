@@ -7,6 +7,7 @@ import pytest
 from mediatrack_api.ingest import (
     IngestError,
     load_lexicon,
+    load_substances,
     parse_packages,
     parse_product,
     parse_register,
@@ -14,6 +15,7 @@ from mediatrack_api.ingest import (
 
 FORMS = {"TABLET": "Tablett"}
 ROUTES = {"ORAL": "Oral användning"}
+SUBSTANCES = {"MPA1000000000001"}
 
 
 def _product_xml(
@@ -23,6 +25,7 @@ def _product_xml(
     form: str | None = None,
     route: str | None = None,
     strength: str | None = None,
+    substance: str | None = None,
     packages: tuple[tuple[str, str, str | None], ...] = (),
 ) -> str:
     parts = [f"<mpa:nplid>{nplid}</mpa:nplid>"]
@@ -34,6 +37,8 @@ def _product_xml(
         parts.append(f'<mpa:pharmaceutical-form-lx v="{form}"/>')
     if route:
         parts.append(f'<mpa:route-of-administration-lx v="{route}"/>')
+    if substance:
+        parts.append(f'<mpa:substance-description-lx v="{substance}"/>')
     if strength:
         parts.append(f"<mpa:strength-text><mpa:v>{strength}</mpa:v></mpa:strength-text>")
     for nplpackid, pack_text, withdrawal_date in packages:
@@ -52,11 +57,18 @@ def _product_xml(
     )
 
 
-def test_parse_product_decodes_form_and_route() -> None:
+def test_parse_product_decodes_form_and_route_and_links_substance() -> None:
     root = ET.fromstring(
-        _product_xml(name="Alvedon", atc="N02BE01", form="TABLET", route="ORAL", strength="500 mg")
+        _product_xml(
+            name="Alvedon",
+            atc="N02BE01",
+            form="TABLET",
+            route="ORAL",
+            strength="500 mg",
+            substance="MPA1000000000001",
+        )
     )
-    assert parse_product(root, FORMS, ROUTES) == {
+    assert parse_product(root, FORMS, ROUTES, SUBSTANCES) == {
         "nplid": "00000000000001",
         "name": "Alvedon",
         "atc": "N02BE01",
@@ -64,24 +76,53 @@ def test_parse_product_decodes_form_and_route() -> None:
         "form_name": "Tablett",
         "strength": "500 mg",
         "route": "Oral användning",
+        "substance_mpa_id": "MPA1000000000001",
     }
 
 
 def test_product_missing_required_field_is_skipped() -> None:
     root = ET.fromstring(_product_xml(name="Nameless"))  # no atc, no form
-    assert parse_product(root, FORMS, ROUTES) is None
+    assert parse_product(root, FORMS, ROUTES, SUBSTANCES) is None
 
 
 def test_unknown_form_code_is_skipped() -> None:
     root = ET.fromstring(_product_xml(name="X", atc="N02BE01", form="NOPE"))
-    assert parse_product(root, FORMS, ROUTES) is None
+    assert parse_product(root, FORMS, ROUTES, SUBSTANCES) is None
 
 
 def test_absent_route_decodes_to_none() -> None:
     root = ET.fromstring(_product_xml(name="X", atc="C03CA01", form="TABLET"))  # no route
-    row = parse_product(root, FORMS, ROUTES)
+    row = parse_product(root, FORMS, ROUTES, SUBSTANCES)
     assert row is not None
     assert row["route"] is None
+
+
+def test_unknown_or_absent_substance_links_to_none() -> None:
+    # A code not in the loaded substance set, and a product with no descriptor at all,
+    # both link to NULL — so the foreign key always holds.
+    unknown = ET.fromstring(
+        _product_xml(name="X", atc="N02BE01", form="TABLET", substance="MPA9999999999999")
+    )
+    absent = ET.fromstring(_product_xml(name="X", atc="N02BE01", form="TABLET"))
+    for root in (unknown, absent):
+        row = parse_product(root, FORMS, ROUTES, SUBSTANCES)
+        assert row is not None
+        assert row["substance_mpa_id"] is None
+
+
+def test_load_substances_keeps_id_and_both_names(tmp_path: Path) -> None:
+    path = tmp_path / "substance-description-lx.xml"
+    path.write_text(
+        '<lx:lexicon xmlns:lx="urn:schemas-npl:lexicon:5">'
+        "<lx:commonTerm><lx:mpaId>MPA1000000000001</lx:mpaId>"
+        '<lx:term-name xml:lang="sv" v="Paracetamol"/>'
+        '<lx:term-name xml:lang="en" v="Paracetamol"/>'
+        "</lx:commonTerm></lx:lexicon>",
+        encoding="utf-8",
+    )
+    assert load_substances(path) == [
+        {"mpa_id": "MPA1000000000001", "name_sv": "Paracetamol", "name_en": "Paracetamol"}
+    ]
 
 
 def test_parse_packages_extracts_rows_and_withdrawal_date() -> None:

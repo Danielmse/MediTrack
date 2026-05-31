@@ -33,6 +33,35 @@ class Medication(Base):
     strength: Mapped[str | None] = mapped_column(String)  # ~6% missing (combination products)
     route: Mapped[str | None] = mapped_column(String)  # decoded route name; ~47% absent
 
+    # The product-level substance descriptor — what the medicine contains, named as a
+    # whole (combinations are a single entry). ~52% of products carry one, so it is a
+    # nullable FK; the substance set is loaded first. See explore_substances.ipynb.
+    substance_mpa_id: Mapped[str | None] = mapped_column(
+        String(16), ForeignKey("substances.mpa_id"), index=True
+    )
+
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), onupdate=func.now()
+    )
+
+
+class Substance(Base):
+    """An active substance (or named combination) from the NPL substance lexicon.
+
+    What a medicine contains, named as a whole — a combination such as
+    "Adapalen + bensoylperoxid" is a single entry, not split into parts. A flat
+    reference table that medications link to (at most one each); the per-ingredient
+    composition is deliberately not modelled because its codes resolve to no name.
+    See notebooks/explore_substances.ipynb.
+    """
+
+    __tablename__ = "substances"
+
+    mpa_id: Mapped[str] = mapped_column(String(16), primary_key=True)  # e.g. MPA1000000000000
+    name_sv: Mapped[str] = mapped_column(String)
+    name_en: Mapped[str | None] = mapped_column(String)
+
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
     updated_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now(), onupdate=func.now()
