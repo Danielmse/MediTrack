@@ -35,3 +35,15 @@ export async function listMedications(params: ListParams = {}): Promise<Medicati
   if (!res.ok) throw new Error(`medications request failed: ${res.status}`)
   return res.json()
 }
+
+// A semantic-search hit: a medication plus its 0–1 relevance score.
+export type MedicationHit = Medication & { score: number }
+
+// Semantic search over the embeddings — ranks by what a medication treats and contains,
+// not just a name substring. Returns hits already ordered by relevance.
+export async function searchMedications(q: string, limit = 25): Promise<MedicationHit[]> {
+  const qs = new URLSearchParams({ q, limit: String(limit) })
+  const res = await fetch(`${API_URL}/medications/search?${qs}`, { cache: "no-store" })
+  if (!res.ok) throw new Error(`search request failed: ${res.status}`)
+  return res.json()
+}
