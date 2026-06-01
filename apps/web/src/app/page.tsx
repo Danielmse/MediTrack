@@ -1,9 +1,8 @@
 import Link from "next/link"
-import { SearchIcon } from "lucide-react"
 
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
+import { CatalogFilters, type LiveFilter } from "@/components/catalog-filters"
 import { ResultsTable } from "@/components/results-table"
+import { Button } from "@/components/ui/button"
 import {
   listMedications,
   searchMedications,
@@ -13,32 +12,52 @@ import {
 
 const PAGE_SIZE = 25
 
+function parseLive(raw: string | undefined): LiveFilter {
+  if (raw === "inactive" || raw === "all") return raw
+  return "active"  // default
+}
+
+// Convert LiveFilter to the boolean the packages endpoint expects.
+// "all" → undefined (no filter), "active" → true, "inactive" → false.
+function liveParam(f: LiveFilter): boolean | undefined {
+  if (f === "all") return undefined
+  return f === "active"
+}
+
 export default async function Page({
   searchParams,
 }: {
-  searchParams: Promise<{ q?: string; atc?: string; page?: string }>
+  searchParams: Promise<{
+    q?: string
+    atc?: string
+    form?: string
+    route?: string
+    live?: string
+    page?: string
+  }>
 }) {
-  const { q, atc, page: pageParam } = await searchParams
+  const { q, atc, form, route, live: liveRaw, page: pageParam } = await searchParams
   const query = q?.trim() ?? ""
   const isSearch = query.length > 0
+  const liveFilter = parseLive(liveRaw)
   const page = Math.max(1, Number(pageParam) || 1)
 
-  // A query runs semantic search over the embeddings; otherwise we browse the catalog
-  // (filterable by ATC, paginated). The two modes use different endpoints.
   const hits: MedicationHit[] = isSearch ? await searchMedications(query, PAGE_SIZE) : []
   const result = isSearch
     ? null
-    : await listMedications({ atc, limit: PAGE_SIZE, offset: (page - 1) * PAGE_SIZE })
+    : await listMedications({ atc, form, route, limit: PAGE_SIZE, offset: (page - 1) * PAGE_SIZE })
 
   const rows: (Medication | MedicationHit)[] = isSearch ? hits : (result?.items ?? [])
   const totalPages = result ? Math.max(1, Math.ceil(result.total / PAGE_SIZE)) : 1
   const from = result && result.total > 0 ? (page - 1) * PAGE_SIZE + 1 : 0
   const to = result ? (page - 1) * PAGE_SIZE + result.items.length : 0
 
-  // Browse pagination carries the ATC filter; the query lives only in search mode.
   const pageHref = (p: number) => {
     const params = new URLSearchParams()
     if (atc) params.set("atc", atc)
+    if (form) params.set("form", form)
+    if (route) params.set("route", route)
+    if (liveFilter !== "active") params.set("live", liveFilter)
     if (p > 1) params.set("page", String(p))
     const qs = params.toString()
     return qs ? `/?${qs}` : "/"
@@ -46,34 +65,15 @@ export default async function Page({
 
   return (
     <div className="flex flex-1 flex-col gap-4 p-4 md:p-6">
-      <form className="flex flex-col gap-2 sm:flex-row">
-        <Input
-          key={`q-${q ?? ""}`}
-          name="q"
-          defaultValue={q ?? ""}
-          placeholder="Search by name or what it treats…"
-          className="sm:max-w-sm"
-        />
-        <Input
-          key={`atc-${atc ?? ""}`}
-          name="atc"
-          defaultValue={atc ?? ""}
-          placeholder="ATC prefix, e.g. N02"
-          className="sm:max-w-[12rem]"
-        />
-        <Button type="submit">
-          <SearchIcon />
-          Search
-        </Button>
-      </form>
+      <CatalogFilters q={q} form={form} route={route} liveFilter={liveFilter} />
 
-      <ResultsTable rows={rows} withMatch={isSearch} />
+      <ResultsTable rows={rows} withMatch={isSearch} live={liveParam(liveFilter)} />
 
       {isSearch ? (
         <p className="text-muted-foreground text-sm">
           {rows.length === 0
-            ? `No semantic matches for “${query}”`
-            : `Top ${rows.length} semantic ${rows.length === 1 ? "match" : "matches"} for “${query}”, ranked by relevance`}
+            ? `No semantic matches for "${query}"`
+            : `Top ${rows.length} semantic ${rows.length === 1 ? "match" : "matches"} for "${query}", ranked by relevance`}
         </p>
       ) : (
         <div className="flex flex-col items-center justify-between gap-3 sm:flex-row">

@@ -25,9 +25,11 @@ const STATUS_STYLE: Record<Package["status"], string> = {
 export function ResultsTable({
   rows,
   withMatch,
+  live,
 }: {
   rows: Row[]
   withMatch: boolean
+  live: boolean | undefined
 }) {
   const cols = withMatch ? 6 : 5
   return (
@@ -45,7 +47,7 @@ export function ResultsTable({
         </TableHeader>
         <TableBody>
           {rows.map((m) => (
-            <MedicationRow key={m.nplid} m={m} cols={cols} withMatch={withMatch} />
+            <MedicationRow key={m.nplid} m={m} cols={cols} withMatch={withMatch} live={live} />
           ))}
           {rows.length === 0 && (
             <TableRow>
@@ -67,10 +69,12 @@ function MedicationRow({
   m,
   cols,
   withMatch,
+  live,
 }: {
   m: Row
   cols: number
   withMatch: boolean
+  live: boolean | undefined
 }) {
   const [open, setOpen] = useState(false)
   const [packages, setPackages] = useState<Package[] | null>(null)
@@ -79,7 +83,7 @@ function MedicationRow({
     const next = !open
     setOpen(next)
     if (next && packages === null) {
-      loadPackages(m.nplid)
+      loadPackages(m.nplid, live)
         .then(setPackages)
         .catch(() => setPackages([]))
     }

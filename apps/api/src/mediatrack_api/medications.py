@@ -17,10 +17,12 @@ async def list_medications(
     session: SessionDep,
     q: Annotated[str | None, Query(description="Case-insensitive substring match on name")] = None,
     atc: Annotated[str | None, Query(description="ATC code prefix, e.g. N02")] = None,
+    form: Annotated[str | None, Query(description="Exact form code, e.g. TABLET")] = None,
+    route: Annotated[str | None, Query(description="Exact route name, e.g. Oral användning")] = None,
     limit: Annotated[int, Query(ge=1, le=100)] = 20,
     offset: Annotated[int, Query(ge=0)] = 0,
 ) -> MedicationPage:
-    """List medications, optionally filtered by name substring and/or ATC prefix."""
+    """List medications, optionally filtered by name substring, ATC prefix, form code, and/or route."""
     stmt = select(Medication)
     count_stmt = select(func.count()).select_from(Medication)
     if q:
@@ -30,6 +32,12 @@ async def list_medications(
         stmt, count_stmt = stmt.where(cond), count_stmt.where(cond)
     if atc:
         cond = Medication.atc.istartswith(atc, autoescape=True)
+        stmt, count_stmt = stmt.where(cond), count_stmt.where(cond)
+    if form:
+        cond = Medication.form == form
+        stmt, count_stmt = stmt.where(cond), count_stmt.where(cond)
+    if route:
+        cond = Medication.route == route
         stmt, count_stmt = stmt.where(cond), count_stmt.where(cond)
 
     total = await session.scalar(count_stmt) or 0

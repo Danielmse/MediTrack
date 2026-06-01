@@ -20,6 +20,8 @@ export type MedicationPage = {
 export type ListParams = {
   q?: string
   atc?: string
+  form?: string
+  route?: string
   limit?: number
   offset?: number
 }
@@ -28,6 +30,8 @@ export async function listMedications(params: ListParams = {}): Promise<Medicati
   const qs = new URLSearchParams()
   if (params.q) qs.set("q", params.q)
   if (params.atc) qs.set("atc", params.atc)
+  if (params.form) qs.set("form", params.form)
+  if (params.route) qs.set("route", params.route)
   qs.set("limit", String(params.limit ?? 20))
   qs.set("offset", String(params.offset ?? 0))
 
@@ -58,8 +62,12 @@ export type Package = {
   orderable: boolean
 }
 
-export async function getMedicationPackages(nplid: string): Promise<Package[]> {
-  const res = await fetch(`${API_URL}/medications/${nplid}/packages`, { cache: "no-store" })
+export async function getMedicationPackages(
+  nplid: string,
+  live?: boolean,
+): Promise<Package[]> {
+  const qs = live != null ? `?live=${live}` : ""
+  const res = await fetch(`${API_URL}/medications/${nplid}/packages${qs}`, { cache: "no-store" })
   if (!res.ok) throw new Error(`packages request failed: ${res.status}`)
   return res.json()
 }
