@@ -3,14 +3,7 @@ import { SearchIcon } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table"
+import { ResultsTable } from "@/components/results-table"
 import {
   listMedications,
   searchMedications,
@@ -74,48 +67,7 @@ export default async function Page({
         </Button>
       </form>
 
-      <div className="overflow-hidden rounded-lg border">
-        <Table>
-          <TableHeader>
-            <TableRow>
-              <TableHead>Name</TableHead>
-              <TableHead>ATC</TableHead>
-              <TableHead>Form</TableHead>
-              <TableHead>Strength</TableHead>
-              <TableHead>Route</TableHead>
-              {isSearch && <TableHead className="text-right">Match</TableHead>}
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {rows.map((m) => (
-              <TableRow key={m.nplid}>
-                <TableCell className="font-medium">{m.name}</TableCell>
-                <TableCell className="text-muted-foreground tabular-nums">
-                  {m.atc}
-                </TableCell>
-                <TableCell>{m.form_name}</TableCell>
-                <TableCell>{m.strength ?? "—"}</TableCell>
-                <TableCell>{m.route ?? "—"}</TableCell>
-                {isSearch && (
-                  <TableCell className="text-muted-foreground text-right tabular-nums">
-                    {Math.round((m as MedicationHit).score * 100)}%
-                  </TableCell>
-                )}
-              </TableRow>
-            ))}
-            {rows.length === 0 && (
-              <TableRow>
-                <TableCell
-                  colSpan={isSearch ? 6 : 5}
-                  className="text-muted-foreground h-24 text-center"
-                >
-                  No medications match.
-                </TableCell>
-              </TableRow>
-            )}
-          </TableBody>
-        </Table>
-      </div>
+      <ResultsTable rows={rows} withMatch={isSearch} />
 
       {isSearch ? (
         <p className="text-muted-foreground text-sm">

@@ -47,3 +47,19 @@ export async function searchMedications(q: string, limit = 25): Promise<Medicati
   if (!res.ok) throw new Error(`search request failed: ${res.status}`)
   return res.json()
 }
+
+// An orderable package (SKU) under a medication. status/orderable derive from withdrawal_date.
+export type Package = {
+  nplpackid: string
+  nplid: string
+  pack_text: string
+  withdrawal_date: string | null
+  status: "active" | "scheduled" | "withdrawn"
+  orderable: boolean
+}
+
+export async function getMedicationPackages(nplid: string): Promise<Package[]> {
+  const res = await fetch(`${API_URL}/medications/${nplid}/packages`, { cache: "no-store" })
+  if (!res.ok) throw new Error(`packages request failed: ${res.status}`)
+  return res.json()
+}
