@@ -22,6 +22,9 @@ export type ListParams = {
   atc?: string
   form?: string
   route?: string
+  hasSubstance?: boolean
+  hasDocs?: boolean
+  hasPackages?: boolean
   limit?: number
   offset?: number
 }
@@ -32,6 +35,9 @@ export async function listMedications(params: ListParams = {}): Promise<Medicati
   if (params.atc) qs.set("atc", params.atc)
   if (params.form) qs.set("form", params.form)
   if (params.route) qs.set("route", params.route)
+  if (params.hasSubstance) qs.set("has_substance", "true")
+  if (params.hasDocs) qs.set("has_docs", "true")
+  if (params.hasPackages) qs.set("has_packages", "true")
   qs.set("limit", String(params.limit ?? 20))
   qs.set("offset", String(params.offset ?? 0))
 

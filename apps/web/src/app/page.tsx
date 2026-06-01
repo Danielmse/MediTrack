@@ -14,11 +14,9 @@ const PAGE_SIZE = 25
 
 function parseLive(raw: string | undefined): LiveFilter {
   if (raw === "inactive" || raw === "all") return raw
-  return "active"  // default
+  return "active"
 }
 
-// Convert LiveFilter to the boolean the packages endpoint expects.
-// "all" → undefined (no filter), "active" → true, "inactive" → false.
 function liveParam(f: LiveFilter): boolean | undefined {
   if (f === "all") return undefined
   return f === "active"
@@ -33,24 +31,43 @@ export default async function Page({
     form?: string
     route?: string
     live?: string
+    has_substance?: string
+    has_docs?: string
+    has_packages?: string
     page?: string
   }>
 }) {
-  const { q, atc, form, route, live: liveRaw, page: pageParam } = await searchParams
-  const query = q?.trim() ?? ""
-  const isSearch = query.length > 0
-  const liveFilter = parseLive(liveRaw)
-  const page = Math.max(1, Number(pageParam) || 1)
+  const {
+    q, atc, form, route,
+    live: liveRaw,
+    has_substance, has_docs, has_packages,
+    page: pageParam,
+  } = await searchParams
+
+  const query        = q?.trim() ?? ""
+  const isSearch     = query.length > 0
+  const liveFilter   = parseLive(liveRaw)
+  const hasSubstance = has_substance !== "false"  // default on
+  const hasDocs      = has_docs !== "false"        // default on
+  const hasPackages  = has_packages !== "false"    // default on
+  const page         = Math.max(1, Number(pageParam) || 1)
 
   const hits: MedicationHit[] = isSearch ? await searchMedications(query, PAGE_SIZE) : []
   const result = isSearch
     ? null
-    : await listMedications({ atc, form, route, limit: PAGE_SIZE, offset: (page - 1) * PAGE_SIZE })
+    : await listMedications({
+        atc, form, route,
+        hasSubstance: hasSubstance || undefined,
+        hasDocs: hasDocs || undefined,
+        hasPackages: hasPackages || undefined,
+        limit: PAGE_SIZE,
+        offset: (page - 1) * PAGE_SIZE,
+      })
 
   const rows: (Medication | MedicationHit)[] = isSearch ? hits : (result?.items ?? [])
   const totalPages = result ? Math.max(1, Math.ceil(result.total / PAGE_SIZE)) : 1
   const from = result && result.total > 0 ? (page - 1) * PAGE_SIZE + 1 : 0
-  const to = result ? (page - 1) * PAGE_SIZE + result.items.length : 0
+  const to   = result ? (page - 1) * PAGE_SIZE + result.items.length : 0
 
   const pageHref = (p: number) => {
     const params = new URLSearchParams()
@@ -58,6 +75,9 @@ export default async function Page({
     if (form) params.set("form", form)
     if (route) params.set("route", route)
     if (liveFilter !== "active") params.set("live", liveFilter)
+    if (!hasSubstance) params.set("has_substance", "false")
+    if (!hasDocs) params.set("has_docs", "false")
+    if (!hasPackages) params.set("has_packages", "false")
     if (p > 1) params.set("page", String(p))
     const qs = params.toString()
     return qs ? `/?${qs}` : "/"
@@ -65,7 +85,15 @@ export default async function Page({
 
   return (
     <div className="flex flex-1 flex-col gap-4 p-4 md:p-6">
-      <CatalogFilters q={q} form={form} route={route} liveFilter={liveFilter} />
+      <CatalogFilters
+        q={q}
+        form={form}
+        route={route}
+        liveFilter={liveFilter}
+        hasSubstance={hasSubstance}
+        hasDocs={hasDocs}
+        hasPackages={hasPackages}
+      />
 
       <ResultsTable rows={rows} withMatch={isSearch} live={liveParam(liveFilter)} />
 

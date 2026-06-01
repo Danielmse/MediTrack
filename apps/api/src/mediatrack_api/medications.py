@@ -26,15 +26,16 @@ async def list_medications(
     atc: Annotated[str | None, Query(description="ATC code prefix, e.g. N02")] = None,
     form: Annotated[str | None, Query(description="Exact form code, e.g. TABLET")] = None,
     route: Annotated[str | None, Query(description="Exact route name")] = None,
+    has_substance: Annotated[bool | None, Query(description="true = only with a substance")] = None,
+    has_docs: Annotated[bool | None, Query(description="true = only with a linked SmPC")] = None,
+    has_packages: Annotated[bool | None, Query(description="true = with orderable package")] = None,
     limit: Annotated[int, Query(ge=1, le=100)] = 20,
     offset: Annotated[int, Query(ge=0)] = 0,
 ) -> MedicationPage:
-    """List medications with optional filters: name substring, ATC prefix, form code, route."""
+    """List medications with optional filters: name, ATC, form, route, substance, docs, packages."""
     stmt = select(Medication)
     count_stmt = select(func.count()).select_from(Medication)
     if q:
-        # icontains/istartswith escape % and _ in the input, so they match literally
-        # rather than acting as LIKE wildcards.
         cond = Medication.name.icontains(q, autoescape=True)
         stmt, count_stmt = stmt.where(cond), count_stmt.where(cond)
     if atc:
@@ -46,6 +47,20 @@ async def list_medications(
     if route:
         cond = Medication.route == route
         stmt, count_stmt = stmt.where(cond), count_stmt.where(cond)
+    if has_substance is True:
+        cond = Medication.substance_mpa_id.is_not(None)
+        stmt, count_stmt = stmt.where(cond), count_stmt.where(cond)
+    if has_docs is True:
+        from sqlalchemy import exists
+        sub = exists().where(MedicationDocument.nplid == Medication.nplid)
+        stmt, count_stmt = stmt.where(sub), count_stmt.where(sub)
+    if has_packages is True:
+        from sqlalchemy import exists, or_
+        sub = exists().where(
+            (Package.nplid == Medication.nplid)
+            & or_(Package.withdrawal_date.is_(None), Package.withdrawal_date > func.current_date())
+        )
+        stmt, count_stmt = stmt.where(sub), count_stmt.where(sub)
 
     total = await session.scalar(count_stmt) or 0
     rows = (await session.scalars(stmt.order_by(Medication.name).limit(limit).offset(offset))).all()

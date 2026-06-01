@@ -16,8 +16,10 @@ import type { MedicationDocument, MedicationHit, Medication, Package } from "@/l
 
 type Row = Medication | MedicationHit
 
-// Characters shown before "Show full text" is clicked.
-const EXCERPT_CHARS = 1200
+// Lines shown in the collapsed preview.
+const COLLAPSED_LINES = "line-clamp-3"
+// Height of the expanded scrollable box.
+const EXPANDED_HEIGHT = "max-h-60"
 
 const STATUS_STYLE: Record<Package["status"], string> = {
   active: "text-emerald-600",
@@ -127,28 +129,56 @@ function MedicationRow({
 
 function ExpandedPanel({ data, nplid }: { data: ExpandedData; nplid: string }) {
   return (
-    <div className="flex flex-col gap-5">
-      {/* Substance — 52% of products carry one; combinations are named as a whole */}
-      <section>
-        <SectionLabel>Substans</SectionLabel>
-        {data.details.substance ? (
-          <p className="text-sm">
-            {data.details.substance.name_sv}
-            {data.details.substance.name_en &&
-              data.details.substance.name_en !== data.details.substance.name_sv && (
-                <span className="text-muted-foreground ml-2">
-                  ({data.details.substance.name_en})
-                </span>
-              )}
+    <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+      {/* Left — substance + packages */}
+      <div className="flex flex-col gap-5">
+        <section>
+          <SectionLabel>Substans</SectionLabel>
+          {data.details.substance ? (
+            <p className="text-sm">
+              {data.details.substance.name_sv}
+              {data.details.substance.name_en &&
+                data.details.substance.name_en !== data.details.substance.name_sv && (
+                  <span className="text-muted-foreground ml-2">
+                    ({data.details.substance.name_en})
+                  </span>
+                )}
+            </p>
+          ) : (
+            <p className="text-muted-foreground text-sm">
+              Ej registrerad i NPL-substansregistret
+            </p>
+          )}
+        </section>
+
+        <section>
+          <SectionLabel>Förpackningar · {nplid}</SectionLabel>
+        {data.packages.length === 0 ? (
+          <p className="text-muted-foreground text-sm">
+            Inga förpackningar matchar aktuellt statusfilter
           </p>
         ) : (
-          <p className="text-muted-foreground text-sm">
-            Ej registrerad i NPL-substansregistret
-          </p>
+          <div className="flex flex-col gap-1.5 text-sm">
+            {data.packages.map((p) => (
+              <div key={p.nplpackid} className="flex flex-wrap items-center gap-2">
+                <span>{p.pack_text}</span>
+                <span className={`text-xs ${STATUS_STYLE[p.status]}`}>{p.status}</span>
+                <span className={`text-xs ${p.orderable ? "text-emerald-600" : "text-muted-foreground"}`}>
+                  {p.orderable ? "orderable" : "not orderable"}
+                </span>
+                {p.withdrawal_date && (
+                  <span className="text-muted-foreground text-xs tabular-nums">
+                    {p.withdrawal_date}
+                  </span>
+                )}
+              </div>
+            ))}
+          </div>
         )}
-      </section>
+        </section>
+      </div>
 
-      {/* Clinical documents — one SmPC per product where available (~25% coverage) */}
+      {/* Right — Produktresumé */}
       <section>
         <SectionLabel>Produktresumé (SmPC)</SectionLabel>
         {data.details.documents.length === 0 ? (
@@ -163,35 +193,6 @@ function ExpandedPanel({ data, nplid }: { data: ExpandedData; nplid: string }) {
           </div>
         )}
       </section>
-
-      {/* Packages — all products have packages, but may be entirely withdrawn */}
-      <section>
-        <SectionLabel>Förpackningar · {nplid}</SectionLabel>
-        {data.packages.length === 0 ? (
-          <p className="text-muted-foreground text-sm">
-            Inga förpackningar matchar aktuellt statusfilter
-          </p>
-        ) : (
-          <div className="flex flex-col gap-1.5 text-sm">
-            {data.packages.map((p) => (
-              <div key={p.nplpackid} className="flex items-center justify-between gap-4">
-                <span>{p.pack_text}</span>
-                <span className="flex items-center gap-3">
-                  <span className={STATUS_STYLE[p.status]}>{p.status}</span>
-                  {p.withdrawal_date && (
-                    <span className="text-muted-foreground text-xs tabular-nums">
-                      {p.withdrawal_date}
-                    </span>
-                  )}
-                  <span className={p.orderable ? "text-emerald-600" : "text-muted-foreground"}>
-                    {p.orderable ? "orderable" : "not orderable"}
-                  </span>
-                </span>
-              </div>
-            ))}
-          </div>
-        )}
-      </section>
     </div>
   )
 }
@@ -199,7 +200,6 @@ function ExpandedPanel({ data, nplid }: { data: ExpandedData; nplid: string }) {
 function DocumentPanel({ doc }: { doc: MedicationDocument }) {
   const [expanded, setExpanded] = useState(false)
   const text = doc.text ?? ""
-  const truncated = text.length > EXCERPT_CHARS && !expanded
 
   return (
     <div className="flex flex-col gap-1.5">
@@ -211,21 +211,30 @@ function DocumentPanel({ doc }: { doc: MedicationDocument }) {
       </p>
       {text ? (
         <>
-          <p className="text-sm leading-relaxed whitespace-pre-wrap">
-            {truncated ? text.slice(0, EXCERPT_CHARS) + "…" : text}
-          </p>
-          {text.length > EXCERPT_CHARS && (
-            <button
-              type="button"
-              onClick={(e) => { e.stopPropagation(); setExpanded((v) => !v) }}
-              className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1 self-start text-xs transition-colors"
+          {expanded ? (
+            <div
+              className={`${EXPANDED_HEIGHT} overflow-y-auto rounded-md border px-3 py-2 text-sm leading-relaxed whitespace-pre-wrap`}
             >
-              <ChevronDownIcon
-                className={`size-3 transition-transform ${expanded ? "rotate-180" : ""}`}
-              />
-              {expanded ? "Visa mindre" : "Visa hela texten"}
-            </button>
+              {text}
+            </div>
+          ) : (
+            <div className="relative">
+              <p className={`${COLLAPSED_LINES} text-sm leading-relaxed whitespace-pre-wrap`}>
+                {text}
+              </p>
+              <div className="from-muted/30 pointer-events-none absolute bottom-0 left-0 right-0 h-5 bg-gradient-to-t to-transparent" />
+            </div>
           )}
+          <button
+            type="button"
+            onClick={(e) => { e.stopPropagation(); setExpanded((v) => !v) }}
+            className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1 self-start text-xs transition-colors"
+          >
+            <ChevronDownIcon
+              className={`size-3 transition-transform ${expanded ? "rotate-180" : ""}`}
+            />
+            {expanded ? "Visa mindre" : "Visa mer"}
+          </button>
         </>
       ) : (
         <p className="text-muted-foreground text-sm">Ingen text tillgänglig.</p>
