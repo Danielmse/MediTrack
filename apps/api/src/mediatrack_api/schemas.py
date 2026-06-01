@@ -39,6 +39,7 @@ class MedicationRead(BaseModel):
     form_name: str
     strength: str | None
     route: str | None
+    substance_name: str | None = None
 
 
 class MedicationHit(MedicationRead):

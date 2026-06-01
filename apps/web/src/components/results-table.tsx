@@ -16,10 +16,7 @@ import type { MedicationDocument, MedicationHit, Medication, Package } from "@/l
 
 type Row = Medication | MedicationHit
 
-// Lines shown in the collapsed preview.
 const COLLAPSED_LINES = "line-clamp-3"
-// Height of the expanded scrollable box.
-const EXPANDED_HEIGHT = "max-h-60"
 
 const STATUS_STYLE: Record<Package["status"], string> = {
   active: "text-emerald-600",
@@ -99,7 +96,12 @@ function MedicationRow({
             <ChevronRightIcon
               className={`text-muted-foreground size-4 shrink-0 transition-transform ${open ? "rotate-90" : ""}`}
             />
-            {m.name}
+            <span className="flex flex-col">
+              {m.name}
+              {m.substance_name && (
+                <span className="text-muted-foreground text-xs font-normal">{m.substance_name}</span>
+              )}
+            </span>
           </span>
         </TableCell>
         <TableCell className="text-muted-foreground tabular-nums">{m.atc}</TableCell>
@@ -130,27 +132,8 @@ function MedicationRow({
 function ExpandedPanel({ data, nplid }: { data: ExpandedData; nplid: string }) {
   return (
     <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-      {/* Left — substance + packages */}
+      {/* Left — packages */}
       <div className="flex flex-col gap-5">
-        <section>
-          <SectionLabel>Substans</SectionLabel>
-          {data.details.substance ? (
-            <p className="text-sm">
-              {data.details.substance.name_sv}
-              {data.details.substance.name_en &&
-                data.details.substance.name_en !== data.details.substance.name_sv && (
-                  <span className="text-muted-foreground ml-2">
-                    ({data.details.substance.name_en})
-                  </span>
-                )}
-            </p>
-          ) : (
-            <p className="text-muted-foreground text-sm">
-              Ej registrerad i NPL-substansregistret
-            </p>
-          )}
-        </section>
-
         <section>
           <SectionLabel>Förpackningar · {nplid}</SectionLabel>
         {data.packages.length === 0 ? (
@@ -158,7 +141,7 @@ function ExpandedPanel({ data, nplid }: { data: ExpandedData; nplid: string }) {
             Inga förpackningar matchar aktuellt statusfilter
           </p>
         ) : (
-          <div className="flex flex-col gap-1.5 text-sm">
+          <div className="grid grid-cols-1 gap-1.5 text-sm sm:grid-cols-2">
             {data.packages.map((p) => (
               <div key={p.nplpackid} className="flex flex-wrap items-center gap-2">
                 <span>{p.pack_text}</span>
@@ -186,7 +169,7 @@ function ExpandedPanel({ data, nplid }: { data: ExpandedData; nplid: string }) {
             Ingen produktresumé tillgänglig i öppna data
           </p>
         ) : (
-          <div className="flex flex-col gap-4">
+          <div className="max-h-72 overflow-y-auto flex flex-col gap-4">
             {data.details.documents.map((doc) => (
               <DocumentPanel key={doc.id} doc={doc} />
             ))}
@@ -211,20 +194,13 @@ function DocumentPanel({ doc }: { doc: MedicationDocument }) {
       </p>
       {text ? (
         <>
-          {expanded ? (
-            <div
-              className={`${EXPANDED_HEIGHT} overflow-y-auto rounded-md border px-3 py-2 text-sm leading-relaxed whitespace-pre-wrap`}
-            >
-              {text}
-            </div>
-          ) : (
-            <div className="relative">
-              <p className={`${COLLAPSED_LINES} text-sm leading-relaxed whitespace-pre-wrap`}>
-                {text}
-              </p>
-              <div className="from-muted/30 pointer-events-none absolute bottom-0 left-0 right-0 h-5 bg-gradient-to-t to-transparent" />
-            </div>
-          )}
+          <div
+            className={`text-sm leading-relaxed whitespace-pre-wrap ${
+              expanded ? "" : COLLAPSED_LINES
+            }`}
+          >
+            {text}
+          </div>
           <button
             type="button"
             onClick={(e) => { e.stopPropagation(); setExpanded((v) => !v) }}

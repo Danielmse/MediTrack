@@ -19,6 +19,25 @@ from .schemas import (
 router = APIRouter(prefix="/medications", tags=["medications"])
 
 
+async def _with_substance_names(
+    session: SessionDep, meds: Sequence[Medication]
+) -> list[MedicationRead]:
+    """Bulk-load substance names for a batch of medications (one extra query)."""
+    ids = {m.substance_mpa_id for m in meds if m.substance_mpa_id}
+    names: dict[str, str] = {}
+    if ids:
+        rows = (await session.execute(
+            select(Substance.mpa_id, Substance.name_sv).where(Substance.mpa_id.in_(ids))
+        )).all()
+        names = {mpa_id: name for mpa_id, name in rows}
+    result = []
+    for m in meds:
+        r = MedicationRead.model_validate(m)
+        r.substance_name = names.get(m.substance_mpa_id) if m.substance_mpa_id else None
+        result.append(r)
+    return result
+
+
 @router.get("", response_model=MedicationPage)
 async def list_medications(
     session: SessionDep,
@@ -64,7 +83,7 @@ async def list_medications(
 
     total = await session.scalar(count_stmt) or 0
     rows = (await session.scalars(stmt.order_by(Medication.name).limit(limit).offset(offset))).all()
-    items = [MedicationRead.model_validate(row) for row in rows]
+    items = await _with_substance_names(session, rows)
     return MedicationPage(items=items, total=total, limit=limit, offset=offset)
 
 
@@ -90,12 +109,11 @@ async def search_medications(
             .limit(limit)
         )
     ).all()
+    meds = [m for m, _ in rows]
+    reads = await _with_substance_names(session, meds)
     return [
-        MedicationHit(
-            **MedicationRead.model_validate(m).model_dump(),
-            score=round(1.0 - float(distance), 4),
-        )
-        for m, distance in rows
+        MedicationHit(**r.model_dump(), score=round(1.0 - float(dist), 4))
+        for r, (_, dist) in zip(reads, rows, strict=True)
     ]
 
 

@@ -8,6 +8,7 @@ export type Medication = {
   form_name: string
   strength: string | null
   route: string | null
+  substance_name: string | null
 }
 
 export type MedicationPage = {
