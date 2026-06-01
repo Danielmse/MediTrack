@@ -1,11 +1,25 @@
 "use server"
 
-import { getMedicationPackages, type Package } from "./api"
+import {
+  getMedicationDetails,
+  getMedicationPackages,
+  type MedicationDetails,
+  type Package,
+} from "./api"
 
-// Server action: lets the client expand a row to load its packages without the browser
-// calling the internal API directly (the fetch runs server-side — no CORS, no exposed host).
-// live=true → orderable only, live=false → withdrawn only, live=undefined → all.
-// Defaults to true (active only) when the status filter is "active".
-export async function loadPackages(nplid: string, live: boolean | undefined = true): Promise<Package[]> {
-  return getMedicationPackages(nplid, live)
+export type ExpandedData = {
+  details: MedicationDetails
+  packages: Package[]
+}
+
+// Fetch substance, documents, and packages in parallel — all server-side.
+export async function loadExpanded(
+  nplid: string,
+  live: boolean | undefined = true,
+): Promise<ExpandedData> {
+  const [details, packages] = await Promise.all([
+    getMedicationDetails(nplid),
+    getMedicationPackages(nplid, live),
+  ])
+  return { details, packages }
 }

@@ -71,3 +71,28 @@ export async function getMedicationPackages(
   if (!res.ok) throw new Error(`packages request failed: ${res.status}`)
   return res.json()
 }
+
+export type Substance = {
+  mpa_id: string
+  name_sv: string
+  name_en: string | null
+}
+
+export type MedicationDocument = {
+  id: string
+  name: string
+  language: string
+  version_date: string | null
+  text: string | null
+}
+
+export type MedicationDetails = {
+  substance: Substance | null
+  documents: MedicationDocument[]
+}
+
+export async function getMedicationDetails(nplid: string): Promise<MedicationDetails> {
+  const res = await fetch(`${API_URL}/medications/${nplid}/details`, { cache: "no-store" })
+  if (!res.ok) throw new Error(`details request failed: ${res.status}`)
+  return res.json()
+}

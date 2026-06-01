@@ -5,6 +5,28 @@ from pydantic import BaseModel, ConfigDict
 from .models import PackageStatus
 
 
+class SubstanceRead(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+    mpa_id: str
+    name_sv: str
+    name_en: str | None
+
+
+class DocumentRead(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+    id: str
+    name: str
+    language: str
+    version_date: date | None
+    text: str | None
+
+
+class MedicationDetails(BaseModel):
+    """Substance and linked clinical documents for a single medication."""
+    substance: SubstanceRead | None
+    documents: list[DocumentRead]
+
+
 class MedicationRead(BaseModel):
     """A medication as returned by the API — the clinical identity from NPL."""
 

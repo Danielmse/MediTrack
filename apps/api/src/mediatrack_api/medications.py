@@ -6,8 +6,15 @@ from sqlalchemy import func, select
 
 from . import embeddings
 from .deps import SessionDep, get_or_404
-from .models import Medication, Package
-from .schemas import MedicationHit, MedicationPage, MedicationRead, PackageRead
+from .models import Document, Medication, MedicationDocument, Package, Substance
+from .schemas import (
+    DocumentRead,
+    MedicationDetails,
+    MedicationHit,
+    MedicationPage,
+    MedicationRead,
+    PackageRead,
+)
 
 router = APIRouter(prefix="/medications", tags=["medications"])
 
@@ -18,11 +25,11 @@ async def list_medications(
     q: Annotated[str | None, Query(description="Case-insensitive substring match on name")] = None,
     atc: Annotated[str | None, Query(description="ATC code prefix, e.g. N02")] = None,
     form: Annotated[str | None, Query(description="Exact form code, e.g. TABLET")] = None,
-    route: Annotated[str | None, Query(description="Exact route name, e.g. Oral användning")] = None,
+    route: Annotated[str | None, Query(description="Exact route name")] = None,
     limit: Annotated[int, Query(ge=1, le=100)] = 20,
     offset: Annotated[int, Query(ge=0)] = 0,
 ) -> MedicationPage:
-    """List medications, optionally filtered by name substring, ATC prefix, form code, and/or route."""
+    """List medications with optional filters: name substring, ATC prefix, form code, route."""
     stmt = select(Medication)
     count_stmt = select(func.count()).select_from(Medication)
     if q:
@@ -75,6 +82,28 @@ async def search_medications(
         )
         for m, distance in rows
     ]
+
+
+@router.get("/{nplid}/details", response_model=MedicationDetails)
+async def get_medication_details(nplid: str, session: SessionDep) -> MedicationDetails:
+    """Substance and linked clinical documents for a single medication."""
+    med = await get_or_404(session, Medication, nplid, "medication not found")
+    substance = (
+        await session.get(Substance, med.substance_mpa_id)
+        if med.substance_mpa_id else None
+    )
+    docs = (
+        await session.scalars(
+            select(Document)
+            .join(MedicationDocument, MedicationDocument.document_id == Document.id)
+            .where(MedicationDocument.nplid == nplid)
+            .order_by(Document.language, Document.id)
+        )
+    ).all()
+    return MedicationDetails(
+        substance=substance,
+        documents=[DocumentRead.model_validate(d) for d in docs],
+    )
 
 
 @router.get("/{nplid}", response_model=MedicationRead)
