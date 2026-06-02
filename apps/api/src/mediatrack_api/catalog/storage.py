@@ -13,7 +13,7 @@ import boto3
 from botocore.config import Config
 from botocore.exceptions import ClientError
 
-from .config import settings
+from ..config import settings
 
 if TYPE_CHECKING:
     from mypy_boto3_s3 import S3Client

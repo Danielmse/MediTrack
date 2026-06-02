@@ -34,8 +34,8 @@ from sqlalchemy import func, select
 from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from ..database import async_session_factory
 from . import storage
-from .database import async_session_factory
 from .models import Document, Medication, MedicationDocument
 
 if TYPE_CHECKING:

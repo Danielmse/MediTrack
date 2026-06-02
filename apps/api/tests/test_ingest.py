@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-from mediatrack_api.ingest import (
+from mediatrack_api.catalog.ingest import (
     IngestError,
     load_lexicon,
     load_substances,

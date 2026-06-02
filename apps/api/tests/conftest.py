@@ -8,19 +8,21 @@ from httpx import ASGITransport, AsyncClient
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
 
-from mediatrack_api.database import Base, get_db_session
-from mediatrack_api.main import app
-from mediatrack_api.models import (
+from mediatrack_api.catalog.models import (
     EMBEDDING_DIM,
     Medication,
+    Package,
+    Substance,
+)
+from mediatrack_api.database import Base, get_db_session
+from mediatrack_api.main import app
+from mediatrack_api.ordering.models import (
     Order,
     OrderLine,
     OrderStatus,
-    Package,
     StockCard,
     StockTransaction,
     StockTransactionType,
-    Substance,
     Supplier,
     Ward,
     WardType,

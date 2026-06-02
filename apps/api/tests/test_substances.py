@@ -2,7 +2,7 @@
 # nullable foreign key resolves both ways. See notebooks/explore_substances.ipynb.
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from mediatrack_api.models import Medication, Substance
+from mediatrack_api.catalog.models import Medication, Substance
 
 
 async def test_medication_links_to_its_substance(session: AsyncSession) -> None:

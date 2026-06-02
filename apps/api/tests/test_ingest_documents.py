@@ -1,7 +1,7 @@
 from datetime import date
 from pathlib import Path
 
-from mediatrack_api.ingest_documents import document_id, extract_text, parse_index
+from mediatrack_api.catalog.ingest_documents import document_id, extract_text, parse_index
 
 URL_A = "https://docetp.mpa.se/LMF/A_SmPC.pdf"
 URL_B = "https://docetp.mpa.se/LMF/B_SmPC.pdf"

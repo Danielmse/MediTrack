@@ -1,4 +1,4 @@
-from mediatrack_api.embed_medications import clinical_excerpt, compose_text
+from mediatrack_api.catalog.embed_medications import clinical_excerpt, compose_text
 
 
 def test_clinical_excerpt_anchors_at_indication_dropping_boilerplate() -> None:

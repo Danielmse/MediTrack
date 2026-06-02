@@ -23,7 +23,7 @@ uv run fastapi dev src/mediatrack_api/main.py
 Raw data not committed — see [`../../notebooks/README.md`](../../notebooks/README.md):
 
 ```bash
-uv run python -m mediatrack_api.ingest ../../raw_data/npl
+uv run python -m mediatrack_api.catalog.ingest ../../raw_data/npl
 ```
 
 Parses ~43.5k product XML files; upserts `medications` + `packages` (~198k rows).
@@ -37,7 +37,7 @@ curl -sL "https://docetp.mpa.se/LMF/Reports/Lakemedelsfakta%20produktdokument-1.
 
 python scripts/fetch_documents.py --types SmPC   # ~8k PDFs, ~0.8 GB, resumable
 
-uv run python -m mediatrack_api.ingest_documents ../../raw_data/documents
+uv run python -m mediatrack_api.catalog.ingest_documents ../../raw_data/documents
 ```
 
 Populates `documents` (8,018 rows) and `medication_documents` (13,142 links).
@@ -47,7 +47,7 @@ Blobs stored in SeaweedFS; extracted text stored in Postgres.
 
 ```bash
 docker compose up -d embeddings   # Qwen3-Embedding-0.6B via HF TEI on GPU
-uv run python -m mediatrack_api.embed_medications
+uv run python -m mediatrack_api.catalog.embed_medications
 ```
 
 One 1024-dim vector per medication — identity + substance name + a 2000-char
@@ -57,7 +57,7 @@ with an HNSW cosine index. Powers `GET /medications/search`.
 ### 4 — Ordering layer (synthetic)
 
 ```bash
-uv run python -m mediatrack_api.seed_ordering
+uv run python -m mediatrack_api.ordering.seed
 ```
 
 No external data needed. Generates 282 wards, 12 suppliers, 63k price rows,

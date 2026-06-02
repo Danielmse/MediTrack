@@ -4,8 +4,8 @@ from typing import Annotated
 from fastapi import APIRouter, Query
 from sqlalchemy import func, select
 
+from ..deps import SessionDep, get_or_404
 from . import embeddings
-from .deps import SessionDep, get_or_404
 from .models import Document, Medication, MedicationDocument, Package, Substance
 from .schemas import (
     DocumentRead,

@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import httpx
 
-from .config import settings
+from ..config import settings
 
 # Qwen3-Embedding's retrieval instruction for queries; products are embedded as raw text.
 QUERY_PROMPT = (

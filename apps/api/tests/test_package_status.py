@@ -3,7 +3,7 @@
 # boolean model that conflated scheduled with withdrawn (see explore_packages.ipynb).
 from datetime import date, timedelta
 
-from mediatrack_api.models import Package, PackageStatus
+from mediatrack_api.catalog.models import Package, PackageStatus
 
 
 def _package(withdrawal_date: date | None) -> Package:

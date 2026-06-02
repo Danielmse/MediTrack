@@ -4,7 +4,7 @@ from typing import Annotated
 from fastapi import APIRouter, Query
 from sqlalchemy import func, select
 
-from .deps import SessionDep, get_or_404
+from ..deps import SessionDep, get_or_404
 from .models import Order, OrderLine, OrderStatus, StockCard, StockTransaction, Supplier, Ward
 from .schemas import (
     OrderDetail,

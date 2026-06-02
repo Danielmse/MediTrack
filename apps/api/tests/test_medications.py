@@ -1,7 +1,7 @@
 import pytest
 from httpx import AsyncClient
 
-from mediatrack_api.models import EMBEDDING_DIM
+from mediatrack_api.catalog.models import EMBEDDING_DIM
 
 BASE = "/api/v1/medications"
 
@@ -82,7 +82,7 @@ async def test_semantic_search_ranks_by_vector_similarity(
         assert is_query  # the endpoint must embed the query on the query side
         return [query_vector]
 
-    monkeypatch.setattr("mediatrack_api.embeddings.embed", fake_embed)
+    monkeypatch.setattr("mediatrack_api.catalog.embeddings.embed", fake_embed)
     res = await client.get(f"{BASE}/search", params={"q": "medel mot feber"})
     assert res.status_code == 200
     hits = res.json()

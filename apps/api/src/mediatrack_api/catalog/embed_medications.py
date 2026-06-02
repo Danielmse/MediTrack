@@ -19,8 +19,8 @@ from itertools import batched
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from ..database import async_session_factory
 from . import embeddings
-from .database import async_session_factory
 from .models import Document, Medication, MedicationDocument, Substance
 
 # An SmPC is long and shares its structure with every other SmPC (name, composition, form,

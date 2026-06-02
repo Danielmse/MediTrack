@@ -23,7 +23,7 @@ from pathlib import Path
 from sqlalchemy import delete, insert, select, text
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from .database import async_session_factory
+from ..database import async_session_factory
 from .models import (
     Medication,
     Order,

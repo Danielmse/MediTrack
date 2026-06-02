@@ -65,12 +65,12 @@ uv run alembic upgrade head
 uv run fastapi dev src/mediatrack_api/main.py   # → http://127.0.0.1:8000/docs
 
 # 3. Load the catalog (raw NPL data not committed — see notebooks/README.md)
-uv run python -m mediatrack_api.ingest ../../raw_data/npl
-uv run python -m mediatrack_api.ingest_documents ../../raw_data/documents
-uv run python -m mediatrack_api.embed_medications
+uv run python -m mediatrack_api.catalog.ingest ../../raw_data/npl
+uv run python -m mediatrack_api.catalog.ingest_documents ../../raw_data/documents
+uv run python -m mediatrack_api.catalog.embed_medications
 
 # 4. Seed the ordering layer (no external data needed — fully synthetic)
-uv run python -m mediatrack_api.seed_ordering
+uv run python -m mediatrack_api.ordering.seed
 
 # 5. Frontend (separate terminal)
 cd apps/web && npm install
