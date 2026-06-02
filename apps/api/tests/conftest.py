@@ -1,6 +1,6 @@
 import asyncio
 from collections.abc import AsyncIterator
-from datetime import date, timedelta
+from datetime import UTC, date, timedelta
 
 import pytest
 import pytest_asyncio
@@ -10,7 +10,21 @@ from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_asyn
 
 from mediatrack_api.database import Base, get_db_session
 from mediatrack_api.main import app
-from mediatrack_api.models import EMBEDDING_DIM, Medication, Package, Substance
+from mediatrack_api.models import (
+    EMBEDDING_DIM,
+    Medication,
+    Order,
+    OrderLine,
+    OrderStatus,
+    Package,
+    StockCard,
+    StockTransaction,
+    StockTransactionType,
+    Substance,
+    Supplier,
+    Ward,
+    WardType,
+)
 
 # A throwaway database on the dev container — never the dev database itself.
 TEST_DB = "mediatrack_test"
@@ -112,6 +126,94 @@ PACKAGES = [
 ]
 
 
+async def _seed_ordering(session: AsyncSession) -> None:
+    """Seed two suppliers, three wards, two orders with lines, and matching stock cards."""
+    from datetime import date, datetime
+    from decimal import Decimal
+
+    s1 = Supplier(name="Tamro AB", code="TAM", city="Vantaa", avg_transit_days=1)
+    s2 = Supplier(name="Oriola Sverige AB", code="ORI", city="Upplands Väsby", avg_transit_days=2)
+    session.add_all([s1, s2])
+    await session.flush()
+
+    w1 = Ward(name="Kardiologavdelning 1", code="KAR-01", type=WardType.AVDELNING,
+              specialty="Kardiologi", region="Stockholm", bed_count=28,
+              preferred_supplier_id=s1.id)
+    w2 = Ward(name="Akutmottagning", code="AKM-01", type=WardType.AKUTEN,
+              specialty=None, region="Stockholm", bed_count=None,
+              preferred_supplier_id=s1.id)
+    w3 = Ward(name="Onkologimottagning", code="ONK-01", type=WardType.MOTTAGNING,
+              specialty="Onkologi", region="Västra Götaland", bed_count=None,
+              preferred_supplier_id=s2.id)
+    session.add_all([w1, w2, w3])
+    await session.flush()
+
+    # A received order with two lines (one backorder)
+    now = datetime(2024, 3, 15, 9, 0, tzinfo=UTC)
+    o1 = Order(
+        reference_no="ORD-2024-000001",
+        ward_id=w1.id, supplier_id=s1.id,
+        status=OrderStatus.RECEIVED,
+        created_at=now,
+        submitted_at=datetime(2024, 3, 15, 9, 5, tzinfo=UTC),
+        confirmed_at=datetime(2024, 3, 15, 10, 0, tzinfo=UTC),
+        shipped_at=datetime(2024, 3, 15, 14, 0, tzinfo=UTC),
+        expected_delivery_date=date(2024, 3, 16),
+        delivered_at=datetime(2024, 3, 16, 8, 30, tzinfo=UTC),
+        on_time=True, shipment_mode="Road", freight_cost_sek=Decimal("85.00"),
+    )
+    # An in-route order
+    o2 = Order(
+        reference_no="ORD-2024-000002",
+        ward_id=w2.id, supplier_id=s1.id,
+        status=OrderStatus.IN_ROUTE,
+        created_at=datetime(2024, 3, 18, 8, 0, tzinfo=UTC),
+        submitted_at=datetime(2024, 3, 18, 8, 10, tzinfo=UTC),
+        confirmed_at=datetime(2024, 3, 18, 9, 0, tzinfo=UTC),
+        shipped_at=datetime(2024, 3, 18, 15, 0, tzinfo=UTC),
+        expected_delivery_date=date(2024, 3, 19),
+        shipment_mode="Road",
+    )
+    session.add_all([o1, o2])
+    await session.flush()
+
+    # Use the first two packages from the seed
+    pack1 = "00000000000011"
+    pack2 = "00000000000021"
+
+    l1 = OrderLine(order_id=o1.id, nplpackid=pack1,
+                   quantity_ordered=10, quantity_shipped=10, quantity_delivered=10,
+                   unit_price_sek=Decimal("450.00"), total_price_sek=Decimal("4500.00"),
+                   backorder=False)
+    l2 = OrderLine(order_id=o1.id, nplpackid=pack2,
+                   quantity_ordered=5, quantity_shipped=3, quantity_delivered=3,
+                   unit_price_sek=Decimal("890.00"), total_price_sek=Decimal("2670.00"),
+                   backorder=True)   # partial — 2 units backordered
+    l3 = OrderLine(order_id=o2.id, nplpackid=pack1,
+                   quantity_ordered=20, quantity_shipped=20, quantity_delivered=None,
+                   unit_price_sek=Decimal("450.00"), total_price_sek=None, backorder=False)
+    session.add_all([l1, l2, l3])
+    await session.flush()
+
+    # Stock cards (o1 was received, so ward 1 has stock)
+    sc1 = StockCard(ward_id=w1.id, nplpackid=pack1,
+                    quantity_on_hand=10, par_level=5, max_level=20)
+    sc2 = StockCard(ward_id=w1.id, nplpackid=pack2,
+                    quantity_on_hand=3, par_level=4, max_level=15)
+    session.add_all([sc1, sc2])
+    await session.flush()
+
+    # Stock transactions backing the stock cards
+    session.add_all([
+        StockTransaction(ward_id=w1.id, nplpackid=pack1,
+                         type=StockTransactionType.RECEIVE, quantity=10,
+                         order_id=o1.id, reference="ORD-2024-000001"),
+        StockTransaction(ward_id=w1.id, nplpackid=pack2,
+                         type=StockTransactionType.RECEIVE, quantity=3,
+                         order_id=o1.id, reference="ORD-2024-000001"),
+    ])
+
+
 def _unit_vector(axis: int) -> list[float]:
     """A distinct unit embedding along one axis. Seeding each medication with an orthogonal
     vector gives well-separated, deterministic embeddings, so semantic-search ranking is
@@ -144,13 +246,15 @@ async def _build_and_seed() -> None:
             await conn.run_sync(Base.metadata.create_all)
         async with async_sessionmaker(engine, expire_on_commit=False)() as session:
             session.add_all(Substance(**row) for row in SUBSTANCES)
-            await session.flush()  # substances before medications, for the foreign key
+            await session.flush()
             meds = [Medication(**row) for row in SEED]
             for axis, med in enumerate(meds):
-                med.embedding = _unit_vector(axis)  # orthogonal per medication
+                med.embedding = _unit_vector(axis)
             session.add_all(meds)
-            await session.flush()  # medications before packages, for the foreign key
+            await session.flush()
             session.add_all(Package(**row) for row in PACKAGES)
+            await session.flush()
+            await _seed_ordering(session)
             await session.commit()
     finally:
         await engine.dispose()
