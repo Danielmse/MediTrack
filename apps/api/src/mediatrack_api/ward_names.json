@@ -1,0 +1,2258 @@
+[
+  {
+    "name": "ÄlvBacken Barnmedicinavdelning",
+    "code": "STH-AVD-01",
+    "type": "avdelning",
+    "specialty": "Barnmedicin",
+    "region": "Stockholm",
+    "bed_count": 27
+  },
+  {
+    "name": "GripSjukhuset Geriatrikmottagning",
+    "code": "STH-MOT-01",
+    "type": "mottagning",
+    "specialty": "Geriatrik",
+    "region": "Stockholm",
+    "bed_count": null
+  },
+  {
+    "name": "StrandParken Akutmottagning",
+    "code": "STH-AKU-01",
+    "type": "akuten",
+    "specialty": null,
+    "region": "Stockholm",
+    "bed_count": null
+  },
+  {
+    "name": "GranBacken Reumatologiavdelning",
+    "code": "STH-AVD-02",
+    "type": "avdelning",
+    "specialty": "Reumatologi",
+    "region": "Stockholm",
+    "bed_count": 21
+  },
+  {
+    "name": "LundåkerUdden Endokrinologimottagning",
+    "code": "STH-MOT-02",
+    "type": "mottagning",
+    "specialty": "Endokrinologi",
+    "region": "Stockholm",
+    "bed_count": null
+  },
+  {
+    "name": "HamnHemmet Onkologiavdelning",
+    "code": "STH-AVD-03",
+    "type": "avdelning",
+    "specialty": "Onkologi",
+    "region": "Stockholm",
+    "bed_count": 21
+  },
+  {
+    "name": "VästerHolmen Geriatrikmottagning",
+    "code": "STH-MOT-03",
+    "type": "mottagning",
+    "specialty": "Geriatrik",
+    "region": "Stockholm",
+    "bed_count": null
+  },
+  {
+    "name": "VästerTorget Gastroenterologiavdelning",
+    "code": "STH-AVD-04",
+    "type": "avdelning",
+    "specialty": "Gastroenterologi",
+    "region": "Stockholm",
+    "bed_count": 13
+  },
+  {
+    "name": "KustfjällBacken Allmän IVA",
+    "code": "STH-IVA-01",
+    "type": "iva",
+    "specialty": "Allmän IVA",
+    "region": "Stockholm",
+    "bed_count": 14
+  },
+  {
+    "name": "StrandSjukhuset Nefrologiavdelning",
+    "code": "STH-AVD-05",
+    "type": "avdelning",
+    "specialty": "Nefrologi",
+    "region": "Stockholm",
+    "bed_count": 28
+  },
+  {
+    "name": "VikKliniken Ortopediavdelning",
+    "code": "STH-AVD-06",
+    "type": "avdelning",
+    "specialty": "Ortopedi",
+    "region": "Stockholm",
+    "bed_count": 31
+  },
+  {
+    "name": "VikfjordHemmet Ortopediavdelning",
+    "code": "STH-AVD-07",
+    "type": "avdelning",
+    "specialty": "Ortopedi",
+    "region": "Stockholm",
+    "bed_count": 24
+  },
+  {
+    "name": "MittstadHemmet Kirurgiavdelning",
+    "code": "STH-AVD-08",
+    "type": "avdelning",
+    "specialty": "Kirurgi",
+    "region": "Stockholm",
+    "bed_count": 30
+  },
+  {
+    "name": "ÖsterHolmen Brännskade-IVA",
+    "code": "STH-IVA-02",
+    "type": "iva",
+    "specialty": "Brännskade-IVA",
+    "region": "Stockholm",
+    "bed_count": 7
+  },
+  {
+    "name": "StrandbyHolmen Endokrinologiavdelning",
+    "code": "STH-AVD-09",
+    "type": "avdelning",
+    "specialty": "Endokrinologi",
+    "region": "Stockholm",
+    "bed_count": 30
+  },
+  {
+    "name": "RosGården Brännskade-IVA",
+    "code": "STH-IVA-03",
+    "type": "iva",
+    "specialty": "Brännskade-IVA",
+    "region": "Stockholm",
+    "bed_count": 9
+  },
+  {
+    "name": "BjörkGården Psykiatrimottagning",
+    "code": "STH-MOT-04",
+    "type": "mottagning",
+    "specialty": "Psykiatri",
+    "region": "Stockholm",
+    "bed_count": null
+  },
+  {
+    "name": "SkogGården Neuro-IVA",
+    "code": "STH-IVA-04",
+    "type": "iva",
+    "specialty": "Neuro-IVA",
+    "region": "Stockholm",
+    "bed_count": 13
+  },
+  {
+    "name": "GranskogKliniken Psykiatrimottagning",
+    "code": "STH-MOT-05",
+    "type": "mottagning",
+    "specialty": "Psykiatri",
+    "region": "Stockholm",
+    "bed_count": null
+  },
+  {
+    "name": "BottnHolmen Kardiologiavdelning",
+    "code": "STH-AVD-10",
+    "type": "avdelning",
+    "specialty": "Kardiologi",
+    "region": "Stockholm",
+    "bed_count": 30
+  },
+  {
+    "name": "DalKliniken Familjeläkarmottagning",
+    "code": "STH-VCC-01",
+    "type": "vardcentral",
+    "specialty": null,
+    "region": "Stockholm",
+    "bed_count": null
+  },
+  {
+    "name": "EkUdden Gastroenterologiavdelning",
+    "code": "STH-AVD-11",
+    "type": "avdelning",
+    "specialty": "Gastroenterologi",
+    "region": "Stockholm",
+    "bed_count": 20
+  },
+  {
+    "name": "VargKliniken Medicinavdelning",
+    "code": "STH-AVD-12",
+    "type": "avdelning",
+    "specialty": "Medicin",
+    "region": "Stockholm",
+    "bed_count": 40
+  },
+  {
+    "name": "ÖrnGården Infektionsklinikmottagning",
+    "code": "STH-MOT-06",
+    "type": "mottagning",
+    "specialty": "Infektionsklinik",
+    "region": "Stockholm",
+    "bed_count": null
+  },
+  {
+    "name": "MälarUdden Neonatal IVA",
+    "code": "STH-IVA-05",
+    "type": "iva",
+    "specialty": "Neonatal IVA",
+    "region": "Stockholm",
+    "bed_count": 10
+  },
+  {
+    "name": "BergåsUdden Akutmottagning",
+    "code": "STH-AKU-02",
+    "type": "akuten",
+    "specialty": null,
+    "region": "Stockholm",
+    "bed_count": null
+  },
+  {
+    "name": "VästerbergGården Palliativ vård",
+    "code": "STH-ALB-01",
+    "type": "aldreboende",
+    "specialty": null,
+    "region": "Stockholm",
+    "bed_count": 26
+  },
+  {
+    "name": "SkogGården Familjeläkarmottagning",
+    "code": "STH-VCC-02",
+    "type": "vardcentral",
+    "specialty": null,
+    "region": "Stockholm",
+    "bed_count": null
+  },
+  {
+    "name": "DalUdden Kirurgiavdelning",
+    "code": "STH-AVD-13",
+    "type": "avdelning",
+    "specialty": "Kirurgi",
+    "region": "Stockholm",
+    "bed_count": 16
+  },
+  {
+    "name": "LindHolmen Urologimottagning",
+    "code": "STH-MOT-07",
+    "type": "mottagning",
+    "specialty": "Urologi",
+    "region": "Stockholm",
+    "bed_count": null
+  },
+  {
+    "name": "EkTorget Familjeläkarmottagning",
+    "code": "STH-VCC-03",
+    "type": "vardcentral",
+    "specialty": null,
+    "region": "Stockholm",
+    "bed_count": null
+  },
+  {
+    "name": "VikfjordGården Geriatrikavdelning",
+    "code": "STH-AVD-14",
+    "type": "avdelning",
+    "specialty": "Geriatrik",
+    "region": "Stockholm",
+    "bed_count": 28
+  },
+  {
+    "name": "GranSjukhuset Onkologiavdelning",
+    "code": "STH-AVD-15",
+    "type": "avdelning",
+    "specialty": "Onkologi",
+    "region": "Stockholm",
+    "bed_count": 14
+  },
+  {
+    "name": "SjöGården Hudmottagningmottagning",
+    "code": "STH-MOT-08",
+    "type": "mottagning",
+    "specialty": "Hudmottagning",
+    "region": "Stockholm",
+    "bed_count": null
+  },
+  {
+    "name": "NorrTorget Neurologiavdelning",
+    "code": "STH-AVD-16",
+    "type": "avdelning",
+    "specialty": "Neurologi",
+    "region": "Stockholm",
+    "bed_count": 36
+  },
+  {
+    "name": "SkogsvägenGården Medicinavdelning",
+    "code": "STH-AVD-17",
+    "type": "avdelning",
+    "specialty": "Medicin",
+    "region": "Stockholm",
+    "bed_count": 17
+  },
+  {
+    "name": "VästerbergParken Hematologiavdelning",
+    "code": "STH-AVD-18",
+    "type": "avdelning",
+    "specialty": "Hematologi",
+    "region": "Stockholm",
+    "bed_count": 29
+  },
+  {
+    "name": "BergKliniken Kardiologiavdelning",
+    "code": "STH-AVD-19",
+    "type": "avdelning",
+    "specialty": "Kardiologi",
+    "region": "Stockholm",
+    "bed_count": 40
+  },
+  {
+    "name": "ÖstervikSjukhuset Medicinmottagning",
+    "code": "STH-MOT-09",
+    "type": "mottagning",
+    "specialty": "Medicin",
+    "region": "Stockholm",
+    "bed_count": null
+  },
+  {
+    "name": "ÖrnHolmen Familjeläkarmottagning",
+    "code": "STH-VCC-04",
+    "type": "vardcentral",
+    "specialty": null,
+    "region": "Stockholm",
+    "bed_count": null
+  },
+  {
+    "name": "HamnParken Brännskade-IVA",
+    "code": "STH-IVA-06",
+    "type": "iva",
+    "specialty": "Brännskade-IVA",
+    "region": "Stockholm",
+    "bed_count": 8
+  },
+  {
+    "name": "AlTorget Neurologiavdelning",
+    "code": "STH-AVD-20",
+    "type": "avdelning",
+    "specialty": "Neurologi",
+    "region": "Stockholm",
+    "bed_count": 40
+  },
+  {
+    "name": "VargHemmet Allmän IVA",
+    "code": "STH-IVA-07",
+    "type": "iva",
+    "specialty": "Allmän IVA",
+    "region": "Stockholm",
+    "bed_count": 16
+  },
+  {
+    "name": "BjörkKliniken Barnakuten",
+    "code": "STH-AKU-03",
+    "type": "akuten",
+    "specialty": null,
+    "region": "Stockholm",
+    "bed_count": null
+  },
+  {
+    "name": "ÄlvHolmen Gastroenterologimottagning",
+    "code": "STH-MOT-10",
+    "type": "mottagning",
+    "specialty": "Gastroenterologi",
+    "region": "Stockholm",
+    "bed_count": null
+  },
+  {
+    "name": "BjörkebergCentret Familjeläkarmottagning",
+    "code": "STH-VCC-05",
+    "type": "vardcentral",
+    "specialty": null,
+    "region": "Stockholm",
+    "bed_count": null
+  },
+  {
+    "name": "StrandCentret Infektionsklinikavdelning",
+    "code": "STH-AVD-21",
+    "type": "avdelning",
+    "specialty": "Infektionsklinik",
+    "region": "Stockholm",
+    "bed_count": 40
+  },
+  {
+    "name": "SöderCentret Endokrinologiavdelning",
+    "code": "STH-AVD-22",
+    "type": "avdelning",
+    "specialty": "Endokrinologi",
+    "region": "Stockholm",
+    "bed_count": 35
+  },
+  {
+    "name": "LiljeParken Familjeläkarmottagning",
+    "code": "STH-VCC-06",
+    "type": "vardcentral",
+    "specialty": null,
+    "region": "Stockholm",
+    "bed_count": null
+  },
+  {
+    "name": "LönnCentret Infektionsklinikavdelning",
+    "code": "STH-AVD-23",
+    "type": "avdelning",
+    "specialty": "Infektionsklinik",
+    "region": "Stockholm",
+    "bed_count": 37
+  },
+  {
+    "name": "LoSjukhuset Allmän IVA",
+    "code": "STH-IVA-08",
+    "type": "iva",
+    "specialty": "Allmän IVA",
+    "region": "Stockholm",
+    "bed_count": 13
+  },
+  {
+    "name": "AskHemmet Familjeläkarmottagning",
+    "code": "STH-VCC-07",
+    "type": "vardcentral",
+    "specialty": null,
+    "region": "Stockholm",
+    "bed_count": null
+  },
+  {
+    "name": "VargGården Hematologiavdelning",
+    "code": "STH-AVD-24",
+    "type": "avdelning",
+    "specialty": "Hematologi",
+    "region": "Stockholm",
+    "bed_count": 38
+  },
+  {
+    "name": "AskSjukhuset Infektionsklinikavdelning",
+    "code": "STH-AVD-25",
+    "type": "avdelning",
+    "specialty": "Infektionsklinik",
+    "region": "Stockholm",
+    "bed_count": 33
+  },
+  {
+    "name": "GripTorget Geriatrikavdelning",
+    "code": "STH-AVD-26",
+    "type": "avdelning",
+    "specialty": "Geriatrik",
+    "region": "Stockholm",
+    "bed_count": 20
+  },
+  {
+    "name": "LönnstadGården Demensvård",
+    "code": "STH-ALB-02",
+    "type": "aldreboende",
+    "specialty": null,
+    "region": "Stockholm",
+    "bed_count": 42
+  },
+  {
+    "name": "GripUdden Nefrologiavdelning",
+    "code": "STH-AVD-27",
+    "type": "avdelning",
+    "specialty": "Nefrologi",
+    "region": "Stockholm",
+    "bed_count": 22
+  },
+  {
+    "name": "BergGården Allmän IVA",
+    "code": "STH-IVA-09",
+    "type": "iva",
+    "specialty": "Allmän IVA",
+    "region": "Stockholm",
+    "bed_count": 8
+  },
+  {
+    "name": "ÖsterKliniken Urologiavdelning",
+    "code": "STH-AVD-28",
+    "type": "avdelning",
+    "specialty": "Urologi",
+    "region": "Stockholm",
+    "bed_count": 31
+  },
+  {
+    "name": "VargTorget Somatisk vård",
+    "code": "STH-ALB-03",
+    "type": "aldreboende",
+    "specialty": null,
+    "region": "Stockholm",
+    "bed_count": 47
+  },
+  {
+    "name": "NorrtorgetKliniken Allergimottagning",
+    "code": "STH-MOT-11",
+    "type": "mottagning",
+    "specialty": "Allergi",
+    "region": "Stockholm",
+    "bed_count": null
+  },
+  {
+    "name": "MittstadHemmet Reumatologimottagning",
+    "code": "STH-MOT-12",
+    "type": "mottagning",
+    "specialty": "Reumatologi",
+    "region": "Stockholm",
+    "bed_count": null
+  },
+  {
+    "name": "ÖsterParken Urologiavdelning",
+    "code": "STH-AVD-29",
+    "type": "avdelning",
+    "specialty": "Urologi",
+    "region": "Stockholm",
+    "bed_count": 12
+  },
+  {
+    "name": "ÖstervikHemmet Brännskade-IVA",
+    "code": "STH-IVA-10",
+    "type": "iva",
+    "specialty": "Brännskade-IVA",
+    "region": "Stockholm",
+    "bed_count": 11
+  },
+  {
+    "name": "MittTorget Somatisk vård",
+    "code": "STH-ALB-04",
+    "type": "aldreboende",
+    "specialty": null,
+    "region": "Stockholm",
+    "bed_count": 59
+  },
+  {
+    "name": "StrandbyKliniken Psykiatrimottagning",
+    "code": "STH-MOT-13",
+    "type": "mottagning",
+    "specialty": "Psykiatri",
+    "region": "Stockholm",
+    "bed_count": null
+  },
+  {
+    "name": "NorrtorgetGården Gynekologiavdelning",
+    "code": "STH-AVD-30",
+    "type": "avdelning",
+    "specialty": "Gynekologi",
+    "region": "Stockholm",
+    "bed_count": 33
+  },
+  {
+    "name": "RosParken Endokrinologimottagning",
+    "code": "STH-MOT-14",
+    "type": "mottagning",
+    "specialty": "Endokrinologi",
+    "region": "Stockholm",
+    "bed_count": null
+  },
+  {
+    "name": "VästerbergCentret Hjärt-IVA",
+    "code": "STH-IVA-11",
+    "type": "iva",
+    "specialty": "Hjärt-IVA",
+    "region": "Stockholm",
+    "bed_count": 9
+  },
+  {
+    "name": "StrandbyParken Endokrinologimottagning",
+    "code": "STH-MOT-15",
+    "type": "mottagning",
+    "specialty": "Endokrinologi",
+    "region": "Stockholm",
+    "bed_count": null
+  },
+  {
+    "name": "VikfjordCentret Familjeläkarmottagning",
+    "code": "STH-VCC-08",
+    "type": "vardcentral",
+    "specialty": null,
+    "region": "Stockholm",
+    "bed_count": null
+  },
+  {
+    "name": "MittstadGården Palliativ vård",
+    "code": "STH-ALB-05",
+    "type": "aldreboende",
+    "specialty": null,
+    "region": "Stockholm",
+    "bed_count": 45
+  },
+  {
+    "name": "VästerbergSjukhuset Barnakuten",
+    "code": "STH-AKU-04",
+    "type": "akuten",
+    "specialty": null,
+    "region": "Stockholm",
+    "bed_count": null
+  },
+  {
+    "name": "EkParken Gynekologiavdelning",
+    "code": "STH-AVD-31",
+    "type": "avdelning",
+    "specialty": "Gynekologi",
+    "region": "Stockholm",
+    "bed_count": 37
+  },
+  {
+    "name": "KustfjällHolmen Familjeläkarmottagning",
+    "code": "STH-VCC-09",
+    "type": "vardcentral",
+    "specialty": null,
+    "region": "Stockholm",
+    "bed_count": null
+  },
+  {
+    "name": "HamnvägenTorget Barnakuten",
+    "code": "VGR-AKU-01",
+    "type": "akuten",
+    "specialty": null,
+    "region": "Västra Götaland",
+    "bed_count": null
+  },
+  {
+    "name": "MälarHemmet Hematologiavdelning",
+    "code": "VGR-AVD-01",
+    "type": "avdelning",
+    "specialty": "Hematologi",
+    "region": "Västra Götaland",
+    "bed_count": 28
+  },
+  {
+    "name": "GotlCentret Familjeläkarmottagning",
+    "code": "VGR-VCC-01",
+    "type": "vardcentral",
+    "specialty": null,
+    "region": "Västra Götaland",
+    "bed_count": null
+  },
+  {
+    "name": "StrandbyKliniken Barnakuten",
+    "code": "VGR-AKU-02",
+    "type": "akuten",
+    "specialty": null,
+    "region": "Västra Götaland",
+    "bed_count": null
+  },
+  {
+    "name": "StrandbyHolmen Nefrologiavdelning",
+    "code": "VGR-AVD-02",
+    "type": "avdelning",
+    "specialty": "Nefrologi",
+    "region": "Västra Götaland",
+    "bed_count": 22
+  },
+  {
+    "name": "GranskogHemmet Ortopediavdelning",
+    "code": "VGR-AVD-03",
+    "type": "avdelning",
+    "specialty": "Ortopedi",
+    "region": "Västra Götaland",
+    "bed_count": 33
+  },
+  {
+    "name": "AskHemmet Gynekologimottagning",
+    "code": "VGR-MOT-01",
+    "type": "mottagning",
+    "specialty": "Gynekologi",
+    "region": "Västra Götaland",
+    "bed_count": null
+  },
+  {
+    "name": "SöderSjukhuset Neonatal IVA",
+    "code": "VGR-IVA-01",
+    "type": "iva",
+    "specialty": "Neonatal IVA",
+    "region": "Västra Götaland",
+    "bed_count": 9
+  },
+  {
+    "name": "BergåsKliniken Somatisk vård",
+    "code": "VGR-ALB-01",
+    "type": "aldreboende",
+    "specialty": null,
+    "region": "Västra Götaland",
+    "bed_count": 49
+  },
+  {
+    "name": "SkogsvägenHolmen Endokrinologiavdelning",
+    "code": "VGR-AVD-04",
+    "type": "avdelning",
+    "specialty": "Endokrinologi",
+    "region": "Västra Götaland",
+    "bed_count": 18
+  },
+  {
+    "name": "ÖlandParken Reumatologiavdelning",
+    "code": "VGR-AVD-05",
+    "type": "avdelning",
+    "specialty": "Reumatologi",
+    "region": "Västra Götaland",
+    "bed_count": 19
+  },
+  {
+    "name": "HamnvägenSjukhuset Medicinavdelning",
+    "code": "VGR-AVD-06",
+    "type": "avdelning",
+    "specialty": "Medicin",
+    "region": "Västra Götaland",
+    "bed_count": 40
+  },
+  {
+    "name": "LönnstadParken Kirurgiavdelning",
+    "code": "VGR-AVD-07",
+    "type": "avdelning",
+    "specialty": "Kirurgi",
+    "region": "Västra Götaland",
+    "bed_count": 19
+  },
+  {
+    "name": "LundåkerUdden Barnmedicinavdelning",
+    "code": "VGR-AVD-08",
+    "type": "avdelning",
+    "specialty": "Barnmedicin",
+    "region": "Västra Götaland",
+    "bed_count": 26
+  },
+  {
+    "name": "VästerUdden Familjeläkarmottagning",
+    "code": "VGR-VCC-02",
+    "type": "vardcentral",
+    "specialty": null,
+    "region": "Västra Götaland",
+    "bed_count": null
+  },
+  {
+    "name": "BergBacken Infektionsklinikmottagning",
+    "code": "VGR-MOT-02",
+    "type": "mottagning",
+    "specialty": "Infektionsklinik",
+    "region": "Västra Götaland",
+    "bed_count": null
+  },
+  {
+    "name": "SkogBacken Familjeläkarmottagning",
+    "code": "VGR-VCC-03",
+    "type": "vardcentral",
+    "specialty": null,
+    "region": "Västra Götaland",
+    "bed_count": null
+  },
+  {
+    "name": "VästerbergHolmen Brännskade-IVA",
+    "code": "VGR-IVA-02",
+    "type": "iva",
+    "specialty": "Brännskade-IVA",
+    "region": "Västra Götaland",
+    "bed_count": 11
+  },
+  {
+    "name": "BergåsUdden Hematologiavdelning",
+    "code": "VGR-AVD-09",
+    "type": "avdelning",
+    "specialty": "Hematologi",
+    "region": "Västra Götaland",
+    "bed_count": 25
+  },
+  {
+    "name": "MälarCentret Brännskade-IVA",
+    "code": "VGR-IVA-03",
+    "type": "iva",
+    "specialty": "Brännskade-IVA",
+    "region": "Västra Götaland",
+    "bed_count": 13
+  },
+  {
+    "name": "MälarGården Familjeläkarmottagning",
+    "code": "VGR-VCC-04",
+    "type": "vardcentral",
+    "specialty": null,
+    "region": "Västra Götaland",
+    "bed_count": null
+  },
+  {
+    "name": "SkogsvägenGården Infektionsklinikavdelning",
+    "code": "VGR-AVD-10",
+    "type": "avdelning",
+    "specialty": "Infektionsklinik",
+    "region": "Västra Götaland",
+    "bed_count": 36
+  },
+  {
+    "name": "ÖlandHemmet Nefrologiavdelning",
+    "code": "VGR-AVD-11",
+    "type": "avdelning",
+    "specialty": "Nefrologi",
+    "region": "Västra Götaland",
+    "bed_count": 20
+  },
+  {
+    "name": "MittGården Hematologiavdelning",
+    "code": "VGR-AVD-12",
+    "type": "avdelning",
+    "specialty": "Hematologi",
+    "region": "Västra Götaland",
+    "bed_count": 19
+  },
+  {
+    "name": "LiljeTorget Urologiavdelning",
+    "code": "VGR-AVD-13",
+    "type": "avdelning",
+    "specialty": "Urologi",
+    "region": "Västra Götaland",
+    "bed_count": 40
+  },
+  {
+    "name": "KustCentret Gastroenterologiavdelning",
+    "code": "VGR-AVD-14",
+    "type": "avdelning",
+    "specialty": "Gastroenterologi",
+    "region": "Västra Götaland",
+    "bed_count": 16
+  },
+  {
+    "name": "LoCentret Neonatal IVA",
+    "code": "VGR-IVA-04",
+    "type": "iva",
+    "specialty": "Neonatal IVA",
+    "region": "Västra Götaland",
+    "bed_count": 9
+  },
+  {
+    "name": "ÄlvParken Ortopediavdelning",
+    "code": "VGR-AVD-15",
+    "type": "avdelning",
+    "specialty": "Ortopedi",
+    "region": "Västra Götaland",
+    "bed_count": 22
+  },
+  {
+    "name": "BottnParken Gastroenterologimottagning",
+    "code": "VGR-MOT-03",
+    "type": "mottagning",
+    "specialty": "Gastroenterologi",
+    "region": "Västra Götaland",
+    "bed_count": null
+  },
+  {
+    "name": "EkParken Neurologimottagning",
+    "code": "VGR-MOT-04",
+    "type": "mottagning",
+    "specialty": "Neurologi",
+    "region": "Västra Götaland",
+    "bed_count": null
+  },
+  {
+    "name": "LönnstadHolmen Reumatologimottagning",
+    "code": "VGR-MOT-05",
+    "type": "mottagning",
+    "specialty": "Reumatologi",
+    "region": "Västra Götaland",
+    "bed_count": null
+  },
+  {
+    "name": "GranskogHolmen Kardiologimottagning",
+    "code": "VGR-MOT-06",
+    "type": "mottagning",
+    "specialty": "Kardiologi",
+    "region": "Västra Götaland",
+    "bed_count": null
+  },
+  {
+    "name": "GotlSjukhuset Reumatologiavdelning",
+    "code": "VGR-AVD-16",
+    "type": "avdelning",
+    "specialty": "Reumatologi",
+    "region": "Västra Götaland",
+    "bed_count": 23
+  },
+  {
+    "name": "GranskogParken Gynekologimottagning",
+    "code": "VGR-MOT-07",
+    "type": "mottagning",
+    "specialty": "Gynekologi",
+    "region": "Västra Götaland",
+    "bed_count": null
+  },
+  {
+    "name": "ÖstervikUdden Endokrinologimottagning",
+    "code": "VGR-MOT-08",
+    "type": "mottagning",
+    "specialty": "Endokrinologi",
+    "region": "Västra Götaland",
+    "bed_count": null
+  },
+  {
+    "name": "ÖlandHemmet Infektionsklinikavdelning",
+    "code": "VGR-AVD-17",
+    "type": "avdelning",
+    "specialty": "Infektionsklinik",
+    "region": "Västra Götaland",
+    "bed_count": 20
+  },
+  {
+    "name": "ÖlandSjukhuset Endokrinologimottagning",
+    "code": "VGR-MOT-09",
+    "type": "mottagning",
+    "specialty": "Endokrinologi",
+    "region": "Västra Götaland",
+    "bed_count": null
+  },
+  {
+    "name": "LoTorget Familjeläkarmottagning",
+    "code": "VGR-VCC-05",
+    "type": "vardcentral",
+    "specialty": null,
+    "region": "Västra Götaland",
+    "bed_count": null
+  },
+  {
+    "name": "AskbackenCentret Reumatologimottagning",
+    "code": "VGR-MOT-10",
+    "type": "mottagning",
+    "specialty": "Reumatologi",
+    "region": "Västra Götaland",
+    "bed_count": null
+  },
+  {
+    "name": "SkogHolmen Somatisk vård",
+    "code": "VGR-ALB-02",
+    "type": "aldreboende",
+    "specialty": null,
+    "region": "Västra Götaland",
+    "bed_count": 54
+  },
+  {
+    "name": "GripHolmen Kardiologiavdelning",
+    "code": "VGR-AVD-18",
+    "type": "avdelning",
+    "specialty": "Kardiologi",
+    "region": "Västra Götaland",
+    "bed_count": 30
+  },
+  {
+    "name": "SöderKliniken Palliativ vård",
+    "code": "VGR-ALB-03",
+    "type": "aldreboende",
+    "specialty": null,
+    "region": "Västra Götaland",
+    "bed_count": 47
+  },
+  {
+    "name": "BottnCentret Medicinavdelning",
+    "code": "VGR-AVD-19",
+    "type": "avdelning",
+    "specialty": "Medicin",
+    "region": "Västra Götaland",
+    "bed_count": 13
+  },
+  {
+    "name": "LoTorget Urologimottagning",
+    "code": "VGR-MOT-11",
+    "type": "mottagning",
+    "specialty": "Urologi",
+    "region": "Västra Götaland",
+    "bed_count": null
+  },
+  {
+    "name": "BottnTorget Demensvård",
+    "code": "VGR-ALB-04",
+    "type": "aldreboende",
+    "specialty": null,
+    "region": "Västra Götaland",
+    "bed_count": 41
+  },
+  {
+    "name": "LönnParken Reumatologiavdelning",
+    "code": "VGR-AVD-20",
+    "type": "avdelning",
+    "specialty": "Reumatologi",
+    "region": "Västra Götaland",
+    "bed_count": 20
+  },
+  {
+    "name": "GotlSjukhuset Ortopediavdelning",
+    "code": "VGR-AVD-21",
+    "type": "avdelning",
+    "specialty": "Ortopedi",
+    "region": "Västra Götaland",
+    "bed_count": 35
+  },
+  {
+    "name": "VästerTorget Gastroenterologimottagning",
+    "code": "VGR-MOT-12",
+    "type": "mottagning",
+    "specialty": "Gastroenterologi",
+    "region": "Västra Götaland",
+    "bed_count": null
+  },
+  {
+    "name": "HamnvägenKliniken Infektionsklinikmottagning",
+    "code": "VGR-MOT-13",
+    "type": "mottagning",
+    "specialty": "Infektionsklinik",
+    "region": "Västra Götaland",
+    "bed_count": null
+  },
+  {
+    "name": "ÖsterSjukhuset Palliativ vård",
+    "code": "VGR-ALB-05",
+    "type": "aldreboende",
+    "specialty": null,
+    "region": "Västra Götaland",
+    "bed_count": 35
+  },
+  {
+    "name": "SöderHolmen Geriatrikmottagning",
+    "code": "VGR-MOT-14",
+    "type": "mottagning",
+    "specialty": "Geriatrik",
+    "region": "Västra Götaland",
+    "bed_count": null
+  },
+  {
+    "name": "BjörkCentret Medicinmottagning",
+    "code": "VGR-MOT-15",
+    "type": "mottagning",
+    "specialty": "Medicin",
+    "region": "Västra Götaland",
+    "bed_count": null
+  },
+  {
+    "name": "StrandbyKliniken Onkologiavdelning",
+    "code": "VGR-AVD-22",
+    "type": "avdelning",
+    "specialty": "Onkologi",
+    "region": "Västra Götaland",
+    "bed_count": 30
+  },
+  {
+    "name": "EkBacken Familjeläkarmottagning",
+    "code": "VGR-VCC-06",
+    "type": "vardcentral",
+    "specialty": null,
+    "region": "Västra Götaland",
+    "bed_count": null
+  },
+  {
+    "name": "LönnstadTorget Urologiavdelning",
+    "code": "VGR-AVD-23",
+    "type": "avdelning",
+    "specialty": "Urologi",
+    "region": "Västra Götaland",
+    "bed_count": 17
+  },
+  {
+    "name": "DalbäckKliniken Brännskade-IVA",
+    "code": "SKN-IVA-01",
+    "type": "iva",
+    "specialty": "Brännskade-IVA",
+    "region": "Skåne",
+    "bed_count": 8
+  },
+  {
+    "name": "DalHolmen Gynekologimottagning",
+    "code": "SKN-MOT-01",
+    "type": "mottagning",
+    "specialty": "Gynekologi",
+    "region": "Skåne",
+    "bed_count": null
+  },
+  {
+    "name": "AlHolmen Demensvård",
+    "code": "SKN-ALB-01",
+    "type": "aldreboende",
+    "specialty": null,
+    "region": "Skåne",
+    "bed_count": 44
+  },
+  {
+    "name": "GripHemmet Familjeläkarmottagning",
+    "code": "SKN-VCC-01",
+    "type": "vardcentral",
+    "specialty": null,
+    "region": "Skåne",
+    "bed_count": null
+  },
+  {
+    "name": "KustfjällHemmet Ortopedimottagning",
+    "code": "SKN-MOT-02",
+    "type": "mottagning",
+    "specialty": "Ortopedi",
+    "region": "Skåne",
+    "bed_count": null
+  },
+  {
+    "name": "LundåkerGården Kirurgiavdelning",
+    "code": "SKN-AVD-01",
+    "type": "avdelning",
+    "specialty": "Kirurgi",
+    "region": "Skåne",
+    "bed_count": 39
+  },
+  {
+    "name": "BergHolmen Allergimottagning",
+    "code": "SKN-MOT-03",
+    "type": "mottagning",
+    "specialty": "Allergi",
+    "region": "Skåne",
+    "bed_count": null
+  },
+  {
+    "name": "VargUdden Neurologiavdelning",
+    "code": "SKN-AVD-02",
+    "type": "avdelning",
+    "specialty": "Neurologi",
+    "region": "Skåne",
+    "bed_count": 25
+  },
+  {
+    "name": "MittUdden Lungmedicinavdelning",
+    "code": "SKN-AVD-03",
+    "type": "avdelning",
+    "specialty": "Lungmedicin",
+    "region": "Skåne",
+    "bed_count": 32
+  },
+  {
+    "name": "NorrParken Psykiatriavdelning",
+    "code": "SKN-AVD-04",
+    "type": "avdelning",
+    "specialty": "Psykiatri",
+    "region": "Skåne",
+    "bed_count": 38
+  },
+  {
+    "name": "DalParken Onkologimottagning",
+    "code": "SKN-MOT-04",
+    "type": "mottagning",
+    "specialty": "Onkologi",
+    "region": "Skåne",
+    "bed_count": null
+  },
+  {
+    "name": "SkogsvägenBacken Somatisk vård",
+    "code": "SKN-ALB-02",
+    "type": "aldreboende",
+    "specialty": null,
+    "region": "Skåne",
+    "bed_count": 29
+  },
+  {
+    "name": "VikUdden Endokrinologimottagning",
+    "code": "SKN-MOT-05",
+    "type": "mottagning",
+    "specialty": "Endokrinologi",
+    "region": "Skåne",
+    "bed_count": null
+  },
+  {
+    "name": "BergåsUdden Urologiavdelning",
+    "code": "SKN-AVD-05",
+    "type": "avdelning",
+    "specialty": "Urologi",
+    "region": "Skåne",
+    "bed_count": 36
+  },
+  {
+    "name": "BottnParken Onkologimottagning",
+    "code": "SKN-MOT-06",
+    "type": "mottagning",
+    "specialty": "Onkologi",
+    "region": "Skåne",
+    "bed_count": null
+  },
+  {
+    "name": "RosHemmet Urologiavdelning",
+    "code": "SKN-AVD-06",
+    "type": "avdelning",
+    "specialty": "Urologi",
+    "region": "Skåne",
+    "bed_count": 38
+  },
+  {
+    "name": "LönnBacken Ortopediavdelning",
+    "code": "SKN-AVD-07",
+    "type": "avdelning",
+    "specialty": "Ortopedi",
+    "region": "Skåne",
+    "bed_count": 19
+  },
+  {
+    "name": "MittstadHolmen Hematologiavdelning",
+    "code": "SKN-AVD-08",
+    "type": "avdelning",
+    "specialty": "Hematologi",
+    "region": "Skåne",
+    "bed_count": 33
+  },
+  {
+    "name": "LiljeSjukhuset Reumatologiavdelning",
+    "code": "SKN-AVD-09",
+    "type": "avdelning",
+    "specialty": "Reumatologi",
+    "region": "Skåne",
+    "bed_count": 27
+  },
+  {
+    "name": "RosCentret Barnakuten",
+    "code": "SKN-AKU-01",
+    "type": "akuten",
+    "specialty": null,
+    "region": "Skåne",
+    "bed_count": null
+  },
+  {
+    "name": "EkTorget Familjeläkarmottagning",
+    "code": "SKN-VCC-02",
+    "type": "vardcentral",
+    "specialty": null,
+    "region": "Skåne",
+    "bed_count": null
+  },
+  {
+    "name": "LiljeGården Urologiavdelning",
+    "code": "SKN-AVD-10",
+    "type": "avdelning",
+    "specialty": "Urologi",
+    "region": "Skåne",
+    "bed_count": 40
+  },
+  {
+    "name": "LundåkerGården Allergimottagning",
+    "code": "SKN-MOT-07",
+    "type": "mottagning",
+    "specialty": "Allergi",
+    "region": "Skåne",
+    "bed_count": null
+  },
+  {
+    "name": "NorrUdden Gastroenterologimottagning",
+    "code": "SKN-MOT-08",
+    "type": "mottagning",
+    "specialty": "Gastroenterologi",
+    "region": "Skåne",
+    "bed_count": null
+  },
+  {
+    "name": "KustHemmet Geriatrikmottagning",
+    "code": "SKN-MOT-09",
+    "type": "mottagning",
+    "specialty": "Geriatrik",
+    "region": "Skåne",
+    "bed_count": null
+  },
+  {
+    "name": "AskbackenParken Familjeläkarmottagning",
+    "code": "SKN-VCC-03",
+    "type": "vardcentral",
+    "specialty": null,
+    "region": "Skåne",
+    "bed_count": null
+  },
+  {
+    "name": "VästerbergHemmet Onkologimottagning",
+    "code": "SKN-MOT-10",
+    "type": "mottagning",
+    "specialty": "Onkologi",
+    "region": "Skåne",
+    "bed_count": null
+  },
+  {
+    "name": "HamnvägenBacken Onkologimottagning",
+    "code": "SKN-MOT-11",
+    "type": "mottagning",
+    "specialty": "Onkologi",
+    "region": "Skåne",
+    "bed_count": null
+  },
+  {
+    "name": "LindholmSjukhuset Hematologiavdelning",
+    "code": "SKN-AVD-11",
+    "type": "avdelning",
+    "specialty": "Hematologi",
+    "region": "Skåne",
+    "bed_count": 14
+  },
+  {
+    "name": "AskParken Gynekologimottagning",
+    "code": "SKN-MOT-12",
+    "type": "mottagning",
+    "specialty": "Gynekologi",
+    "region": "Skåne",
+    "bed_count": null
+  },
+  {
+    "name": "AlHolmen Neonatal IVA",
+    "code": "SKN-IVA-02",
+    "type": "iva",
+    "specialty": "Neonatal IVA",
+    "region": "Skåne",
+    "bed_count": 11
+  },
+  {
+    "name": "GotlUdden Familjeläkarmottagning",
+    "code": "SKN-VCC-04",
+    "type": "vardcentral",
+    "specialty": null,
+    "region": "Skåne",
+    "bed_count": null
+  },
+  {
+    "name": "VargParken Nefrologimottagning",
+    "code": "SKN-MOT-13",
+    "type": "mottagning",
+    "specialty": "Nefrologi",
+    "region": "Skåne",
+    "bed_count": null
+  },
+  {
+    "name": "LiljeTorget Gastroenterologiavdelning",
+    "code": "SKN-AVD-12",
+    "type": "avdelning",
+    "specialty": "Gastroenterologi",
+    "region": "Skåne",
+    "bed_count": 34
+  },
+  {
+    "name": "LönnGården Hematologiavdelning",
+    "code": "SKN-AVD-13",
+    "type": "avdelning",
+    "specialty": "Hematologi",
+    "region": "Skåne",
+    "bed_count": 20
+  },
+  {
+    "name": "AskKliniken Familjeläkarmottagning",
+    "code": "SKN-VCC-05",
+    "type": "vardcentral",
+    "specialty": null,
+    "region": "Skåne",
+    "bed_count": null
+  },
+  {
+    "name": "RosKliniken Geriatrikavdelning",
+    "code": "SKN-AVD-14",
+    "type": "avdelning",
+    "specialty": "Geriatrik",
+    "region": "Skåne",
+    "bed_count": 35
+  },
+  {
+    "name": "ÖstervikCentret Familjeläkarmottagning",
+    "code": "SKN-VCC-06",
+    "type": "vardcentral",
+    "specialty": null,
+    "region": "Skåne",
+    "bed_count": null
+  },
+  {
+    "name": "EkBacken Geriatrikmottagning",
+    "code": "SKN-MOT-14",
+    "type": "mottagning",
+    "specialty": "Geriatrik",
+    "region": "Skåne",
+    "bed_count": null
+  },
+  {
+    "name": "AskbackenHolmen Somatisk vård",
+    "code": "SKN-ALB-03",
+    "type": "aldreboende",
+    "specialty": null,
+    "region": "Skåne",
+    "bed_count": 53
+  },
+  {
+    "name": "LindKliniken Allergimottagning",
+    "code": "UPP-MOT-01",
+    "type": "mottagning",
+    "specialty": "Allergi",
+    "region": "Uppsala",
+    "bed_count": null
+  },
+  {
+    "name": "LindHemmet Geriatrikmottagning",
+    "code": "UPP-MOT-02",
+    "type": "mottagning",
+    "specialty": "Geriatrik",
+    "region": "Uppsala",
+    "bed_count": null
+  },
+  {
+    "name": "VikGården Lungmedicinmottagning",
+    "code": "UPP-MOT-03",
+    "type": "mottagning",
+    "specialty": "Lungmedicin",
+    "region": "Uppsala",
+    "bed_count": null
+  },
+  {
+    "name": "EkholmUdden Allmän IVA",
+    "code": "UPP-IVA-01",
+    "type": "iva",
+    "specialty": "Allmän IVA",
+    "region": "Uppsala",
+    "bed_count": 8
+  },
+  {
+    "name": "ÖsterSjukhuset Urologimottagning",
+    "code": "UPP-MOT-04",
+    "type": "mottagning",
+    "specialty": "Urologi",
+    "region": "Uppsala",
+    "bed_count": null
+  },
+  {
+    "name": "LindCentret Gastroenterologiavdelning",
+    "code": "UPP-AVD-01",
+    "type": "avdelning",
+    "specialty": "Gastroenterologi",
+    "region": "Uppsala",
+    "bed_count": 32
+  },
+  {
+    "name": "DalSjukhuset Somatisk vård",
+    "code": "UPP-ALB-01",
+    "type": "aldreboende",
+    "specialty": null,
+    "region": "Uppsala",
+    "bed_count": 56
+  },
+  {
+    "name": "GotlBacken Hjärt-IVA",
+    "code": "UPP-IVA-02",
+    "type": "iva",
+    "specialty": "Hjärt-IVA",
+    "region": "Uppsala",
+    "bed_count": 13
+  },
+  {
+    "name": "VikSjukhuset Psykiatriavdelning",
+    "code": "UPP-AVD-02",
+    "type": "avdelning",
+    "specialty": "Psykiatri",
+    "region": "Uppsala",
+    "bed_count": 20
+  },
+  {
+    "name": "BergKliniken Onkologiavdelning",
+    "code": "UPP-AVD-03",
+    "type": "avdelning",
+    "specialty": "Onkologi",
+    "region": "Uppsala",
+    "bed_count": 24
+  },
+  {
+    "name": "MittHolmen Onkologiavdelning",
+    "code": "UPP-AVD-04",
+    "type": "avdelning",
+    "specialty": "Onkologi",
+    "region": "Uppsala",
+    "bed_count": 32
+  },
+  {
+    "name": "HamnCentret Allmän IVA",
+    "code": "UPP-IVA-03",
+    "type": "iva",
+    "specialty": "Allmän IVA",
+    "region": "Uppsala",
+    "bed_count": 15
+  },
+  {
+    "name": "KustHemmet Gynekologiavdelning",
+    "code": "UPP-AVD-05",
+    "type": "avdelning",
+    "specialty": "Gynekologi",
+    "region": "Uppsala",
+    "bed_count": 15
+  },
+  {
+    "name": "GranskogParken Gastroenterologiavdelning",
+    "code": "UPP-AVD-06",
+    "type": "avdelning",
+    "specialty": "Gastroenterologi",
+    "region": "Uppsala",
+    "bed_count": 31
+  },
+  {
+    "name": "LindholmHolmen Allergimottagning",
+    "code": "UPP-MOT-05",
+    "type": "mottagning",
+    "specialty": "Allergi",
+    "region": "Uppsala",
+    "bed_count": null
+  },
+  {
+    "name": "LönnstadUdden Infektionsklinikavdelning",
+    "code": "UPP-AVD-07",
+    "type": "avdelning",
+    "specialty": "Infektionsklinik",
+    "region": "Uppsala",
+    "bed_count": 24
+  },
+  {
+    "name": "MälarGården Somatisk vård",
+    "code": "UPP-ALB-02",
+    "type": "aldreboende",
+    "specialty": null,
+    "region": "Uppsala",
+    "bed_count": 57
+  },
+  {
+    "name": "AlHolmen Endokrinologimottagning",
+    "code": "UPP-MOT-06",
+    "type": "mottagning",
+    "specialty": "Endokrinologi",
+    "region": "Uppsala",
+    "bed_count": null
+  },
+  {
+    "name": "VästerHolmen Allergimottagning",
+    "code": "UPP-MOT-07",
+    "type": "mottagning",
+    "specialty": "Allergi",
+    "region": "Uppsala",
+    "bed_count": null
+  },
+  {
+    "name": "GranskogHemmet Kirurgiavdelning",
+    "code": "UPP-AVD-08",
+    "type": "avdelning",
+    "specialty": "Kirurgi",
+    "region": "Uppsala",
+    "bed_count": 32
+  },
+  {
+    "name": "GranKliniken Neonatal IVA",
+    "code": "OST-IVA-01",
+    "type": "iva",
+    "specialty": "Neonatal IVA",
+    "region": "Östergötland",
+    "bed_count": 8
+  },
+  {
+    "name": "VikUdden Infektionsklinikavdelning",
+    "code": "OST-AVD-01",
+    "type": "avdelning",
+    "specialty": "Infektionsklinik",
+    "region": "Östergötland",
+    "bed_count": 14
+  },
+  {
+    "name": "NorrParken Neonatal IVA",
+    "code": "OST-IVA-02",
+    "type": "iva",
+    "specialty": "Neonatal IVA",
+    "region": "Östergötland",
+    "bed_count": 13
+  },
+  {
+    "name": "LindSjukhuset Onkologiavdelning",
+    "code": "OST-AVD-02",
+    "type": "avdelning",
+    "specialty": "Onkologi",
+    "region": "Östergötland",
+    "bed_count": 19
+  },
+  {
+    "name": "LindGården Familjeläkarmottagning",
+    "code": "OST-VCC-01",
+    "type": "vardcentral",
+    "specialty": null,
+    "region": "Östergötland",
+    "bed_count": null
+  },
+  {
+    "name": "MittHemmet Hematologimottagning",
+    "code": "OST-MOT-01",
+    "type": "mottagning",
+    "specialty": "Hematologi",
+    "region": "Östergötland",
+    "bed_count": null
+  },
+  {
+    "name": "LindholmHolmen Urologiavdelning",
+    "code": "OST-AVD-03",
+    "type": "avdelning",
+    "specialty": "Urologi",
+    "region": "Östergötland",
+    "bed_count": 33
+  },
+  {
+    "name": "SjöKliniken Neonatal IVA",
+    "code": "OST-IVA-03",
+    "type": "iva",
+    "specialty": "Neonatal IVA",
+    "region": "Östergötland",
+    "bed_count": 14
+  },
+  {
+    "name": "HamnvägenCentret Infektionsklinikmottagning",
+    "code": "OST-MOT-02",
+    "type": "mottagning",
+    "specialty": "Infektionsklinik",
+    "region": "Östergötland",
+    "bed_count": null
+  },
+  {
+    "name": "HamnKliniken Urologiavdelning",
+    "code": "OST-AVD-04",
+    "type": "avdelning",
+    "specialty": "Urologi",
+    "region": "Östergötland",
+    "bed_count": 13
+  },
+  {
+    "name": "LindholmGården Barnmedicinmottagning",
+    "code": "OST-MOT-03",
+    "type": "mottagning",
+    "specialty": "Barnmedicin",
+    "region": "Östergötland",
+    "bed_count": null
+  },
+  {
+    "name": "BjörkebergHolmen Palliativ vård",
+    "code": "OST-ALB-01",
+    "type": "aldreboende",
+    "specialty": null,
+    "region": "Östergötland",
+    "bed_count": 38
+  },
+  {
+    "name": "BergBacken Hematologimottagning",
+    "code": "OST-MOT-04",
+    "type": "mottagning",
+    "specialty": "Hematologi",
+    "region": "Östergötland",
+    "bed_count": null
+  },
+  {
+    "name": "LundåkerParken Gynekologiavdelning",
+    "code": "OST-AVD-05",
+    "type": "avdelning",
+    "specialty": "Gynekologi",
+    "region": "Östergötland",
+    "bed_count": 20
+  },
+  {
+    "name": "ÖstervikBacken Nefrologimottagning",
+    "code": "OST-MOT-05",
+    "type": "mottagning",
+    "specialty": "Nefrologi",
+    "region": "Östergötland",
+    "bed_count": null
+  },
+  {
+    "name": "KustHolmen Hematologiavdelning",
+    "code": "OST-AVD-06",
+    "type": "avdelning",
+    "specialty": "Hematologi",
+    "region": "Östergötland",
+    "bed_count": 13
+  },
+  {
+    "name": "BjörkebergTorget Endokrinologiavdelning",
+    "code": "OST-AVD-07",
+    "type": "avdelning",
+    "specialty": "Endokrinologi",
+    "region": "Östergötland",
+    "bed_count": 31
+  },
+  {
+    "name": "SöderKliniken Urologiavdelning",
+    "code": "OST-AVD-08",
+    "type": "avdelning",
+    "specialty": "Urologi",
+    "region": "Östergötland",
+    "bed_count": 19
+  },
+  {
+    "name": "GranskogGården Kardiologiavdelning",
+    "code": "DAL-AVD-01",
+    "type": "avdelning",
+    "specialty": "Kardiologi",
+    "region": "Dalarna",
+    "bed_count": 30
+  },
+  {
+    "name": "GranskogCentret Neurologiavdelning",
+    "code": "DAL-AVD-02",
+    "type": "avdelning",
+    "specialty": "Neurologi",
+    "region": "Dalarna",
+    "bed_count": 27
+  },
+  {
+    "name": "HamnvägenBacken Nefrologimottagning",
+    "code": "DAL-MOT-01",
+    "type": "mottagning",
+    "specialty": "Nefrologi",
+    "region": "Dalarna",
+    "bed_count": null
+  },
+  {
+    "name": "VikHolmen Urologiavdelning",
+    "code": "DAL-AVD-03",
+    "type": "avdelning",
+    "specialty": "Urologi",
+    "region": "Dalarna",
+    "bed_count": 25
+  },
+  {
+    "name": "SkogsvägenBacken Akutmottagning",
+    "code": "DAL-AKU-01",
+    "type": "akuten",
+    "specialty": null,
+    "region": "Dalarna",
+    "bed_count": null
+  },
+  {
+    "name": "GotlTorget Familjeläkarmottagning",
+    "code": "DAL-VCC-01",
+    "type": "vardcentral",
+    "specialty": null,
+    "region": "Dalarna",
+    "bed_count": null
+  },
+  {
+    "name": "LiljeTorget Endokrinologiavdelning",
+    "code": "DAL-AVD-04",
+    "type": "avdelning",
+    "specialty": "Endokrinologi",
+    "region": "Dalarna",
+    "bed_count": 33
+  },
+  {
+    "name": "StrandTorget Kirurgiavdelning",
+    "code": "DAL-AVD-05",
+    "type": "avdelning",
+    "specialty": "Kirurgi",
+    "region": "Dalarna",
+    "bed_count": 25
+  },
+  {
+    "name": "LundåkerBacken Familjeläkarmottagning",
+    "code": "DAL-VCC-02",
+    "type": "vardcentral",
+    "specialty": null,
+    "region": "Dalarna",
+    "bed_count": null
+  },
+  {
+    "name": "StrandbyParken Gynekologiavdelning",
+    "code": "DAL-AVD-06",
+    "type": "avdelning",
+    "specialty": "Gynekologi",
+    "region": "Dalarna",
+    "bed_count": 38
+  },
+  {
+    "name": "ÖsterBacken Gastroenterologimottagning",
+    "code": "DAL-MOT-02",
+    "type": "mottagning",
+    "specialty": "Gastroenterologi",
+    "region": "Dalarna",
+    "bed_count": null
+  },
+  {
+    "name": "RosGården Ortopediavdelning",
+    "code": "DAL-AVD-07",
+    "type": "avdelning",
+    "specialty": "Ortopedi",
+    "region": "Dalarna",
+    "bed_count": 22
+  },
+  {
+    "name": "LönnstadParken Kirurgimottagning",
+    "code": "NBT-MOT-01",
+    "type": "mottagning",
+    "specialty": "Kirurgi",
+    "region": "Norrbotten",
+    "bed_count": null
+  },
+  {
+    "name": "NorrtorgetSjukhuset Familjeläkarmottagning",
+    "code": "NBT-VCC-01",
+    "type": "vardcentral",
+    "specialty": null,
+    "region": "Norrbotten",
+    "bed_count": null
+  },
+  {
+    "name": "BottnParken Gastroenterologiavdelning",
+    "code": "NBT-AVD-01",
+    "type": "avdelning",
+    "specialty": "Gastroenterologi",
+    "region": "Norrbotten",
+    "bed_count": 13
+  },
+  {
+    "name": "SöderholmTorget Geriatrikmottagning",
+    "code": "NBT-MOT-02",
+    "type": "mottagning",
+    "specialty": "Geriatrik",
+    "region": "Norrbotten",
+    "bed_count": null
+  },
+  {
+    "name": "SkogsvägenBacken Onkologiavdelning",
+    "code": "NBT-AVD-02",
+    "type": "avdelning",
+    "specialty": "Onkologi",
+    "region": "Norrbotten",
+    "bed_count": 36
+  },
+  {
+    "name": "EkGården Neurologimottagning",
+    "code": "NBT-MOT-03",
+    "type": "mottagning",
+    "specialty": "Neurologi",
+    "region": "Norrbotten",
+    "bed_count": null
+  },
+  {
+    "name": "SkogGården Gastroenterologiavdelning",
+    "code": "NBT-AVD-03",
+    "type": "avdelning",
+    "specialty": "Gastroenterologi",
+    "region": "Norrbotten",
+    "bed_count": 26
+  },
+  {
+    "name": "BergSjukhuset Neuro-IVA",
+    "code": "NBT-IVA-01",
+    "type": "iva",
+    "specialty": "Neuro-IVA",
+    "region": "Norrbotten",
+    "bed_count": 16
+  },
+  {
+    "name": "DalbäckHemmet Familjeläkarmottagning",
+    "code": "NBT-VCC-02",
+    "type": "vardcentral",
+    "specialty": null,
+    "region": "Norrbotten",
+    "bed_count": null
+  },
+  {
+    "name": "AlUdden Barnmedicinmottagning",
+    "code": "NBT-MOT-04",
+    "type": "mottagning",
+    "specialty": "Barnmedicin",
+    "region": "Norrbotten",
+    "bed_count": null
+  },
+  {
+    "name": "VästerbergParken Kardiologimottagning",
+    "code": "NBT-MOT-05",
+    "type": "mottagning",
+    "specialty": "Kardiologi",
+    "region": "Norrbotten",
+    "bed_count": null
+  },
+  {
+    "name": "AskKliniken Allmän IVA",
+    "code": "NBT-IVA-02",
+    "type": "iva",
+    "specialty": "Allmän IVA",
+    "region": "Norrbotten",
+    "bed_count": 13
+  },
+  {
+    "name": "HamnvägenCentret Kirurgiavdelning",
+    "code": "VNR-AVD-01",
+    "type": "avdelning",
+    "specialty": "Kirurgi",
+    "region": "Västernorrland",
+    "bed_count": 27
+  },
+  {
+    "name": "NorrtorgetGården Gynekologimottagning",
+    "code": "VNR-MOT-01",
+    "type": "mottagning",
+    "specialty": "Gynekologi",
+    "region": "Västernorrland",
+    "bed_count": null
+  },
+  {
+    "name": "GotlBacken Endokrinologiavdelning",
+    "code": "VNR-AVD-02",
+    "type": "avdelning",
+    "specialty": "Endokrinologi",
+    "region": "Västernorrland",
+    "bed_count": 19
+  },
+  {
+    "name": "VästerbergCentret Hematologiavdelning",
+    "code": "VNR-AVD-03",
+    "type": "avdelning",
+    "specialty": "Hematologi",
+    "region": "Västernorrland",
+    "bed_count": 24
+  },
+  {
+    "name": "DalbäckUdden Geriatrikavdelning",
+    "code": "VNR-AVD-04",
+    "type": "avdelning",
+    "specialty": "Geriatrik",
+    "region": "Västernorrland",
+    "bed_count": 35
+  },
+  {
+    "name": "MittGården Medicinmottagning",
+    "code": "VNR-MOT-02",
+    "type": "mottagning",
+    "specialty": "Medicin",
+    "region": "Västernorrland",
+    "bed_count": null
+  },
+  {
+    "name": "LiljeUdden Endokrinologiavdelning",
+    "code": "VNR-AVD-05",
+    "type": "avdelning",
+    "specialty": "Endokrinologi",
+    "region": "Västernorrland",
+    "bed_count": 20
+  },
+  {
+    "name": "LindGården Kardiologimottagning",
+    "code": "VNR-MOT-03",
+    "type": "mottagning",
+    "specialty": "Kardiologi",
+    "region": "Västernorrland",
+    "bed_count": null
+  },
+  {
+    "name": "HamnBacken Onkologiavdelning",
+    "code": "VNR-AVD-06",
+    "type": "avdelning",
+    "specialty": "Onkologi",
+    "region": "Västernorrland",
+    "bed_count": 29
+  },
+  {
+    "name": "VargTorget Neuro-IVA",
+    "code": "VNR-IVA-01",
+    "type": "iva",
+    "specialty": "Neuro-IVA",
+    "region": "Västernorrland",
+    "bed_count": 14
+  },
+  {
+    "name": "LoBacken Gastroenterologiavdelning",
+    "code": "JKP-AVD-01",
+    "type": "avdelning",
+    "specialty": "Gastroenterologi",
+    "region": "Jönköping",
+    "bed_count": 22
+  },
+  {
+    "name": "LundåkerHemmet Geriatrikmottagning",
+    "code": "JKP-MOT-01",
+    "type": "mottagning",
+    "specialty": "Geriatrik",
+    "region": "Jönköping",
+    "bed_count": null
+  },
+  {
+    "name": "AskParken Reumatologiavdelning",
+    "code": "JKP-AVD-02",
+    "type": "avdelning",
+    "specialty": "Reumatologi",
+    "region": "Jönköping",
+    "bed_count": 13
+  },
+  {
+    "name": "BjörkebergBacken Somatisk vård",
+    "code": "JKP-ALB-01",
+    "type": "aldreboende",
+    "specialty": null,
+    "region": "Jönköping",
+    "bed_count": 44
+  },
+  {
+    "name": "StrandbyCentret Reumatologiavdelning",
+    "code": "JKP-AVD-03",
+    "type": "avdelning",
+    "specialty": "Reumatologi",
+    "region": "Jönköping",
+    "bed_count": 27
+  },
+  {
+    "name": "SkogUdden Neurologiavdelning",
+    "code": "JKP-AVD-04",
+    "type": "avdelning",
+    "specialty": "Neurologi",
+    "region": "Jönköping",
+    "bed_count": 30
+  },
+  {
+    "name": "DalBacken Psykiatriavdelning",
+    "code": "JKP-AVD-05",
+    "type": "avdelning",
+    "specialty": "Psykiatri",
+    "region": "Jönköping",
+    "bed_count": 15
+  },
+  {
+    "name": "BottnSjukhuset Nefrologiavdelning",
+    "code": "JKP-AVD-06",
+    "type": "avdelning",
+    "specialty": "Nefrologi",
+    "region": "Jönköping",
+    "bed_count": 35
+  },
+  {
+    "name": "ÄlvCentret Medicinavdelning",
+    "code": "JKP-AVD-07",
+    "type": "avdelning",
+    "specialty": "Medicin",
+    "region": "Jönköping",
+    "bed_count": 14
+  },
+  {
+    "name": "LindholmGården Onkologiavdelning",
+    "code": "JKP-AVD-08",
+    "type": "avdelning",
+    "specialty": "Onkologi",
+    "region": "Jönköping",
+    "bed_count": 22
+  },
+  {
+    "name": "LundåkerParken Allergimottagning",
+    "code": "ORE-MOT-01",
+    "type": "mottagning",
+    "specialty": "Allergi",
+    "region": "Örebro",
+    "bed_count": null
+  },
+  {
+    "name": "HamnvägenKliniken Familjeläkarmottagning",
+    "code": "ORE-VCC-01",
+    "type": "vardcentral",
+    "specialty": null,
+    "region": "Örebro",
+    "bed_count": null
+  },
+  {
+    "name": "VikfjordUdden Psykiatriavdelning",
+    "code": "ORE-AVD-01",
+    "type": "avdelning",
+    "specialty": "Psykiatri",
+    "region": "Örebro",
+    "bed_count": 24
+  },
+  {
+    "name": "SkogsvägenBacken Psykiatriavdelning",
+    "code": "ORE-AVD-02",
+    "type": "avdelning",
+    "specialty": "Psykiatri",
+    "region": "Örebro",
+    "bed_count": 39
+  },
+  {
+    "name": "ÖsterHolmen Palliativ vård",
+    "code": "ORE-ALB-01",
+    "type": "aldreboende",
+    "specialty": null,
+    "region": "Örebro",
+    "bed_count": 24
+  },
+  {
+    "name": "SkogsvägenGården Infektionsklinikmottagning",
+    "code": "ORE-MOT-02",
+    "type": "mottagning",
+    "specialty": "Infektionsklinik",
+    "region": "Örebro",
+    "bed_count": null
+  },
+  {
+    "name": "BjörkebergKliniken Demensvård",
+    "code": "ORE-ALB-02",
+    "type": "aldreboende",
+    "specialty": null,
+    "region": "Örebro",
+    "bed_count": 47
+  },
+  {
+    "name": "GranskogKliniken Kirurgiavdelning",
+    "code": "ORE-AVD-03",
+    "type": "avdelning",
+    "specialty": "Kirurgi",
+    "region": "Örebro",
+    "bed_count": 26
+  },
+  {
+    "name": "LundåkerGården Barnmedicinavdelning",
+    "code": "ORE-AVD-04",
+    "type": "avdelning",
+    "specialty": "Barnmedicin",
+    "region": "Örebro",
+    "bed_count": 40
+  },
+  {
+    "name": "ÖsterTorget Kardiologimottagning",
+    "code": "ORE-MOT-03",
+    "type": "mottagning",
+    "specialty": "Kardiologi",
+    "region": "Örebro",
+    "bed_count": null
+  },
+  {
+    "name": "LindholmSjukhuset Familjeläkarmottagning",
+    "code": "HAL-VCC-01",
+    "type": "vardcentral",
+    "specialty": null,
+    "region": "Halland",
+    "bed_count": null
+  },
+  {
+    "name": "VargTorget Gynekologiavdelning",
+    "code": "HAL-AVD-01",
+    "type": "avdelning",
+    "specialty": "Gynekologi",
+    "region": "Halland",
+    "bed_count": 25
+  },
+  {
+    "name": "BjörkUdden Neonatal IVA",
+    "code": "HAL-IVA-01",
+    "type": "iva",
+    "specialty": "Neonatal IVA",
+    "region": "Halland",
+    "bed_count": 12
+  },
+  {
+    "name": "StrandCentret Barnmedicinavdelning",
+    "code": "HAL-AVD-02",
+    "type": "avdelning",
+    "specialty": "Barnmedicin",
+    "region": "Halland",
+    "bed_count": 14
+  },
+  {
+    "name": "BergåsHemmet Reumatologiavdelning",
+    "code": "HAL-AVD-03",
+    "type": "avdelning",
+    "specialty": "Reumatologi",
+    "region": "Halland",
+    "bed_count": 27
+  },
+  {
+    "name": "HamnHemmet Palliativ vård",
+    "code": "HAL-ALB-01",
+    "type": "aldreboende",
+    "specialty": null,
+    "region": "Halland",
+    "bed_count": 49
+  },
+  {
+    "name": "BottnGården Urologiavdelning",
+    "code": "HAL-AVD-04",
+    "type": "avdelning",
+    "specialty": "Urologi",
+    "region": "Halland",
+    "bed_count": 33
+  },
+  {
+    "name": "BottnGården Kardiologiavdelning",
+    "code": "HAL-AVD-05",
+    "type": "avdelning",
+    "specialty": "Kardiologi",
+    "region": "Halland",
+    "bed_count": 33
+  },
+  {
+    "name": "StrandKliniken Gastroenterologiavdelning",
+    "code": "HAL-AVD-06",
+    "type": "avdelning",
+    "specialty": "Gastroenterologi",
+    "region": "Halland",
+    "bed_count": 26
+  },
+  {
+    "name": "KustfjällGården Lungmedicinavdelning",
+    "code": "HAL-AVD-07",
+    "type": "avdelning",
+    "specialty": "Lungmedicin",
+    "region": "Halland",
+    "bed_count": 32
+  },
+  {
+    "name": "LundåkerGården Endokrinologiavdelning",
+    "code": "GAV-AVD-01",
+    "type": "avdelning",
+    "specialty": "Endokrinologi",
+    "region": "Gävleborg",
+    "bed_count": 26
+  },
+  {
+    "name": "LundParken Hjärt-IVA",
+    "code": "GAV-IVA-01",
+    "type": "iva",
+    "specialty": "Hjärt-IVA",
+    "region": "Gävleborg",
+    "bed_count": 13
+  },
+  {
+    "name": "BjörkParken Kirurgiavdelning",
+    "code": "GAV-AVD-02",
+    "type": "avdelning",
+    "specialty": "Kirurgi",
+    "region": "Gävleborg",
+    "bed_count": 30
+  },
+  {
+    "name": "MittstadGården Lungmedicinavdelning",
+    "code": "GAV-AVD-03",
+    "type": "avdelning",
+    "specialty": "Lungmedicin",
+    "region": "Gävleborg",
+    "bed_count": 34
+  },
+  {
+    "name": "SöderParken Gynekologiavdelning",
+    "code": "GAV-AVD-04",
+    "type": "avdelning",
+    "specialty": "Gynekologi",
+    "region": "Gävleborg",
+    "bed_count": 20
+  },
+  {
+    "name": "MittstadSjukhuset Kardiologiavdelning",
+    "code": "GAV-AVD-05",
+    "type": "avdelning",
+    "specialty": "Kardiologi",
+    "region": "Gävleborg",
+    "bed_count": 31
+  },
+  {
+    "name": "LindHemmet Onkologiavdelning",
+    "code": "GAV-AVD-06",
+    "type": "avdelning",
+    "specialty": "Onkologi",
+    "region": "Gävleborg",
+    "bed_count": 31
+  },
+  {
+    "name": "AskHemmet Lungmedicinmottagning",
+    "code": "GAV-MOT-01",
+    "type": "mottagning",
+    "specialty": "Lungmedicin",
+    "region": "Gävleborg",
+    "bed_count": null
+  },
+  {
+    "name": "VikfjordCentret Urologiavdelning",
+    "code": "GAV-AVD-07",
+    "type": "avdelning",
+    "specialty": "Urologi",
+    "region": "Gävleborg",
+    "bed_count": 32
+  },
+  {
+    "name": "SkogsvägenSjukhuset Kirurgiavdelning",
+    "code": "GAV-AVD-08",
+    "type": "avdelning",
+    "specialty": "Kirurgi",
+    "region": "Gävleborg",
+    "bed_count": 21
+  }
+]
