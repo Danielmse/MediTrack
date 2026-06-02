@@ -14,7 +14,11 @@ import {
   SidebarMenuItem,
 } from "@/components/ui/sidebar"
 
-const navItems = [{ title: "Medications", url: "/" }]
+const navItems = [
+  { title: "Medications", url: "/" },
+  { title: "Wards",       url: "/wards" },
+  { title: "Orders",      url: "/orders" },
+]
 
 export function AppSidebar(props: React.ComponentProps<typeof Sidebar>) {
   return (

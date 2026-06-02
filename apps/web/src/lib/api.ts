@@ -103,3 +103,121 @@ export async function getMedicationDetails(nplid: string): Promise<MedicationDet
   if (!res.ok) throw new Error(`details request failed: ${res.status}`)
   return res.json()
 }
+
+// ---------------------------------------------------------------------------
+// Ordering
+// ---------------------------------------------------------------------------
+
+export type Ward = {
+  id: number
+  name: string
+  code: string
+  type: "avdelning" | "mottagning" | "iva" | "vardcentral" | "aldreboende" | "akuten"
+  specialty: string | null
+  region: string
+  bed_count: number | null
+  preferred_supplier_id: number | null
+}
+
+export type WardPage = { items: Ward[]; total: number; limit: number; offset: number }
+
+export type Supplier = { id: number; name: string; code: string; city: string | null; region: string | null; avg_transit_days: number }
+
+export type StockCard = {
+  ward_id: number
+  nplpackid: string
+  quantity_on_hand: number
+  par_level: number | null
+  max_level: number | null
+  last_counted_at: string | null
+}
+
+export type OrderStatus = "creating" | "ordered" | "fulfilling" | "shipped" | "in_route" | "received" | "cancelled"
+
+export type Order = {
+  id: number
+  reference_no: string
+  ward_id: number
+  supplier_id: number
+  status: OrderStatus
+  created_at: string
+  submitted_at: string | null
+  confirmed_at: string | null
+  shipped_at: string | null
+  expected_delivery_date: string | null
+  delivered_at: string | null
+  on_time: boolean | null
+  shipment_mode: string | null
+  freight_cost_sek: string | null
+}
+
+export type OrderLine = {
+  id: number
+  nplpackid: string
+  quantity_ordered: number
+  quantity_shipped: number | null
+  quantity_delivered: number | null
+  unit_price_sek: string
+  total_price_sek: string | null
+  backorder: boolean
+}
+
+export type OrderDetail = Order & { lines: OrderLine[] }
+export type OrderPage = { items: Order[]; total: number; limit: number; offset: number }
+
+export async function listWards(params: { region?: string; type?: string; limit?: number; offset?: number } = {}): Promise<WardPage> {
+  const qs = new URLSearchParams()
+  if (params.region) qs.set("region", params.region)
+  if (params.type) qs.set("type", params.type)
+  qs.set("limit", String(params.limit ?? 50))
+  qs.set("offset", String(params.offset ?? 0))
+  const res = await fetch(`${API_URL}/wards?${qs}`, { cache: "no-store" })
+  if (!res.ok) throw new Error(`wards request failed: ${res.status}`)
+  return res.json()
+}
+
+export async function getWard(id: number): Promise<Ward> {
+  const res = await fetch(`${API_URL}/wards/${id}`, { cache: "no-store" })
+  if (!res.ok) throw new Error(`ward request failed: ${res.status}`)
+  return res.json()
+}
+
+export async function getWardStock(wardId: number): Promise<StockCard[]> {
+  const res = await fetch(`${API_URL}/wards/${wardId}/stock`, { cache: "no-store" })
+  if (!res.ok) throw new Error(`stock request failed: ${res.status}`)
+  return res.json()
+}
+
+export async function getWardOrders(wardId: number, params: { status?: string; limit?: number; offset?: number } = {}): Promise<OrderPage> {
+  const qs = new URLSearchParams()
+  if (params.status) qs.set("status", params.status)
+  qs.set("limit", String(params.limit ?? 25))
+  qs.set("offset", String(params.offset ?? 0))
+  const res = await fetch(`${API_URL}/wards/${wardId}/orders?${qs}`, { cache: "no-store" })
+  if (!res.ok) throw new Error(`ward orders request failed: ${res.status}`)
+  return res.json()
+}
+
+export async function listSuppliers(): Promise<Supplier[]> {
+  const res = await fetch(`${API_URL}/suppliers`, { cache: "no-store" })
+  if (!res.ok) throw new Error(`suppliers request failed: ${res.status}`)
+  return res.json()
+}
+
+export async function listOrders(params: { ward_id?: number; supplier_id?: number; status?: string; limit?: number; offset?: number } = {}): Promise<OrderPage> {
+  const qs = new URLSearchParams()
+  if (params.ward_id) qs.set("ward_id", String(params.ward_id))
+  if (params.supplier_id) qs.set("supplier_id", String(params.supplier_id))
+  if (params.status) qs.set("status", params.status)
+  qs.set("limit", String(params.limit ?? 25))
+  qs.set("offset", String(params.offset ?? 0))
+  const res = await fetch(`${API_URL}/orders?${qs}`, { cache: "no-store" })
+  if (!res.ok) throw new Error(`orders request failed: ${res.status}`)
+  return res.json()
+}
+
+export async function getOrder(id: number): Promise<OrderDetail> {
+  const res = await fetch(`${API_URL}/orders/${id}`, { cache: "no-store" })
+  if (!res.ok) throw new Error(`order request failed: ${res.status}`)
+  return res.json()
+}

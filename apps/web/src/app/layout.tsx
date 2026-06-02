@@ -28,9 +28,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} h-screen overflow-hidden antialiased`}
     >
-      <body className="min-h-full flex flex-col">
+      <body className="h-full overflow-hidden flex flex-col">
         <SidebarProvider
           style={
             {
@@ -39,10 +39,12 @@ export default function RootLayout({
             } as React.CSSProperties
           }
         >
-          <AppSidebar variant="inset" />
-          <SidebarInset>
+          <AppSidebar variant="sidebar" />
+          <SidebarInset className="overflow-hidden flex flex-col">
             <SiteHeader />
-            {children}
+            <div className="flex-1 overflow-hidden">
+              {children}
+            </div>
           </SidebarInset>
         </SidebarProvider>
       </body>

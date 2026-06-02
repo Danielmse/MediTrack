@@ -10,6 +10,7 @@ import {
   SelectContent,
   SelectItem,
   SelectTrigger,
+  SelectSeparator,
   SelectValue,
 } from "@/components/ui/select"
 import { ALL_FORMS, ALL_ROUTES } from "@/lib/forms"
@@ -54,16 +55,16 @@ export function CatalogFilters({
   }
 
   return (
-    <div className="flex flex-col gap-2">
-      {/* Row 1 — search */}
-      <form className="flex gap-2" action="/" method="get">
+    <div className="flex items-center gap-2">
+      {/* Search — hidden inputs carry current filter state */}
+      <form className="flex items-center gap-2 flex-1 max-w-sm" action="/" method="get">
         {form && <input type="hidden" name="form" value={form} />}
         {route && <input type="hidden" name="route" value={route} />}
         {liveFilter !== "active" && <input type="hidden" name="live" value={liveFilter} />}
         {!hasSubstance && <input type="hidden" name="has_substance" value="false" />}
         {!hasDocs && <input type="hidden" name="has_docs" value="false" />}
         {!hasPackages && <input type="hidden" name="has_packages" value="false" />}
-        <div className="relative flex-1 sm:max-w-sm">
+        <div className="relative flex-1">
           <SearchIcon className="text-muted-foreground absolute top-1/2 left-3 size-4 -translate-y-1/2" />
           <Input
             key={`q-${q ?? ""}`}
@@ -76,47 +77,55 @@ export function CatalogFilters({
         <Button type="submit">Search</Button>
       </form>
 
-      {/* Row 2 — form/route dropdowns + filters popover */}
-      <div className="flex flex-wrap gap-2">
-        <Select
-          value={form ?? ""}
-          onValueChange={(val) => router.push(buildHref({ form: val || undefined }))}
-        >
-          <SelectTrigger className="w-52">
-            <SelectValue placeholder="All forms" />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value="">All forms</SelectItem>
-            {ALL_FORMS.map((f) => (
-              <SelectItem key={f.code} value={f.code}>{f.label}</SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
+      {/* Form */}
+      <Select
+        value={form ?? ""}
+        onValueChange={(val) => router.push(buildHref({ form: val || undefined }))}
+      >
+        <SelectTrigger className="w-44">
+          <span className={`flex-1 text-left text-sm truncate${!form ? " text-muted-foreground" : ""}`}>
+            {form ? (ALL_FORMS.find(f => f.code === form)?.label ?? form) : "All forms"}
+          </span>
+        </SelectTrigger>
+        <SelectContent>
+          <SelectItem value="">All forms</SelectItem>
+              <SelectSeparator />
+          {ALL_FORMS.map((f) => (
+            <SelectItem key={f.code} value={f.code}>{f.label}</SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
 
-        <Select
-          value={route ?? ""}
-          onValueChange={(val) => router.push(buildHref({ route: val || undefined }))}
-        >
-          <SelectTrigger className="w-52">
-            <SelectValue placeholder="All routes" />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value="">All routes</SelectItem>
-            {ALL_ROUTES.map((r) => (
-              <SelectItem key={r} value={r}>{r}</SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
+      {/* Route — truncated labels to keep the dropdown clean */}
+      <Select
+        value={route ?? ""}
+        onValueChange={(val) => router.push(buildHref({ route: val || undefined }))}
+      >
+        <SelectTrigger className="w-44">
+          <span className={`flex-1 text-left text-sm truncate${!route ? " text-muted-foreground" : ""}`}>
+            {route ? route.replace(" användning", "").replace("Användning ", "").replace("Administreringsväg ej relevant", "N/A") : "All routes"}
+          </span>
+        </SelectTrigger>
+        <SelectContent>
+          <SelectItem value="">All routes</SelectItem>
+              <SelectSeparator />
+          {ALL_ROUTES.map((r) => (
+            <SelectItem key={r} value={r}>
+              {r.replace(" användning", "").replace("Användning ", "").replace("Administreringsväg ej relevant", "N/A")}
+            </SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
 
-        <FiltersPopover
-          form={form}
-          route={route}
-          liveFilter={liveFilter}
-          hasSubstance={hasSubstance}
-          hasDocs={hasDocs}
-          hasPackages={hasPackages}
-        />
-      </div>
+      {/* More filters */}
+      <FiltersPopover
+        form={form}
+        route={route}
+        liveFilter={liveFilter}
+        hasSubstance={hasSubstance}
+        hasDocs={hasDocs}
+        hasPackages={hasPackages}
+      />
     </div>
   )
 }

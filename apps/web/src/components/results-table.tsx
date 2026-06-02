@@ -1,8 +1,10 @@
 "use client"
 
 import { useState } from "react"
+import Link from "next/link"
 import { ChevronDownIcon, ChevronRightIcon } from "lucide-react"
 
+import { Badge } from "@/components/ui/badge"
 import {
   Table,
   TableBody,
@@ -18,65 +20,64 @@ type Row = Medication | MedicationHit
 
 const COLLAPSED_LINES = "line-clamp-3"
 
-const STATUS_STYLE: Record<Package["status"], string> = {
-  active: "text-emerald-600",
-  scheduled: "text-amber-600",
-  withdrawn: "text-muted-foreground line-through",
+const PKG_STATUS: Record<Package["status"], { label: string; className: string }> = {
+  active:    { label: "Active",     className: "bg-emerald-50 text-emerald-700 border-emerald-200" },
+  scheduled: { label: "Scheduled",  className: "bg-amber-50 text-amber-700 border-amber-200" },
+  withdrawn: { label: "Withdrawn",  className: "bg-muted text-muted-foreground line-through" },
 }
 
 export function ResultsTable({
   rows,
   withMatch,
   live,
+  minRows = 20,
 }: {
   rows: Row[]
   withMatch: boolean
   live: boolean | undefined
+  minRows?: number
 }) {
-  const cols = withMatch ? 6 : 5
   return (
-    <div className="overflow-hidden rounded-lg border">
+    <div className="flex-1 overflow-y-auto min-h-0">
       <Table>
-        <TableHeader>
-          <TableRow>
-            <TableHead>Name</TableHead>
-            <TableHead>ATC</TableHead>
-            <TableHead>Form</TableHead>
-            <TableHead>Strength</TableHead>
+        <TableHeader className="sticky top-0 z-10 bg-background">
+          <TableRow className="hover:bg-transparent">
+            <TableHead className="w-[220px]">Name</TableHead>
+            <TableHead className="w-[160px]">Substance</TableHead>
+            <TableHead className="w-[90px]">ATC</TableHead>
+            <TableHead className="w-[160px]">Form</TableHead>
+            <TableHead className="w-[100px]">Strength</TableHead>
             <TableHead>Route</TableHead>
-            {withMatch && <TableHead className="text-right">Match</TableHead>}
+            {withMatch && <TableHead className="w-[64px] text-right">Match</TableHead>}
           </TableRow>
         </TableHeader>
         <TableBody>
           {rows.map((m) => (
-            <MedicationRow key={m.nplid} m={m} cols={cols} withMatch={withMatch} live={live} />
+            <MedicationRow key={m.nplid} m={m} withMatch={withMatch} live={live} />
           ))}
           {rows.length === 0 && (
             <TableRow>
-              <TableCell colSpan={cols} className="text-muted-foreground h-24 text-center">
+              <TableCell colSpan={withMatch ? 7 : 6} className="h-32 text-center text-muted-foreground">
+
                 No medications match.
               </TableCell>
             </TableRow>
           )}
+          {Array.from({ length: Math.max(0, minRows - rows.length) }).map((_, i) => (
+            <TableRow key={`fill-${i}`} className="pointer-events-none hover:bg-transparent">
+              <TableCell colSpan={withMatch ? 7 : 6} />
+            </TableRow>
+          ))}
         </TableBody>
       </Table>
     </div>
   )
 }
 
-function MedicationRow({
-  m,
-  cols,
-  withMatch,
-  live,
-}: {
-  m: Row
-  cols: number
-  withMatch: boolean
-  live: boolean | undefined
-}) {
+function MedicationRow({ m, withMatch, live }: { m: Row; withMatch: boolean; live: boolean | undefined }) {
   const [open, setOpen] = useState(false)
   const [data, setData] = useState<ExpandedData | null>(null)
+  const cols = withMatch ? 7 : 6
 
   function toggle() {
     const next = !open
@@ -91,36 +92,33 @@ function MedicationRow({
   return (
     <>
       <TableRow className="cursor-pointer" onClick={toggle}>
-        <TableCell className="font-medium">
-          <span className="inline-flex items-center gap-1.5">
-            <ChevronRightIcon
-              className={`text-muted-foreground size-4 shrink-0 transition-transform ${open ? "rotate-90" : ""}`}
-            />
-            <span className="flex flex-col">
-              {m.name}
-              {m.substance_name && (
-                <span className="text-muted-foreground text-xs font-normal">{m.substance_name}</span>
-              )}
-            </span>
+        <TableCell>
+          <span className="flex items-center gap-2">
+            <ChevronRightIcon className={`size-3.5 shrink-0 text-muted-foreground transition-transform ${open ? "rotate-90" : ""}`} />
+            <span className="font-medium">{m.name}</span>
           </span>
         </TableCell>
+        <TableCell className="text-muted-foreground">{m.substance_name ?? "—"}</TableCell>
         <TableCell className="text-muted-foreground tabular-nums">{m.atc}</TableCell>
-        <TableCell>{m.form_name}</TableCell>
-        <TableCell>{m.strength ?? "—"}</TableCell>
-        <TableCell>{m.route ?? "—"}</TableCell>
+        <TableCell className="text-muted-foreground">{m.form_name}</TableCell>
+        <TableCell className="tabular-nums">{m.strength ?? "—"}</TableCell>
+        <TableCell className="text-muted-foreground">{m.route ?? "—"}</TableCell>
         {withMatch && (
-          <TableCell className="text-muted-foreground text-right tabular-nums">
+          <TableCell className="text-right tabular-nums text-muted-foreground">
             {Math.round((m as MedicationHit).score * 100)}%
           </TableCell>
         )}
       </TableRow>
+
       {open && (
-        <TableRow className="bg-muted/30 hover:bg-muted/30">
-          <TableCell colSpan={cols} className="py-4 pr-4 pl-10">
+        <TableRow className="bg-muted/50 hover:bg-muted/50">
+          <TableCell colSpan={cols} className="py-4 pl-9 pr-4">
             {data === null ? (
-              <p className="text-muted-foreground text-sm">Loading…</p>
+              <p className="text-sm text-muted-foreground">Loading…</p>
             ) : (
-              <ExpandedPanel data={data} nplid={m.nplid} />
+              <div className="max-w-4xl">
+                <ExpandedPanel data={data} nplid={m.nplid} />
+              </div>
             )}
           </TableCell>
         </TableRow>
@@ -131,43 +129,40 @@ function MedicationRow({
 
 function ExpandedPanel({ data, nplid }: { data: ExpandedData; nplid: string }) {
   return (
-    <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+    <div className="grid grid-cols-1 gap-10 md:grid-cols-2">
       {/* Left — packages */}
-      <div className="flex flex-col gap-5">
-        <section>
-          <SectionLabel>Förpackningar · {nplid}</SectionLabel>
+      <section className="flex flex-col gap-3">
+        <p className="border-b pb-1.5 text-xs font-medium uppercase tracking-wide text-muted-foreground">
+          Förpackningar · {nplid}
+        </p>
         {data.packages.length === 0 ? (
-          <p className="text-muted-foreground text-sm">
-            Inga förpackningar matchar aktuellt statusfilter
-          </p>
+          <p className="text-sm text-muted-foreground">No packages for current status filter.</p>
         ) : (
-          <div className="grid grid-cols-1 gap-1.5 text-sm sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
             {data.packages.map((p) => (
-              <div key={p.nplpackid} className="flex flex-wrap items-center gap-2">
-                <span>{p.pack_text}</span>
-                <span className={`text-xs ${STATUS_STYLE[p.status]}`}>{p.status}</span>
-                <span className={`text-xs ${p.orderable ? "text-emerald-600" : "text-muted-foreground"}`}>
-                  {p.orderable ? "orderable" : "not orderable"}
+              <div key={p.nplpackid} className="flex items-center justify-between gap-2">
+                <span className="text-sm">{p.pack_text}</span>
+                <span className="flex shrink-0 items-center gap-1.5">
+                  <Badge variant="outline" className={`text-xs ${PKG_STATUS[p.status].className}`}>
+                    {PKG_STATUS[p.status].label}
+                  </Badge>
+                  {p.withdrawal_date && (
+                    <span className="text-xs text-muted-foreground tabular-nums">{p.withdrawal_date}</span>
+                  )}
                 </span>
-                {p.withdrawal_date && (
-                  <span className="text-muted-foreground text-xs tabular-nums">
-                    {p.withdrawal_date}
-                  </span>
-                )}
               </div>
             ))}
           </div>
         )}
-        </section>
-      </div>
+      </section>
 
-      {/* Right — Produktresumé */}
-      <section>
-        <SectionLabel>Produktresumé (SmPC)</SectionLabel>
+      {/* Right — SmPC */}
+      <section className="flex flex-col gap-3">
+        <p className="border-b pb-1.5 text-xs font-medium uppercase tracking-wide text-muted-foreground">
+          Produktresumé (SmPC)
+        </p>
         {data.details.documents.length === 0 ? (
-          <p className="text-muted-foreground text-sm">
-            Ingen produktresumé tillgänglig i öppna data
-          </p>
+          <p className="text-sm text-muted-foreground">No SmPC available in open data.</p>
         ) : (
           <div className="max-h-72 overflow-y-auto flex flex-col gap-4">
             {data.details.documents.map((doc) => (
@@ -186,43 +181,27 @@ function DocumentPanel({ doc }: { doc: MedicationDocument }) {
 
   return (
     <div className="flex flex-col gap-1.5">
-      <p className="text-muted-foreground text-xs">
+      <p className="text-xs text-muted-foreground">
         {doc.name} · {doc.language}
-        {doc.version_date && (
-          <span className="ml-1 tabular-nums">· {doc.version_date}</span>
-        )}
+        {doc.version_date && <span className="ml-1 tabular-nums">· {doc.version_date}</span>}
       </p>
       {text ? (
         <>
-          <div
-            className={`text-sm leading-relaxed whitespace-pre-wrap ${
-              expanded ? "" : COLLAPSED_LINES
-            }`}
-          >
+          <p className={`text-sm leading-relaxed whitespace-pre-wrap ${expanded ? "" : COLLAPSED_LINES}`}>
             {text}
-          </div>
+          </p>
           <button
             type="button"
             onClick={(e) => { e.stopPropagation(); setExpanded((v) => !v) }}
-            className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1 self-start text-xs transition-colors"
+            className="inline-flex items-center gap-1 self-start text-xs text-muted-foreground transition-colors hover:text-foreground"
           >
-            <ChevronDownIcon
-              className={`size-3 transition-transform ${expanded ? "rotate-180" : ""}`}
-            />
+            <ChevronDownIcon className={`size-3 transition-transform ${expanded ? "rotate-180" : ""}`} />
             {expanded ? "Visa mindre" : "Visa mer"}
           </button>
         </>
       ) : (
-        <p className="text-muted-foreground text-sm">Ingen text tillgänglig.</p>
+        <p className="text-sm text-muted-foreground">No text available.</p>
       )}
     </div>
-  )
-}
-
-function SectionLabel({ children }: { children: React.ReactNode }) {
-  return (
-    <p className="text-muted-foreground mb-1.5 text-xs font-medium tracking-wide uppercase">
-      {children}
-    </p>
   )
 }
