@@ -12,6 +12,7 @@ schema and the ADRs, the notebooks themselves stay here as the evidence trail.
 | `explore_substances.ipynb` | Profiles the **substance** level to derive the `Substance` enrichment — which of NPL's two substance encodings resolves to a name (the product-level `MPA…` descriptor), at what cardinality (0-or-1), and coverage (~52%). |
 | `explore_documents.ipynb` | Profiles the **product-document** index to derive the `Document` model — every field, the `NplId` join, the `SmPC` (clinical) subset and its PDF dedup, and that the PDFs yield real clinical text. |
 | `explore_embeddings.ipynb` | Plans the **vector data** — model/dimension (Qwen3-Embedding-0.6B, Apache-2.0, 1024-dim, asymmetric), what text to embed per product (identity + substance + a ≤2000-char indication excerpt of each linked SmPC), the SmPC section schema and indication-anchor coverage, and pgvector storage + an HNSW cosine index. |
+| `explore_ordering.ipynb` | *(planned)* Will profile the synthetic ordering dataset — ward type distribution, order frequency, pricing distribution, seasonal pattern, and the OpenLMIS schema choices. |
 
 ## Where to place the data
 
