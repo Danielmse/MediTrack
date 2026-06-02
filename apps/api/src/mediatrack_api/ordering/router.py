@@ -170,12 +170,8 @@ async def get_ward_transactions(
 ) -> Sequence[StockTransaction]:
     """Recent stock transactions for a ward, newest first."""
     await get_or_404(session, Ward, ward_id, "ward not found")
-    stmt = (
-        select(StockTransaction)
-        .where(StockTransaction.ward_id == ward_id)
-        .order_by(StockTransaction.created_at.desc())
-        .limit(limit)
-    )
+    stmt = select(StockTransaction).where(StockTransaction.ward_id == ward_id)
     if nplpackid:
         stmt = stmt.where(StockTransaction.nplpackid == nplpackid)
+    stmt = stmt.order_by(StockTransaction.created_at.desc()).limit(limit)
     return (await session.scalars(stmt)).all()

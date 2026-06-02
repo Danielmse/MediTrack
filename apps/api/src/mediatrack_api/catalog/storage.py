@@ -37,7 +37,11 @@ def ensure_bucket(client: S3Client) -> None:
     """Create the documents bucket if it does not already exist (idempotent)."""
     try:
         client.head_bucket(Bucket=settings.s3_bucket)
-    except ClientError:
+    except ClientError as exc:
+        # 404 = bucket absent → create it; anything else (403 auth, network) re-raises.
+        code = exc.response.get("Error", {}).get("Code", "")  # pyright: ignore[reportUnknownMemberType, reportAttributeAccessIssue]
+        if code not in ("404", "NoSuchBucket"):
+            raise
         client.create_bucket(Bucket=settings.s3_bucket)
 
 

@@ -23,13 +23,12 @@ from pathlib import Path
 from sqlalchemy import delete, insert, select, text
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from ..catalog.models import Medication, Package
 from ..database import async_session_factory
 from .models import (
-    Medication,
     Order,
     OrderLine,
     OrderStatus,
-    Package,
     StockCard,
     StockTransaction,
     StockTransactionType,
@@ -241,7 +240,9 @@ async def _create_prices(
     all_packs = sorted({p for packs in catalog.values() for p in packs})
     rows: list[dict] = []
     for sup in suppliers:
-        covered = RNG.sample(all_packs, int(len(all_packs) * 0.70))
+        # Every package gets at least a base-tier price from every supplier so that
+        # order lines never reference a package with no price row.
+        covered = all_packs
         sup_factor = Decimal(str(round(RNG.uniform(0.92, 1.08), 3)))
         for pack in covered:
             base = (_price() * sup_factor).quantize(Decimal("0.01"))

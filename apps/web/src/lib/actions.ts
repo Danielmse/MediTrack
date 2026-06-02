@@ -15,7 +15,7 @@ export type ExpandedData = {
 // Fetch substance, documents, and packages in parallel — all server-side.
 export async function loadExpanded(
   nplid: string,
-  live: boolean | undefined = true,
+  live: boolean | undefined = undefined,
 ): Promise<ExpandedData> {
   const [details, packages] = await Promise.all([
     getMedicationDetails(nplid),
