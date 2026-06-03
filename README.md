@@ -3,6 +3,8 @@
 **Medication management and ordering tool for Swedish care units (vårdenheter)** —
 built as a technical take-home for Medovia AB.
 
+![MediTrack home page](docs/screenshot-home.png)
+
 ## What it does
 
 MediTrack helps ward staff locate medications and manage inventory and ordering workflows.
