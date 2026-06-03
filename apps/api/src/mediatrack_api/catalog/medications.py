@@ -92,23 +92,42 @@ async def search_medications(
     session: SessionDep,
     q: Annotated[str, Query(min_length=1, description="Natural-language query, e.g. 'mot feber'")],
     limit: Annotated[int, Query(ge=1, le=50)] = 20,
+    form: Annotated[str | None, Query()] = None,
+    route: Annotated[str | None, Query()] = None,
+    has_substance: Annotated[bool | None, Query()] = None,
+    has_docs: Annotated[bool | None, Query()] = None,
+    has_packages: Annotated[bool | None, Query()] = None,
 ) -> list[MedicationHit]:
-    """Semantically search medications by what they treat and contain.
-
-    The query is embedded with the same model as the products and ranked by cosine
-    similarity over the medication vectors (pgvector, HNSW). Products not yet embedded
-    are skipped. Declared before `/{nplid}` so the literal path wins the route match.
-    """
+    """Semantically search medications, respecting the same filters as the list endpoint."""
+    from sqlalchemy import exists, or_, text
     [vector] = await embeddings.embed([q], is_query=True)
     distance = Medication.embedding.cosine_distance(vector)
-    rows = (
-        await session.execute(
-            select(Medication, distance.label("distance"))
-            .where(Medication.embedding.is_not(None))
-            .order_by(distance)
-            .limit(limit)
-        )
-    ).all()
+
+    stmt = (
+        select(Medication, distance.label("distance"))
+        .where(Medication.embedding.is_not(None))
+    )
+    if form:
+        stmt = stmt.where(Medication.form == form)
+    if route:
+        stmt = stmt.where(Medication.route == route)
+    if has_substance is True:
+        stmt = stmt.where(Medication.substance_mpa_id.is_not(None))
+    if has_docs is True:
+        stmt = stmt.where(exists().where(MedicationDocument.nplid == Medication.nplid))
+    if has_packages is True:
+        stmt = stmt.where(exists().where(
+            (Package.nplid == Medication.nplid)
+            & or_(Package.withdrawal_date.is_(None), Package.withdrawal_date > func.current_date())
+        ))
+
+    # Disable index scans so pgvector uses a sequential scan and correctly
+    # applies the WHERE conditions instead of returning HNSW-only candidates.
+    has_filters = any([form, route, has_substance, has_docs, has_packages])
+    if has_filters:
+        await session.execute(text("SET LOCAL enable_indexscan = off"))
+
+    rows = (await session.execute(stmt.order_by(distance).limit(limit))).all()
     meds = [m for m, _ in rows]
     reads = await _with_substance_names(session, meds)
     return [
