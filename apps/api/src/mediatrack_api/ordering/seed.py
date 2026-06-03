@@ -389,7 +389,7 @@ async def _create_stock(
             total_in = ward_rcv.get(pack, 0)
             par    = RNG.randint(2, 8)
             maxl   = par * RNG.randint(3, 6)
-            on_hand = RNG.randint(par, maxl)
+            on_hand = RNG.randint(0, par - 1) if RNG.random() < 0.25 else RNG.randint(par, maxl)
             sc_rows.append({
                 "ward_id": ward.id, "nplpackid": pack,
                 "quantity_on_hand": on_hand,
