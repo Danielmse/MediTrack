@@ -5,11 +5,15 @@ built as a technical take-home for Medovia AB.
 
 ## What it does
 
-MediTrack helps ward staff manage medication inventory and ordering workflows,
-reducing manual processes and patient-safety risks from outdated stock lists and
-email-based ordering. It exposes the full Swedish NPL register as a searchable catalog,
-enriches each product with its substance and clinical documentation, and provides a
+MediTrack helps ward staff locate medications and manage inventory and ordering workflows.
+It exposes the full Swedish NPL register as a semantically searchable catalog, enriches
+each product with its substance and approved clinical documentation (SmPC), and provides a
 synthetic ordering layer modelling the ward → supplier → delivery lifecycle.
+
+Semantic search uses a self-hosted Qwen3-Embedding-0.6B model (Apache 2.0) via Hugging Face
+TEI. Queries are embedded at request time and ranked by cosine similarity over the medication
+vectors (pgvector HNSW). Active catalog filters (form, route, substance, docs, packages) are
+applied as a pre-filter on the eligible set before ranking.
 
 ## Architecture
 
@@ -62,7 +66,7 @@ docker compose up -d            # PostgreSQL 18 + SeaweedFS S3 + Qwen3 embedding
 cd apps/api
 uv sync --extra dev
 uv run alembic upgrade head
-uv run fastapi dev src/mediatrack_api/main.py   # → http://127.0.0.1:8000/docs
+uv run fastapi dev src/mediatrack_api/main.py   # → http://127.0.0.1:8001/docs
 
 # 3. Load the catalog (raw NPL data not committed — see notebooks/README.md)
 uv run python -m mediatrack_api.catalog.ingest ../../raw_data/npl
@@ -74,7 +78,7 @@ uv run python -m mediatrack_api.ordering.seed
 
 # 5. Frontend (separate terminal)
 cd apps/web && npm install
-npm run dev                     # → http://localhost:3000
+npm run dev                     # → http://localhost:3001
 ```
 
 Set `NEXT_PUBLIC_API_URL` in `apps/web/.env.local` to point at the API host/port.
@@ -85,8 +89,8 @@ Set `NEXT_PUBLIC_API_URL` in `apps/web/.env.local` to point at the API host/port
 
 | Method | Path | Description |
 |---|---|---|
-| `GET` | `/api/v1/medications` | List — `q`, `atc`, `form`, `route`, `has_substance`, `has_docs`, `has_packages` |
-| `GET` | `/api/v1/medications/search` | Semantic search over embeddings; returns hits with relevance score |
+| `GET` | `/api/v1/medications` | List — `q`, `atc`, `form`, `route`, `has_substance`, `has_docs`, `has_packages`; paged |
+| `GET` | `/api/v1/medications/search` | Semantic search; same filter params as list; returns hits with relevance score |
 | `GET` | `/api/v1/medications/{nplid}` | Single medication |
 | `GET` | `/api/v1/medications/{nplid}/packages` | Packages; optional `live` filter |
 | `GET` | `/api/v1/medications/{nplid}/details` | Substance name + linked SmPC documents |
@@ -95,13 +99,21 @@ Set `NEXT_PUBLIC_API_URL` in `apps/web/.env.local` to point at the API host/port
 
 | Method | Path | Description |
 |---|---|---|
-| `GET` | `/api/v1/wards` | List — `region`, `type` filters |
-| `GET` | `/api/v1/wards/{id}/stock` | Stock cards (on-hand, par_level, max_level) |
+| `GET` | `/api/v1/wards` | List — `region`, `type` filters; paged |
+| `GET` | `/api/v1/wards/{id}/stock` | Stock cards with product names; on-hand, par_level, max_level |
 | `GET` | `/api/v1/wards/{id}/orders` | Orders for a ward, newest first |
 | `GET` | `/api/v1/wards/{id}/transactions` | Stock movement log, filterable by package |
 | `GET` | `/api/v1/suppliers` | All distributors |
-| `GET` | `/api/v1/orders` | List — `ward_id`, `supplier_id`, `status` filters |
-| `GET` | `/api/v1/orders/{id}` | Order detail with all line items |
+| `GET` | `/api/v1/orders` | List — `ward_id`, `supplier_id`, `status` filters; paged |
+| `GET` | `/api/v1/orders/{id}` | Order detail with line items and product names |
+
+**Analytics**
+
+| Method | Path | Description |
+|---|---|---|
+| `GET` | `/api/v1/dashboard` | Aggregate KPIs: ward count, active packages, below-par items, open orders, pipeline, stock health |
+| `GET` | `/api/v1/analytics/orders` | Monthly volume + on-time rate; `year`, `supplier_id` filters |
+| `GET` | `/api/v1/analytics/wards` | Type distribution, region ranking, top wards; `type`, `region` filters |
 
 ## Checks
 
@@ -121,3 +133,9 @@ cd apps/web  && npx tsc --noEmit && npx eslint src
 | Source code | This repository | Apache 2.0 |
 
 Raw NPL and SmPC data are not committed. See [`notebooks/README.md`](notebooks/README.md) for placement instructions.
+
+## Scope & regulatory posture
+
+MediTrack is a retrieval and ordering interface — not a medical device under MDR (EU) 2017/745
+and not a high-risk AI system under the AI Act (EU) 2024/1689. See [`/info`](apps/web/src/app/info/page.tsx)
+for the full regulatory self-assessment.

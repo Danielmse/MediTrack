@@ -1,41 +1,64 @@
 # MediTrack Web
 
-Next.js frontend for MediTrack — a catalog over the [API](../api/README.md)'s
-Swedish NPL medication register. Next 16 (App Router, Turbopack), React 19,
-TypeScript, Tailwind v4, and [shadcn/ui](https://ui.shadcn.com) on
-[Base UI](https://base-ui.com).
+Next.js 16 (App Router) frontend for MediTrack. React 19, TypeScript, Tailwind v4,
+[shadcn/ui](https://ui.shadcn.com) on [Base UI](https://base-ui.com), Recharts.
+
+All pages are server components — data is fetched on the server and URL search params
+drive filter and pagination state. No client-side API calls; the browser never talks
+directly to the API.
 
 ## Develop
 
-The catalog reads from the API, so start that first (see
-[`../api/README.md`](../api/README.md)). Then, from `apps/web/`:
+Start the API first (see [`../api/README.md`](../api/README.md)), then:
 
 ```bash
+cd apps/web
 npm install
-npm run dev                        # http://localhost:3000
+npm run dev          # → http://localhost:3001
 ```
 
-The page is server-rendered: it fetches on the server, so no API calls leave the
-browser and search/paging are plain URL state.
-
-## Configuration
-
-The API base URL defaults to `http://localhost:8000/api/v1`. To point elsewhere
-(e.g. a different port), set it in `apps/web/.env.local`:
-
 ```bash
-NEXT_PUBLIC_API_URL=http://localhost:8000/api/v1
+# apps/web/.env.local
+NEXT_PUBLIC_API_URL=http://localhost:8001/api/v1
 ```
 
 ## Pages
 
-| Path | Description |
-| --- | --- |
-| `/` | Medication catalog — browse and search by name (`q`) and ATC prefix (`atc`) |
+| Path | Title | Description |
+|---|---|---|
+| `/home` | Home | Landing page — logo, tagline, feature cards |
+| `/` | Medications | Catalog with semantic search and filters (form, route, substance, docs, packages) |
+| `/wards` | Wards | Care unit list; region and type filters; expandable rows with stock summary |
+| `/wards/[id]` | *Ward name* | Stock tab (on-hand vs par) and orders tab with full history |
+| `/orders` | Orders | Order list; status and supplier filters; expandable rows with order stats |
+| `/orders/[id]` | *Reference no* | Full order detail with lifecycle timeline and line items |
+| `/overview/orders` | Analytics · Orders | Monthly volume area chart; KPI cards (total, on-time rate, avg/month) |
+| `/overview/wards` | Analytics · Wards | Orders by ward type bar; orders by region top-5; KPI cards |
+| `/info` | Info | Scope and regulatory posture (MDR, AI Act, data & privacy) |
+
+`/overview` redirects to `/overview/orders`.
+
+## Key components
+
+```
+src/components/
+  app-sidebar.tsx          Navigation sidebar (shadcn Sidebar)
+  site-header.tsx          Dynamic page title from usePathname()
+  catalog-filters.tsx      Search form + form/route selects + filters popover
+  filters-popover.tsx      Checkbox popover for status, substance, docs, packages
+  results-table.tsx        Medications table with expandable detail rows
+  wards-table.tsx          Wards table with expandable stock/order preview
+  orders-table.tsx         Orders table with expandable stats row
+  analytics-charts.tsx     Recharts chart components (area, bar, line) via shadcn ChartContainer
+  analytics-tabs.tsx       Orders / Wards tab switcher for /overview
+  ui/card.tsx              shadcn Card (installed via `npx shadcn add chart`)
+  ui/chart.tsx             shadcn ChartContainer + ChartTooltip (Recharts wrapper)
+```
 
 ## Checks
 
 ```bash
+npx tsc --noEmit
+npx eslint src
 npm run build
-npm run lint
 ```

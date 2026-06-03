@@ -15,10 +15,12 @@ import {
 } from "@/components/ui/sidebar"
 
 const navItems = [
+  { title: "Home",        url: "/home" },
   { title: "Analytics",   url: "/overview/orders" },
   { title: "Medications", url: "/" },
   { title: "Wards",       url: "/wards" },
   { title: "Orders",      url: "/orders" },
+  { title: "Info",        url: "/info" },
 ]
 
 export function AppSidebar(props: React.ComponentProps<typeof Sidebar>) {
