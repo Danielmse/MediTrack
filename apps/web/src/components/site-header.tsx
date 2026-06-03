@@ -33,6 +33,14 @@ export function SiteHeader() {
           className="mx-2 h-4 data-vertical:self-auto"
         />
         <h1 className="text-base font-medium">{getTitle(pathname)}</h1>
+        {pathname === "/" && (
+          <>
+            <Separator orientation="vertical" className="mx-2 h-4 data-vertical:self-auto" />
+            <span className="hidden sm:block text-xs text-muted-foreground">
+              Returns ranked matches from approved regulatory data, not recommendations — verify against the current SmPC.
+            </span>
+          </>
+        )}
       </div>
     </header>
   )
