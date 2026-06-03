@@ -37,7 +37,7 @@ export default function HomePage() {
 
         {/* Logo + tagline */}
         <div className="flex flex-col items-center gap-6 text-center">
-          <h1 className="text-6xl font-bold tracking-tight border-[4px] border-blue-900 px-2 py-1 inline-block">Medi<span className="text-blue-900">Track</span></h1>
+          <h1 className="text-6xl font-bold tracking-tight border-[4px] border-blue-900 rounded-md px-2 py-1 inline-block">Medi<span className="text-blue-900">Track</span></h1>
           <div className="flex items-center gap-3 w-full max-w-xl">
             <div className="flex-1 h-px bg-border" />
             <div className="flex-1 h-px bg-border" />

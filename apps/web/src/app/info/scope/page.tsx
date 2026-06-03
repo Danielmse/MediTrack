@@ -2,6 +2,7 @@
 import type React from "react"
 import type { Metadata } from "next"
 
+import Link from "next/link"
 import { InfoTabs } from "@/components/info-tabs"
 
 export const metadata: Metadata = { title: "Info · Scope" }
@@ -77,6 +78,34 @@ export default function ScopePage() {
             <p>
               Demonstration / portfolio project. Not placed on the market or put into service
               for clinical use.
+            </p>
+          </Section>
+
+          <Section title="Repository">
+            <p>
+              Source code available for review and evaluation at{" "}
+              <Link
+                href="https://github.com/Danielmse/MediTrack"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline hover:text-foreground transition-colors"
+              >
+                github.com/Danielmse/MediTrack
+              </Link>
+              . Source available — evaluation and review only. Commercial or production use
+              requires explicit written consent. See{" "}
+              <Link
+                href="https://github.com/Danielmse/MediTrack/blob/main/LICENSE"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline hover:text-foreground transition-colors"
+              >
+                LICENSE
+              </Link>{" "}
+              for full terms.
+            </p>
+            <p className="text-xs text-muted-foreground">
+              © 2026 Daniel Maturana. Third-party components retain their original licences.
             </p>
           </Section>
 
