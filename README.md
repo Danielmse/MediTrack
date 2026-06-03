@@ -5,6 +5,8 @@ built as a technical take-home for Medovia AB.
 
 ![MediTrack home page](docs/screenshot-home.png)
 
+![MediTrack medication catalog](docs/screenshot-catalog.png)
+
 ## What it does
 
 MediTrack helps ward staff locate medications and manage inventory and ordering workflows.
