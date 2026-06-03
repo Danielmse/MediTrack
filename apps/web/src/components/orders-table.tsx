@@ -98,51 +98,42 @@ function OrderRow({ order }: { order: Order }) {
           <TableCell colSpan={7} className="py-4 pl-9 pr-4">
             {data === null ? (
               <p className="text-sm text-muted-foreground">Loading…</p>
-            ) : (
-              <div className="flex flex-col gap-4">
-                {/* Summary header */}
-                <p className="border-b pb-1.5 text-xs font-medium uppercase tracking-wide text-muted-foreground">
-                  Lines · {data.lines.length}
-                  <span className="ml-3 font-semibold text-foreground normal-case tracking-normal">
-                    {data.total_value.toLocaleString("sv-SE", { minimumFractionDigits: 2 })} SEK
-                  </span>
-                  {data.backorder_count > 0 && (
-                    <span className="ml-3 text-amber-600 normal-case tracking-normal">
-                      {data.backorder_count} backorder{data.backorder_count !== 1 ? "s" : ""}
-                    </span>
-                  )}
-                </p>
-                {data.lines.length > 0 && (
-                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                    {data.lines.slice(0, 6).map((l) => (
-                      <div key={l.id} className="flex items-center justify-between gap-3">
-                        <span className="font-mono text-xs text-muted-foreground truncate">{l.nplpackid}</span>
-                        <span className="flex shrink-0 items-center gap-2 text-xs">
-                          <span className="tabular-nums">{l.quantity_delivered ?? l.quantity_ordered} pcs</span>
-                          {l.total_price_sek && (
-                            <span className="text-muted-foreground tabular-nums">
-                              {parseFloat(l.total_price_sek).toLocaleString("sv-SE")} SEK
-                            </span>
-                          )}
-                          {l.backorder && <span className="text-amber-600">backorder</span>}
-                        </span>
-                      </div>
-                    ))}
-                    {data.lines.length > 6 && (
-                      <p className="text-xs text-muted-foreground col-span-full">+{data.lines.length - 6} more lines</p>
-                    )}
+            ) : (() => {
+              const totalQty = data.lines.reduce((s, l) => s + l.quantity_ordered, 0)
+              const avgPrice = totalQty > 0 ? data.total_value / totalQty : 0
+              return (
+                <div className="max-w-4xl flex flex-wrap items-center gap-6">
+                  <div>
+                    <p className="text-xs text-muted-foreground">Products</p>
+                    <p className="tabular-nums text-sm font-medium">{data.lines.length}</p>
                   </div>
-                )}
-                <Button
-                  size="sm"
-                  className="w-fit"
-                  nativeButton={false}
-                  render={<Link href={`/orders/${order.id}`} onClick={(e) => e.stopPropagation()} />}
-                >
-                  View order
-                </Button>
-              </div>
-            )}
+                  <div>
+                    <p className="text-xs text-muted-foreground">Qty</p>
+                    <p className="tabular-nums text-sm font-medium">{totalQty.toLocaleString("sv-SE")}</p>
+                  </div>
+                  <div>
+                    <p className="text-xs text-muted-foreground">Avg price</p>
+                    <p className="tabular-nums text-sm font-medium">
+                      {avgPrice.toLocaleString("sv-SE", { minimumFractionDigits: 2 })} SEK
+                    </p>
+                  </div>
+                  <div>
+                    <p className="text-xs text-muted-foreground">Total</p>
+                    <p className="tabular-nums text-sm font-medium">
+                      {data.total_value.toLocaleString("sv-SE", { minimumFractionDigits: 2 })} SEK
+                    </p>
+                  </div>
+                  <Button
+                    size="sm"
+                    className="ml-auto"
+                    nativeButton={false}
+                    render={<Link href={`/orders/${order.id}`} onClick={(e) => e.stopPropagation()} />}
+                  >
+                    View order
+                  </Button>
+                </div>
+              )
+            })()}
           </TableCell>
         </TableRow>
       )}

@@ -69,7 +69,7 @@ export default async function OrderPage({
         <Table>
           <TableHeader className="sticky top-0 z-10 bg-background">
             <TableRow className="hover:bg-transparent">
-              <TableHead>Package</TableHead>
+              <TableHead>Product</TableHead>
               <TableHead className="w-[80px] text-right">Ordered</TableHead>
               <TableHead className="w-[80px] text-right">Shipped</TableHead>
               <TableHead className="w-[80px] text-right">Delivered</TableHead>
@@ -81,7 +81,17 @@ export default async function OrderPage({
           <TableBody>
             {order.lines.map((l) => (
               <TableRow key={l.id} className={l.backorder ? "bg-amber-50/50" : ""}>
-                <TableCell className="font-mono text-xs text-muted-foreground">{l.nplpackid}</TableCell>
+                <TableCell>
+                  {l.medication_name
+                    ? <span className="text-sm font-medium">{l.medication_name}</span>
+                    : null}
+                  {l.pack_text
+                    ? <span className="ml-1.5 text-xs text-muted-foreground">{l.pack_text}</span>
+                    : null}
+                  {!l.medication_name && !l.pack_text
+                    ? <span className="font-mono text-xs text-muted-foreground">{l.nplpackid}</span>
+                    : null}
+                </TableCell>
                 <TableCell className="text-right tabular-nums">{l.quantity_ordered}</TableCell>
                 <TableCell className="text-right tabular-nums text-muted-foreground">{l.quantity_shipped ?? "—"}</TableCell>
                 <TableCell className="text-right tabular-nums text-muted-foreground">{l.quantity_delivered ?? "—"}</TableCell>

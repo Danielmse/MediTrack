@@ -89,7 +89,7 @@ export default async function WardPage({
           <Table>
             <TableHeader className="sticky top-0 z-10 bg-background">
               <TableRow className="hover:bg-transparent">
-                <TableHead>Package</TableHead>
+                <TableHead>Product</TableHead>
                 <TableHead className="w-[100px] text-right">On hand</TableHead>
                 <TableHead className="w-[100px] text-right">Par level</TableHead>
                 <TableHead className="w-[100px] text-right">Max level</TableHead>
@@ -101,7 +101,15 @@ export default async function WardPage({
                 const low = s.par_level != null && s.quantity_on_hand < s.par_level
                 return (
                   <TableRow key={s.nplpackid} className={low ? "bg-amber-50/50" : undefined}>
-                    <TableCell className="font-mono text-xs text-muted-foreground">{s.nplpackid}</TableCell>
+                    <TableCell>
+                      {s.medication_name
+                        ? <span className="text-sm font-medium">{s.medication_name}</span>
+                        : null}
+                      {s.pack_text
+                        ? <span className="ml-1.5 text-xs text-muted-foreground">{s.pack_text}</span>
+                        : null}
+                      <span className="ml-1.5 font-mono text-xs text-muted-foreground">{s.nplpackid}</span>
+                    </TableCell>
                     <TableCell className={`text-right tabular-nums font-medium ${low ? "text-amber-600" : ""}`}>
                       {s.quantity_on_hand}
                     </TableCell>

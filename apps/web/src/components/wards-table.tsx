@@ -110,7 +110,7 @@ function WardRow({ ward }: { ward: Ward }) {
             {data === null ? (
               <p className="text-sm text-muted-foreground">Loading…</p>
             ) : (
-              <div className="grid grid-cols-1 gap-10 md:grid-cols-2">
+              <div className="max-w-4xl grid grid-cols-1 gap-10 md:grid-cols-2">
                 <section className="flex flex-col gap-3">
                   <p className="border-b pb-1.5 text-xs font-medium uppercase tracking-wide text-muted-foreground">
                     Stock
@@ -123,8 +123,11 @@ function WardRow({ ward }: { ward: Ward }) {
                   </div>
                   {data.stock.filter(s => s.par_level != null && s.quantity_on_hand < s.par_level!).slice(0, 3).map(s => (
                     <div key={s.nplpackid} className="flex items-center justify-between gap-4">
-                      <span className="font-mono text-xs text-muted-foreground">{s.nplpackid}</span>
-                      <span className="text-xs text-amber-600 tabular-nums">{s.quantity_on_hand} / {s.par_level}</span>
+                      <span className="flex flex-col min-w-0">
+                        <span className="text-sm truncate">{s.medication_name ?? s.nplpackid}</span>
+                        {s.medication_name && <span className="font-mono text-xs text-muted-foreground">{s.nplpackid}</span>}
+                      </span>
+                      <span className="text-xs text-amber-600 tabular-nums shrink-0">{s.quantity_on_hand} / {s.par_level}</span>
                     </div>
                   ))}
                 </section>
