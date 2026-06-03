@@ -1,3 +1,4 @@
+# Copyright 2026 Daniel Maturana — see LICENSE for terms.
 """add documents and medication links
 
 Revision ID: c3f8a1d29e64

@@ -1,3 +1,4 @@
+# Copyright 2026 Daniel Maturana — see LICENSE for terms.
 """add medication embedding
 
 Revision ID: e1a7b3c9d2f5

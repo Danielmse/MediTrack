@@ -1,3 +1,4 @@
+# Copyright 2026 Daniel Maturana — see LICENSE for terms.
 """add wards, suppliers, and supplier price catalog
 
 Revision ID: f1c3e5a7b9d2

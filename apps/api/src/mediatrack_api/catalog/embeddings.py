@@ -1,3 +1,4 @@
+# Copyright 2026 Daniel Maturana — see LICENSE for terms.
 """Client for the self-hosted embedding service (Qwen3-Embedding-0.6B via TEI on GPU).
 
 Internal use only: the document ingest embeds each product's composed text, and the `/search`

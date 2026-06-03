@@ -1,3 +1,4 @@
+# Copyright 2026 Daniel Maturana — see LICENSE for terms.
 """Seed 282 Swedish care units with 3 years of synthetic pharmaceutical orders.
 
 Data model follows OpenLMIS conventions; distributions calibrated from CAPO

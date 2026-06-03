@@ -1,3 +1,4 @@
+// Copyright 2026 Daniel Maturana — see LICENSE for terms.
 import Link from "next/link"
 import { cn } from "@/lib/utils"
 

@@ -1,3 +1,4 @@
+// Copyright 2026 Daniel Maturana — see LICENSE for terms.
 import { Badge } from "@/components/ui/badge"
 import type { OrderStatus } from "@/lib/api"
 

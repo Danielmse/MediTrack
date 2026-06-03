@@ -1,3 +1,4 @@
+# Copyright 2026 Daniel Maturana — see LICENSE for terms.
 """Compose each medication's text and store its embedding for semantic search.
 
 One embedding per medication (the purchasable product). For every medication we build a

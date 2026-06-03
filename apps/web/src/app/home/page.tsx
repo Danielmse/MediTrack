@@ -1,3 +1,4 @@
+// Copyright 2026 Daniel Maturana — see LICENSE for terms.
 import type { Metadata } from "next"
 import Link from "next/link"
 import { ChevronRightIcon } from "lucide-react"

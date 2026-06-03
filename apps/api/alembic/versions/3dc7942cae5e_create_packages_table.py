@@ -1,3 +1,4 @@
+# Copyright 2026 Daniel Maturana — see LICENSE for terms.
 """create packages table
 
 Revision ID: 3dc7942cae5e

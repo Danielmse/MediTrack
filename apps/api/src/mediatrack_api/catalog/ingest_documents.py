@@ -1,3 +1,4 @@
+# Copyright 2026 Daniel Maturana — see LICENSE for terms.
 """Load the product-document index into Postgres and push blobs to the object store.
 
 Parses ``produktdokument.xml``, keeps the SmPC documents whose ``nplid`` is a real

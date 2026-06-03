@@ -1,4 +1,5 @@
 "use client"
+// Copyright 2026 Daniel Maturana — see LICENSE for terms.
 
 import { useRouter } from "next/navigation"
 import { SlidersHorizontalIcon } from "lucide-react"

@@ -1,3 +1,4 @@
+// Copyright 2026 Daniel Maturana — see LICENSE for terms.
 // All administration routes from the NPL register, ordered by frequency.
 export const ALL_ROUTES: string[] = [
   "Oral användning",

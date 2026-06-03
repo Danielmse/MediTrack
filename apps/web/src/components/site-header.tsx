@@ -1,4 +1,5 @@
 "use client"
+// Copyright 2026 Daniel Maturana — see LICENSE for terms.
 
 import { usePathname } from "next/navigation"
 

@@ -1,3 +1,4 @@
+# Copyright 2026 Daniel Maturana — see LICENSE for terms.
 """add orders and order lines
 
 Revision ID: e4a8d2c6f1b3

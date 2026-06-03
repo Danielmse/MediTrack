@@ -130,7 +130,7 @@ cd apps/web  && npx tsc --noEmit && npx eslint src
 | SmPC product documents | [Läkemedelsverket produktdokument](https://www.lakemedelsverket.se/sv/om-webbplatsen/oppna-data/produktdokument-for-lakemedel-som-oppen-data) | CC BY 4.0 |
 | Embedding model | [Qwen3-Embedding-0.6B](https://huggingface.co/Qwen/Qwen3-Embedding-0.6B) | Apache 2.0 |
 | Ordering synthetic data | Generated — distributions calibrated from CAPO procurement data and USAID SCMS shipment records | N/A |
-| Source code | This repository | Apache 2.0 |
+| Source code | This repository | © 2026 Daniel Maturana — Source Available, Evaluation Only (see [LICENSE](LICENSE)) |
 
 Raw NPL and SmPC data are not committed. See [`notebooks/README.md`](notebooks/README.md) for placement instructions.
 

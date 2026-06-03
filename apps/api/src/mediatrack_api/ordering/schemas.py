@@ -1,3 +1,4 @@
+# Copyright 2026 Daniel Maturana — see LICENSE for terms.
 from datetime import date, datetime
 from decimal import Decimal
 

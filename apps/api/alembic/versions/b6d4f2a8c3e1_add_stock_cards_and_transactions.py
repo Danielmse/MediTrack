@@ -1,3 +1,4 @@
+# Copyright 2026 Daniel Maturana — see LICENSE for terms.
 """add stock cards and stock transactions
 
 Revision ID: b6d4f2a8c3e1

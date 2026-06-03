@@ -1,3 +1,4 @@
+# Copyright 2026 Daniel Maturana — see LICENSE for terms.
 from fastapi import FastAPI
 
 from .catalog.medications import router as medications_router

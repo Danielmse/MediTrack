@@ -1,3 +1,4 @@
+# Copyright 2026 Daniel Maturana — see LICENSE for terms.
 """add substances and link medications
 
 Revision ID: b7e2d9c4a1f8

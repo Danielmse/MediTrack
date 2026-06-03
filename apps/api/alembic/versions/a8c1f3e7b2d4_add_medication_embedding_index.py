@@ -1,3 +1,4 @@
+# Copyright 2026 Daniel Maturana — see LICENSE for terms.
 """add medication embedding hnsw index
 
 Revision ID: a8c1f3e7b2d4

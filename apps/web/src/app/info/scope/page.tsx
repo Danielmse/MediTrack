@@ -1,3 +1,4 @@
+// Copyright 2026 Daniel Maturana — see LICENSE for terms.
 import type React from "react"
 import type { Metadata } from "next"
 

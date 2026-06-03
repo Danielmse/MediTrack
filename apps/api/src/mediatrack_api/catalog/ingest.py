@@ -1,3 +1,4 @@
+# Copyright 2026 Daniel Maturana — see LICENSE for terms.
 """Load the Swedish NPL medication register into the database.
 
 Parses the Nationell Produktlista product XML (one file per nplid), decodes the

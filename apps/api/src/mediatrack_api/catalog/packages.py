@@ -1,3 +1,4 @@
+# Copyright 2026 Daniel Maturana — see LICENSE for terms.
 from fastapi import APIRouter
 
 from ..deps import SessionDep, get_or_404

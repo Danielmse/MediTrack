@@ -1,4 +1,5 @@
 "use server"
+// Copyright 2026 Daniel Maturana — see LICENSE for terms.
 
 import { getOrder, getWardOrders, getWardStock, type OrderDetail, type StockCard, type OrderPage } from "./api"
 

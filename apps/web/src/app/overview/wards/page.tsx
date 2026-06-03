@@ -1,3 +1,4 @@
+// Copyright 2026 Daniel Maturana — see LICENSE for terms.
 import type { Metadata } from "next"
 import { RegionOrdersChart, WardTypeChart } from "@/components/analytics-charts"
 

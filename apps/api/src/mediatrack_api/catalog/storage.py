@@ -1,3 +1,4 @@
+# Copyright 2026 Daniel Maturana — see LICENSE for terms.
 """Object storage for document blobs (SeaweedFS via the S3 API).
 
 A document PDF is too large and too binary to live in a Postgres row, so the blob
