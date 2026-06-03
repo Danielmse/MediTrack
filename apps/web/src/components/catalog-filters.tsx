@@ -1,5 +1,6 @@
 "use client"
 
+import type React from "react"
 import { useRouter } from "next/navigation"
 import { SearchIcon } from "lucide-react"
 
@@ -54,16 +55,25 @@ export function CatalogFilters({
     return qs ? `/?${qs}` : "/"
   }
 
+  function handleSearch(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault()
+    const data = new FormData(e.currentTarget)
+    const newQ = (data.get("q") as string ?? "").trim()
+    const params: Record<string, string> = {}
+    if (newQ) params.q = newQ
+    if (form) params.form = form
+    if (route) params.route = route
+    if (liveFilter !== "active") params.live = liveFilter
+    if (!hasSubstance) params.has_substance = "false"
+    if (!hasDocs) params.has_docs = "false"
+    if (!hasPackages) params.has_packages = "false"
+    const qs = new URLSearchParams(params).toString()
+    router.push(qs ? `/?${qs}` : "/")
+  }
+
   return (
     <div className="flex items-center gap-2">
-      {/* Search — hidden inputs carry current filter state */}
-      <form className="flex items-center gap-2 flex-1 max-w-sm" action="/" method="get">
-        {form && <input type="hidden" name="form" value={form} />}
-        {route && <input type="hidden" name="route" value={route} />}
-        {liveFilter !== "active" && <input type="hidden" name="live" value={liveFilter} />}
-        {!hasSubstance && <input type="hidden" name="has_substance" value="false" />}
-        {!hasDocs && <input type="hidden" name="has_docs" value="false" />}
-        {!hasPackages && <input type="hidden" name="has_packages" value="false" />}
+      <form className="flex items-center gap-2 flex-1 max-w-sm" onSubmit={handleSearch}>
         <div className="relative flex-1">
           <SearchIcon className="text-muted-foreground absolute top-1/2 left-3 size-4 -translate-y-1/2" />
           <Input

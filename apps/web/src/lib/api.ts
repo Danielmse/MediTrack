@@ -52,8 +52,17 @@ export type MedicationHit = Medication & { score: number }
 
 // Semantic search over the embeddings — ranks by what a medication treats and contains,
 // not just a name substring. Returns hits already ordered by relevance.
-export async function searchMedications(q: string, limit = 25): Promise<MedicationHit[]> {
+export async function searchMedications(
+  q: string,
+  limit = 25,
+  filters: Pick<ListParams, "form" | "route" | "hasSubstance" | "hasDocs" | "hasPackages"> = {},
+): Promise<MedicationHit[]> {
   const qs = new URLSearchParams({ q, limit: String(limit) })
+  if (filters.form) qs.set("form", filters.form)
+  if (filters.route) qs.set("route", filters.route)
+  if (filters.hasSubstance) qs.set("has_substance", "true")
+  if (filters.hasDocs) qs.set("has_docs", "true")
+  if (filters.hasPackages) qs.set("has_packages", "true")
   const res = await fetch(`${API_URL}/medications/search?${qs}`, { cache: "no-store" })
   if (!res.ok) throw new Error(`search request failed: ${res.status}`)
   return res.json()
