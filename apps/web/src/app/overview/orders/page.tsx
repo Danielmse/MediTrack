@@ -1,4 +1,7 @@
+import type { Metadata } from "next"
 import { OrderVolumeChart } from "@/components/analytics-charts"
+
+export const metadata: Metadata = { title: "Analytics · Orders" }
 import { AnalyticsTabs } from "@/components/analytics-tabs"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { getOrderAnalytics } from "@/lib/api"

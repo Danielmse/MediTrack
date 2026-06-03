@@ -1,3 +1,4 @@
+import type { Metadata } from "next"
 import Link from "next/link"
 
 import { OrderStatusBadge } from "@/components/order-status-badge"
@@ -12,6 +13,12 @@ import {
   TableRow,
 } from "@/components/ui/table"
 import { getWard, getWardOrders, getWardStock } from "@/lib/api"
+
+export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
+  const { id } = await params
+  const ward = await getWard(Number(id))
+  return { title: ward.name }
+}
 
 export default async function WardPage({
   params,

@@ -1,6 +1,9 @@
+import type { Metadata } from "next"
 import Link from "next/link"
 
 import { OrderFilters } from "@/components/order-filters"
+
+export const metadata: Metadata = { title: "Orders" }
 import { OrdersTable } from "@/components/orders-table"
 import { Button } from "@/components/ui/button"
 import { listOrders, listSuppliers } from "@/lib/api"

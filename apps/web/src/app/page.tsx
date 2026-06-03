@@ -1,6 +1,9 @@
+import type { Metadata } from "next"
 import Link from "next/link"
 
 import { CatalogFilters, type LiveFilter } from "@/components/catalog-filters"
+
+export const metadata: Metadata = { title: "Medications" }
 import { ResultsTable } from "@/components/results-table"
 import { Button } from "@/components/ui/button"
 import {
@@ -39,7 +42,9 @@ export default async function Page({
   const hasPackages  = has_packages !== "false"
   const page         = Math.max(1, Number(pageParam) || 1)
 
-  const hits: MedicationHit[] = isSearch ? await searchMedications(query, PAGE_SIZE) : []
+  const hits: MedicationHit[] = isSearch
+    ? await searchMedications(query, PAGE_SIZE, { form, route, hasSubstance, hasDocs, hasPackages })
+    : []
   const result = isSearch ? null : await listMedications({
     atc, form, route,
     hasSubstance: hasSubstance || undefined,

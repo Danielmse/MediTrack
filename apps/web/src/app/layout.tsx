@@ -16,8 +16,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "MediTrack",
-  description: "Medication catalog for care units",
+  title: { template: "%s · MediTrack", default: "MediTrack" },
+  description: "Medication management for Swedish care units",
 };
 
 export default function RootLayout({
