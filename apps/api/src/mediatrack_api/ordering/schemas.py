@@ -39,6 +39,8 @@ class OrderLineRead(BaseModel):
     model_config = ConfigDict(from_attributes=True)
     id: int
     nplpackid: str
+    medication_name: str | None = None
+    pack_text: str | None = None
     quantity_ordered: int
     quantity_shipped: int | None
     quantity_delivered: int | None
@@ -82,10 +84,109 @@ class StockCardRead(BaseModel):
     model_config = ConfigDict(from_attributes=True)
     ward_id: int
     nplpackid: str
+    medication_name: str | None = None
+    pack_text: str | None = None
     quantity_on_hand: int
     par_level: int | None
     max_level: int | None
     last_counted_at: datetime | None
+
+
+class OrderByStatus(BaseModel):
+    status: str
+    count: int
+
+
+class StockByType(BaseModel):
+    type: str
+    total: int
+    below_par: int
+
+
+class TopBelowParWard(BaseModel):
+    ward_id: int
+    ward_name: str
+    ward_code: str
+    ward_type: str
+    below_par_count: int
+
+
+class DashboardStats(BaseModel):
+    total_wards: int
+    active_packages: int
+    below_par_items: int
+    open_orders: int
+    order_by_status: list[OrderByStatus]
+    stock_by_type: list[StockByType]
+    top_below_par_wards: list[TopBelowParWard]
+
+
+class MonthlyOrderStat(BaseModel):
+    month: str
+    count: int
+    on_time: int
+    with_timing: int
+
+
+class SupplierStat(BaseModel):
+    supplier_name: str
+    order_count: int
+
+
+class OrderAnalytics(BaseModel):
+    by_month: list[MonthlyOrderStat]
+    by_supplier: list[SupplierStat]
+
+
+class WardTypeStat(BaseModel):
+    ward_type: str
+    order_count: int
+
+
+class TopWard(BaseModel):
+    ward_id: int
+    ward_name: str
+    ward_code: str
+    ward_type: str
+    order_count: int
+
+
+class MonthlyAvgUnits(BaseModel):
+    month: str
+    avg_lines: float
+
+
+class RegionOrderCount(BaseModel):
+    region: str
+    order_count: int
+
+
+class WardAnalytics(BaseModel):
+    by_month: list[MonthlyOrderStat]
+    by_type: list[WardTypeStat]
+    top_wards: list[TopWard]
+    avg_units_by_month: list[MonthlyAvgUnits]
+    by_region_orders: list[RegionOrderCount]
+
+
+class StockOverviewItem(BaseModel):
+    ward_id: int
+    ward_name: str
+    ward_code: str
+    nplpackid: str
+    medication_name: str | None
+    pack_text: str | None
+    quantity_on_hand: int
+    par_level: int | None
+    max_level: int | None
+    units_needed: int | None
+
+
+class StockOverviewPage(BaseModel):
+    items: list[StockOverviewItem]
+    total: int
+    limit: int
+    offset: int
 
 
 class StockTransactionRead(BaseModel):
