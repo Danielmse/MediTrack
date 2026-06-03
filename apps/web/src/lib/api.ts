@@ -126,6 +126,8 @@ export type Supplier = { id: number; name: string; code: string; city: string | 
 export type StockCard = {
   ward_id: number
   nplpackid: string
+  medication_name: string | null
+  pack_text: string | null
   quantity_on_hand: number
   par_level: number | null
   max_level: number | null
@@ -154,6 +156,8 @@ export type Order = {
 export type OrderLine = {
   id: number
   nplpackid: string
+  medication_name: string | null
+  pack_text: string | null
   quantity_ordered: number
   quantity_shipped: number | null
   quantity_delivered: number | null
@@ -219,5 +223,52 @@ export async function listOrders(params: { ward_id?: number; supplier_id?: numbe
 export async function getOrder(id: number): Promise<OrderDetail> {
   const res = await fetch(`${API_URL}/orders/${id}`, { cache: "no-store" })
   if (!res.ok) throw new Error(`order request failed: ${res.status}`)
+  return res.json()
+}
+
+export type DashboardStats = {
+  total_wards: number
+  active_packages: number
+  below_par_items: number
+  open_orders: number
+  order_by_status: { status: string; count: number }[]
+  stock_by_type: { type: string; total: number; below_par: number }[]
+  top_below_par_wards: { ward_id: number; ward_name: string; ward_code: string; ward_type: string; below_par_count: number }[]
+}
+
+export async function getDashboard(): Promise<DashboardStats> {
+  const res = await fetch(`${API_URL}/dashboard`, { cache: "no-store" })
+  if (!res.ok) throw new Error(`dashboard request failed: ${res.status}`)
+  return res.json()
+}
+
+export type MonthlyOrderStat = { month: string; count: number; on_time: number; with_timing: number }
+export type OrderAnalytics = {
+  by_month: MonthlyOrderStat[]
+  by_supplier: { supplier_name: string; order_count: number }[]
+}
+export type WardAnalytics = {
+  by_month: MonthlyOrderStat[]
+  by_type: { ward_type: string; order_count: number }[]
+  top_wards: { ward_id: number; ward_name: string; ward_code: string; ward_type: string; order_count: number }[]
+  avg_units_by_month: { month: string; avg_lines: number }[]
+  by_region_orders: { region: string; order_count: number }[]
+}
+
+export async function getOrderAnalytics(params: { year?: string; supplier_id?: string } = {}): Promise<OrderAnalytics> {
+  const qs = new URLSearchParams()
+  if (params.year) qs.set("year", params.year)
+  if (params.supplier_id) qs.set("supplier_id", params.supplier_id)
+  const res = await fetch(`${API_URL}/analytics/orders${qs.toString() ? `?${qs}` : ""}`, { cache: "no-store" })
+  if (!res.ok) throw new Error(`order analytics failed: ${res.status}`)
+  return res.json()
+}
+
+export async function getWardAnalytics(params: { type?: string; region?: string } = {}): Promise<WardAnalytics> {
+  const qs = new URLSearchParams()
+  if (params.type) qs.set("type", params.type)
+  if (params.region) qs.set("region", params.region)
+  const res = await fetch(`${API_URL}/analytics/wards${qs.toString() ? `?${qs}` : ""}`, { cache: "no-store" })
+  if (!res.ok) throw new Error(`ward analytics failed: ${res.status}`)
   return res.json()
 }

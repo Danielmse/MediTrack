@@ -15,6 +15,7 @@ import {
 } from "@/components/ui/sidebar"
 
 const navItems = [
+  { title: "Analytics",   url: "/overview/orders" },
   { title: "Medications", url: "/" },
   { title: "Wards",       url: "/wards" },
   { title: "Orders",      url: "/orders" },
