@@ -125,3 +125,7 @@ uv run ruff check .
 uv run pyright src
 uv run pytest          # uses a throwaway Postgres test database
 ```
+
+## License
+
+© 2026 Daniel Maturana — Source Available, Evaluation and Review Only. See [LICENSE](../../LICENSE).

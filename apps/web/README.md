@@ -64,3 +64,7 @@ npx tsc --noEmit
 npx eslint src
 npm run build
 ```
+
+## License
+
+© 2026 Daniel Maturana — Source Available, Evaluation and Review Only. See [LICENSE](../../LICENSE).

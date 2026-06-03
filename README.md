@@ -122,15 +122,22 @@ cd apps/api && uv run ruff check . && uv run pyright src && uv run pytest
 cd apps/web  && npx tsc --noEmit && npx eslint src
 ```
 
-## Data sources and licenses
+## License
 
-| Data | Source | License |
+© 2026 Daniel Maturana. **Source Available — Evaluation and Review Only.**
+
+You may view the source code and run it locally for personal testing, academic study, or review of the technical implementation. All other use — including any commercial, organisational, or production use, redistribution, or modification beyond local testing — requires explicit written consent from the copyright holder. See [LICENSE](LICENSE) for the full terms and contact information.
+
+Third-party components (data, libraries, model weights) retain their original licences and are unaffected by the above.
+
+## Data sources
+
+| Asset | Source | License |
 |---|---|---|
 | NPL medication register | [Läkemedelsverket öppna data](https://www.lakemedelsverket.se/sv/om-webbplatsen/oppna-data) | CC BY 4.0 |
 | SmPC product documents | [Läkemedelsverket produktdokument](https://www.lakemedelsverket.se/sv/om-webbplatsen/oppna-data/produktdokument-for-lakemedel-som-oppen-data) | CC BY 4.0 |
 | Embedding model | [Qwen3-Embedding-0.6B](https://huggingface.co/Qwen/Qwen3-Embedding-0.6B) | Apache 2.0 |
 | Ordering synthetic data | Generated — distributions calibrated from CAPO procurement data and USAID SCMS shipment records | N/A |
-| Source code | This repository | © 2026 Daniel Maturana — Source Available, Evaluation Only (see [LICENSE](LICENSE)) |
 
 Raw NPL and SmPC data are not committed. See [`notebooks/README.md`](notebooks/README.md) for placement instructions.
 
