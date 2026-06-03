@@ -22,7 +22,7 @@ export default function ScopePage() {
       </div>
 
       <div className="flex-1 overflow-y-auto min-h-0">
-        <div className="max-w-2xl px-8 py-10 flex flex-col gap-8">
+        <div className="max-w-2xl mx-auto px-8 py-10 flex flex-col gap-8">
 
           <h1 className="text-2xl font-bold tracking-tight">Scope &amp; regulatory posture</h1>
 
