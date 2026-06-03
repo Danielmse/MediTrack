@@ -137,5 +137,6 @@ Raw NPL and SmPC data are not committed. See [`notebooks/README.md`](notebooks/R
 ## Scope & regulatory posture
 
 MediTrack is a retrieval and ordering interface — not a medical device under MDR (EU) 2017/745
-and not a high-risk AI system under the AI Act (EU) 2024/1689. See [`/info`](apps/web/src/app/info/page.tsx)
-for the full regulatory self-assessment.
+and not a high-risk AI system under the AI Act (EU) 2024/1689. See [`/info/scope`](apps/web/src/app/info/scope/page.tsx)
+for the full regulatory self-assessment and [`/info/dev`](apps/web/src/app/info/dev/page.tsx) for
+the technology overview and roadmap.

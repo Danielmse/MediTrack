@@ -34,9 +34,10 @@ NEXT_PUBLIC_API_URL=http://localhost:8001/api/v1
 | `/orders/[id]` | *Reference no* | Full order detail with lifecycle timeline and line items |
 | `/overview/orders` | Analytics · Orders | Monthly volume area chart; KPI cards (total, on-time rate, avg/month) |
 | `/overview/wards` | Analytics · Wards | Orders by ward type bar; orders by region top-5; KPI cards |
-| `/info` | Info | Scope and regulatory posture (MDR, AI Act, data & privacy) |
+| `/info/scope` | Info · Scope | Regulatory posture — MDR, AI Act, data & privacy, project status |
+| `/info/dev` | Info · Development | Features, technology stack, and roadmap |
 
-`/overview` redirects to `/overview/orders`.
+`/overview` redirects to `/overview/orders`. `/info` redirects to `/info/scope`.
 
 ## Key components
 
@@ -51,6 +52,7 @@ src/components/
   orders-table.tsx         Orders table with expandable stats row
   analytics-charts.tsx     Recharts chart components (area, bar, line) via shadcn ChartContainer
   analytics-tabs.tsx       Orders / Wards tab switcher for /overview
+  info-tabs.tsx            Scope / Development tab switcher for /info
   ui/card.tsx              shadcn Card (installed via `npx shadcn add chart`)
   ui/chart.tsx             shadcn ChartContainer + ChartTooltip (Recharts wrapper)
 ```

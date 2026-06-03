@@ -20,7 +20,7 @@ const navItems = [
   { title: "Medications", url: "/" },
   { title: "Wards",       url: "/wards" },
   { title: "Orders",      url: "/orders" },
-  { title: "Info",        url: "/info" },
+  { title: "Info",        url: "/info/scope" },
 ]
 
 export function AppSidebar(props: React.ComponentProps<typeof Sidebar>) {

@@ -7,7 +7,7 @@ import { SidebarTrigger } from "@/components/ui/sidebar"
 
 const TITLES: { pattern: RegExp; label: string }[] = [
   { pattern: /^\/home/,           label: "Home" },
-  { pattern: /^\/info/,           label: "Info" },
+  { pattern: /^\/info/,            label: "Info" },
   { pattern: /^\/overview/,       label: "Analytics" },
   { pattern: /^\/wards\/\d+/,     label: "Wards" },
   { pattern: /^\/wards/,          label: "Wards" },
