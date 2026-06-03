@@ -9,6 +9,10 @@ schema and the ADRs, the notebooks themselves stay here as the evidence trail.
 |---|---|
 | `explore_npl.ipynb` | Profiles the Swedish NPL register (product + package level) to decide what the `Medication` model must look like. Ends in a *findings → modeling implications* table. |
 | `explore_packages.ipynb` | Profiles the **package** (orderable `nplpackid`) level column-by-column to refine the `Package` model — in particular how to represent withdrawal/orderability (store the date, derive a 3-state status). |
+| `explore_substances.ipynb` | Profiles the **substance** level to derive the `Substance` enrichment — which of NPL's two substance encodings resolves to a name (the product-level `MPA…` descriptor), at what cardinality (0-or-1), and coverage (~52%). |
+| `explore_documents.ipynb` | Profiles the **product-document** index to derive the `Document` model — every field, the `NplId` join, the `SmPC` (clinical) subset and its PDF dedup, and that the PDFs yield real clinical text. |
+| `explore_embeddings.ipynb` | Plans the **vector data** — model/dimension (Qwen3-Embedding-0.6B, Apache-2.0, 1024-dim, asymmetric), what text to embed per product (identity + substance + a ≤2000-char indication excerpt of each linked SmPC), the SmPC section schema and indication-anchor coverage, and pgvector storage + an HNSW cosine index. |
+| `explore_ordering.ipynb` | *(planned)* Will profile the synthetic ordering dataset — ward type distribution, order frequency, pricing distribution, seasonal pattern, and the OpenLMIS schema choices. |
 
 ## Where to place the data
 
@@ -41,6 +45,34 @@ licensed Creative Commons Erkännande 4.0 / [CC BY 4.0](https://www.lakemedelsve
    ```bash
    mkdir -p raw_data/npl
    mv <export>/Data_Lakemedel_NPL/{Productdata,Lexicondata,Schemas} raw_data/npl/
+   ```
+
+**Product documents (SmPC) — Produktdokument för läkemedel**
+([öppna data](https://www.lakemedelsverket.se/sv/om-webbplatsen/oppna-data/produktdokument-for-lakemedel-som-oppen-data),
+CC BY 4.0): the clinical layer (`explore_documents.ipynb`). A separate XML *index* lists every
+document with its `NplId` and a link to a PDF; the SmPC bodies are the PDFs themselves.
+
+1. **Download the index** to `raw_data/documents/produktdokument.xml`:
+
+   ```bash
+   mkdir -p raw_data/documents
+   curl -sL "https://docetp.mpa.se/LMF/Reports/Lakemedelsfakta%20produktdokument-1.1.xml" \
+     -o raw_data/documents/produktdokument.xml
+   ```
+
+2. **Fetch the SmPC PDFs** (validated, resumable, deduplicated by link) with the helper script:
+
+   ```bash
+   python scripts/fetch_documents.py --types SmPC      # ~8k unique PDFs, ~0.8 GB
+   ```
+
+   The layout becomes:
+
+   ```
+   raw_data/documents/
+   ├── produktdokument.xml      # the document index (one row per document)
+   ├── pdfs/                    # one PDF per unique SmPC
+   └── smpc_manifest.jsonl      # nplid → file map, written by the fetcher
    ```
 
 Derived caches (Parquet) are written to `raw_data/_cache/` on first run and reused after;

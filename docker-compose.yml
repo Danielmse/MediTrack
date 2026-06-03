@@ -21,5 +21,50 @@ services:
       timeout: 3s
       retries: 5
 
+  # S3-compatible object store for document blobs (SmPC PDFs). The S3 API is on 8333;
+  # a single static identity guards it (dev-only creds, mirrored in the API settings).
+  seaweedfs:
+    image: chrislusf/seaweedfs:3.80
+    command: "server -s3 -s3.config=/etc/seaweedfs/s3.json -dir=/data"
+    ports:
+      - "8333:8333"  # S3 API
+    volumes:
+      - seaweed_data:/data
+      - ./docker/seaweedfs/s3.json:/etc/seaweedfs/s3.json:ro
+
+  # Self-hosted embedding model (Qwen3-Embedding-0.6B, Apache-2.0) served by HF
+  # Text-Embeddings-Inference on GPU. Instruction-tuned for retrieval (asymmetric: the query
+  # carries an instruction, products are embedded raw). Internal only: the API and ingest call it
+  # to embed product text and queries; it is never exposed to clients (only /search results are).
+  embeddings:
+    image: ghcr.io/huggingface/text-embeddings-inference:86-1.8.1  # Ampere (RTX 3090)
+    # Embed in batches of 64; lift the client-batch/payload limits above the defaults and
+    # --auto-truncate anything over the model's context instead of erroring.
+    command:
+      - "--model-id"
+      - "Qwen/Qwen3-Embedding-0.6B"
+      - "--dtype"
+      - "float16"
+      - "--auto-truncate"
+      - "--max-batch-tokens"
+      - "32768"
+      - "--max-client-batch-size"
+      - "64"
+      - "--payload-limit"
+      - "33554432"  # 32 MiB
+    ports:
+      - "8081:80"  # HTTP API (host-local in dev)
+    volumes:
+      - hf_cache:/data  # model + weights cache
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+
 volumes:
   pgdata:
+  seaweed_data:
+  hf_cache:

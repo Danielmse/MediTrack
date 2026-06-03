@@ -1,146 +1,109 @@
+// Copyright 2026 Daniel Maturana — see LICENSE for terms.
+import type { Metadata } from "next"
 import Link from "next/link"
-import { SearchIcon } from "lucide-react"
 
+import { CatalogFilters, type LiveFilter } from "@/components/catalog-filters"
+
+export const metadata: Metadata = { title: "Medications" }
+import { ResultsTable } from "@/components/results-table"
 import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
 import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table"
-import { listMedications } from "@/lib/api"
+  listMedications,
+  searchMedications,
+  type Medication,
+  type MedicationHit,
+} from "@/lib/api"
 
-const PAGE_SIZE = 25
+const PAGE_SIZE = 20
+
+function parseLive(raw: string | undefined): LiveFilter {
+  if (raw === "inactive" || raw === "all") return raw
+  return "active"
+}
+
+function liveParam(f: LiveFilter): boolean | undefined {
+  if (f === "all") return undefined
+  return f === "active"
+}
 
 export default async function Page({
   searchParams,
 }: {
-  searchParams: Promise<{ q?: string; atc?: string; page?: string }>
+  searchParams: Promise<{
+    q?: string; atc?: string; form?: string; route?: string
+    live?: string; has_substance?: string; has_docs?: string; has_packages?: string; page?: string
+  }>
 }) {
-  const { q, atc, page: pageParam } = await searchParams
-  const page = Math.max(1, Number(pageParam) || 1)
-  const result = await listMedications({
-    q,
-    atc,
+  const { q, atc, form, route, live: liveRaw, has_substance, has_docs, has_packages, page: pageParam } = await searchParams
+  const query        = q?.trim() ?? ""
+  const isSearch     = query.length > 0
+  const liveFilter   = parseLive(liveRaw)
+  const hasSubstance = has_substance !== "false"
+  const hasDocs      = has_docs !== "false"
+  const hasPackages  = has_packages !== "false"
+  const page         = Math.max(1, Number(pageParam) || 1)
+
+  const hits: MedicationHit[] = isSearch
+    ? await searchMedications(query, PAGE_SIZE, { form, route, hasSubstance, hasDocs, hasPackages })
+    : []
+  const result = isSearch ? null : await listMedications({
+    atc, form, route,
+    hasSubstance: hasSubstance || undefined,
+    hasDocs: hasDocs || undefined,
+    hasPackages: hasPackages || undefined,
     limit: PAGE_SIZE,
     offset: (page - 1) * PAGE_SIZE,
   })
 
-  const totalPages = Math.max(1, Math.ceil(result.total / PAGE_SIZE))
-  const from = result.total === 0 ? 0 : (page - 1) * PAGE_SIZE + 1
-  const to = (page - 1) * PAGE_SIZE + result.items.length
+  const rows: (Medication | MedicationHit)[] = isSearch ? hits : (result?.items ?? [])
+  const totalPages = result ? Math.max(1, Math.ceil(result.total / PAGE_SIZE)) : 1
+  const from = result && result.total > 0 ? (page - 1) * PAGE_SIZE + 1 : 0
+  const to   = result ? (page - 1) * PAGE_SIZE + result.items.length : 0
 
-  // Build a page link that carries the current filter; page 1 stays clean (`/`).
   const pageHref = (p: number) => {
     const params = new URLSearchParams()
-    if (q) params.set("q", q)
     if (atc) params.set("atc", atc)
+    if (form) params.set("form", form)
+    if (route) params.set("route", route)
+    if (liveFilter !== "active") params.set("live", liveFilter)
+    if (!hasSubstance) params.set("has_substance", "false")
+    if (!hasDocs) params.set("has_docs", "false")
+    if (!hasPackages) params.set("has_packages", "false")
     if (p > 1) params.set("page", String(p))
     const qs = params.toString()
     return qs ? `/?${qs}` : "/"
   }
 
   return (
-    <div className="flex flex-1 flex-col gap-4 p-4 md:p-6">
-      <form className="flex flex-col gap-2 sm:flex-row">
-        <Input
-          name="q"
-          defaultValue={q ?? ""}
-          placeholder="Search by name…"
-          className="sm:max-w-xs"
+    <div className="h-full flex flex-col">
+      {/* Toolbar */}
+      <div className="flex h-12 shrink-0 items-center justify-between gap-4 border-b px-4">
+        <CatalogFilters
+          q={q} form={form} route={route} liveFilter={liveFilter}
+          hasSubstance={hasSubstance} hasDocs={hasDocs} hasPackages={hasPackages}
         />
-        <Input
-          name="atc"
-          defaultValue={atc ?? ""}
-          placeholder="ATC prefix, e.g. N02"
-          className="sm:max-w-[12rem]"
-        />
-        <Button type="submit">
-          <SearchIcon />
-          Search
-        </Button>
-      </form>
-
-      <div className="overflow-hidden rounded-lg border">
-        <Table>
-          <TableHeader>
-            <TableRow>
-              <TableHead>Name</TableHead>
-              <TableHead>ATC</TableHead>
-              <TableHead>Form</TableHead>
-              <TableHead>Strength</TableHead>
-              <TableHead>Route</TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {result.items.map((m) => (
-              <TableRow key={m.nplid}>
-                <TableCell className="font-medium">{m.name}</TableCell>
-                <TableCell className="text-muted-foreground tabular-nums">
-                  {m.atc}
-                </TableCell>
-                <TableCell>{m.form_name}</TableCell>
-                <TableCell>{m.strength ?? "—"}</TableCell>
-                <TableCell>{m.route ?? "—"}</TableCell>
-              </TableRow>
-            ))}
-            {result.items.length === 0 && (
-              <TableRow>
-                <TableCell
-                  colSpan={5}
-                  className="text-muted-foreground h-24 text-center"
-                >
-                  No medications match.
-                </TableCell>
-              </TableRow>
-            )}
-          </TableBody>
-        </Table>
-      </div>
-
-      <div className="flex flex-col items-center justify-between gap-3 sm:flex-row">
-        <p className="text-muted-foreground text-sm">
-          {result.total === 0
-            ? "0 medications"
-            : `${from.toLocaleString()}–${to.toLocaleString()} of ${result.total.toLocaleString()}`}
-        </p>
-        <div className="flex items-center gap-2">
-          {page > 1 ? (
-            <Button
-              variant="outline"
-              size="sm"
-              nativeButton={false}
-              render={<Link href={pageHref(page - 1)} />}
-            >
-              Previous
-            </Button>
-          ) : (
-            <Button variant="outline" size="sm" disabled>
-              Previous
-            </Button>
-          )}
-          <span className="text-muted-foreground text-sm tabular-nums">
-            Page {page.toLocaleString()} of {totalPages.toLocaleString()}
+        <div className="flex items-center gap-2 shrink-0">
+          <span className="text-sm text-muted-foreground">
+            {isSearch
+              ? rows.length === 0 ? "No matches" : `${rows.length} results`
+              : result!.total === 0 ? "0" : `${from}–${to} of ${result!.total.toLocaleString()}`}
           </span>
-          {page < totalPages ? (
-            <Button
-              variant="outline"
-              size="sm"
-              nativeButton={false}
-              render={<Link href={pageHref(page + 1)} />}
-            >
-              Next
-            </Button>
-          ) : (
-            <Button variant="outline" size="sm" disabled>
-              Next
-            </Button>
+          {!isSearch && (
+            <>
+              {page > 1
+                ? <Button variant="outline" size="sm" nativeButton={false} render={<Link href={pageHref(page - 1)} />}>Previous</Button>
+                : <Button variant="outline" size="sm" disabled>Previous</Button>}
+              <span className="text-sm text-muted-foreground tabular-nums">{page} / {totalPages}</span>
+              {page < totalPages
+                ? <Button variant="outline" size="sm" nativeButton={false} render={<Link href={pageHref(page + 1)} />}>Next</Button>
+                : <Button variant="outline" size="sm" disabled>Next</Button>}
+            </>
           )}
         </div>
       </div>
+
+      {/* Table */}
+      <ResultsTable rows={rows} withMatch={isSearch} live={liveParam(liveFilter)} />
     </div>
   )
 }

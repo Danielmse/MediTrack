@@ -1,3 +1,4 @@
+# Copyright 2026 Daniel Maturana — see LICENSE for terms.
 import asyncio
 from logging.config import fileConfig
 
@@ -6,7 +7,8 @@ from sqlalchemy import pool
 from sqlalchemy.engine import Connection
 from sqlalchemy.ext.asyncio import async_engine_from_config
 
-from mediatrack_api import models  # noqa: F401  -- registers tables on Base.metadata
+from mediatrack_api.catalog import models as _catalog_models  # noqa: F401
+from mediatrack_api.ordering import models as _ordering_models  # noqa: F401
 from mediatrack_api.config import settings
 from mediatrack_api.database import Base
 
@@ -17,8 +19,7 @@ config.set_main_option("sqlalchemy.url", settings.database_url)
 if config.config_file_name is not None:
     fileConfig(config.config_file_name)
 
-# Import model modules so their tables register on Base.metadata before
-# autogenerate compares it against the database.
+# Both model modules are imported above so their tables register on Base.metadata.
 target_metadata = Base.metadata
 
 

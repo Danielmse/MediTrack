@@ -1,3 +1,4 @@
+// Copyright 2026 Daniel Maturana — see LICENSE for terms.
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { AppSidebar } from "@/components/app-sidebar";
@@ -16,8 +17,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "MediTrack",
-  description: "Medication catalog for care units",
+  title: { template: "%s · MediTrack", default: "MediTrack" },
+  description: "Medication management for Swedish care units",
 };
 
 export default function RootLayout({
@@ -28,21 +29,23 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} h-screen overflow-hidden antialiased`}
     >
-      <body className="min-h-full flex flex-col">
+      <body className="h-full overflow-hidden flex flex-col">
         <SidebarProvider
           style={
             {
-              "--sidebar-width": "calc(var(--spacing) * 72)",
+              "--sidebar-width": "calc(var(--spacing) * 52)",
               "--header-height": "calc(var(--spacing) * 12)",
             } as React.CSSProperties
           }
         >
-          <AppSidebar variant="inset" />
-          <SidebarInset>
+          <AppSidebar variant="sidebar" />
+          <SidebarInset className="overflow-hidden flex flex-col">
             <SiteHeader />
-            {children}
+            <div className="flex-1 overflow-hidden">
+              {children}
+            </div>
           </SidebarInset>
         </SidebarProvider>
       </body>

@@ -1,0 +1,11 @@
+{
+  "identities": [
+    {
+      "name": "meditrack",
+      "credentials": [
+        { "accessKey": "meditrack", "secretKey": "meditracksecret" }
+      ],
+      "actions": ["Admin", "Read", "Write", "List", "Tagging"]
+    }
+  ]
+}

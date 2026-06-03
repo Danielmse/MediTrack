@@ -1,8 +1,31 @@
+# Copyright 2026 Daniel Maturana — see LICENSE for terms.
 from datetime import date
 
 from pydantic import BaseModel, ConfigDict
 
 from .models import PackageStatus
+
+
+class SubstanceRead(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+    mpa_id: str
+    name_sv: str
+    name_en: str | None
+
+
+class DocumentRead(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+    id: str
+    name: str
+    language: str
+    version_date: date | None
+    text: str | None
+
+
+class MedicationDetails(BaseModel):
+    """Substance and linked clinical documents for a single medication."""
+    substance: SubstanceRead | None
+    documents: list[DocumentRead]
 
 
 class MedicationRead(BaseModel):
@@ -17,6 +40,14 @@ class MedicationRead(BaseModel):
     form_name: str
     strength: str | None
     route: str | None
+    substance_name: str | None = None
+
+
+class MedicationHit(MedicationRead):
+    """A semantic-search result: a medication with its relevance score (1 = identical,
+    0 = unrelated), derived from the cosine similarity of the query and product vectors."""
+
+    score: float
 
 
 class MedicationPage(BaseModel):

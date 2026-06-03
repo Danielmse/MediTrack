@@ -1,3 +1,4 @@
+# Copyright 2026 Daniel Maturana — see LICENSE for terms.
 """create medications table
 
 Revision ID: ab8a332c79ab

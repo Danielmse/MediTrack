@@ -1,3 +1,4 @@
+# Copyright 2026 Daniel Maturana — see LICENSE for terms.
 from typing import Annotated
 
 from fastapi import Depends, HTTPException

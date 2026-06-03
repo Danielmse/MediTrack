@@ -1,4 +1,7 @@
+import pytest
 from httpx import AsyncClient
+
+from mediatrack_api.catalog.models import EMBEDDING_DIM
 
 BASE = "/api/v1/medications"
 
@@ -64,4 +67,30 @@ async def test_get_missing_returns_404(client: AsyncClient) -> None:
 
 async def test_invalid_limit_is_rejected(client: AsyncClient) -> None:
     res = await client.get(BASE, params={"limit": 0})
+    assert res.status_code == 422
+
+
+async def test_semantic_search_ranks_by_vector_similarity(
+    client: AsyncClient, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # The model isn't available in tests, so fake the query embedding — align it with the
+    # first seeded medication's vector (Alvedon, axis 0), which must then rank first.
+    query_vector = [0.0] * EMBEDDING_DIM
+    query_vector[0] = 1.0
+
+    async def fake_embed(texts: list[str], *, is_query: bool = False) -> list[list[float]]:
+        assert is_query  # the endpoint must embed the query on the query side
+        return [query_vector]
+
+    monkeypatch.setattr("mediatrack_api.catalog.embeddings.embed", fake_embed)
+    res = await client.get(f"{BASE}/search", params={"q": "medel mot feber"})
+    assert res.status_code == 200
+    hits = res.json()
+    assert hits[0]["name"] == "Alvedon"
+    assert hits[0]["score"] > 0.99  # identical vector → cosine similarity ≈ 1
+    assert hits[0]["score"] > hits[-1]["score"]  # ranked by descending relevance
+
+
+async def test_search_requires_a_query(client: AsyncClient) -> None:
+    res = await client.get(f"{BASE}/search")
     assert res.status_code == 422

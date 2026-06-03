@@ -1,3 +1,4 @@
+# Copyright 2026 Daniel Maturana — see LICENSE for terms.
 """enable pgvector extension
 
 Revision ID: ec885a878720

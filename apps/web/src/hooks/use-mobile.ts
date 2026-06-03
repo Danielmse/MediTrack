@@ -1,3 +1,4 @@
+// Copyright 2026 Daniel Maturana — see LICENSE for terms.
 import * as React from "react"
 
 const MOBILE_BREAKPOINT = 768
