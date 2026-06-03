@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import Link from "next/link"
+import { ChevronRightIcon } from "lucide-react"
 
 import { Card, CardContent } from "@/components/ui/card"
 
@@ -34,8 +35,12 @@ export default function HomePage() {
       <div className="flex flex-col items-center justify-center gap-12 px-6 py-20">
 
         {/* Logo + tagline */}
-        <div className="flex flex-col items-center gap-4 text-center">
-          <h1 className="text-6xl font-bold tracking-tight">Medi<span className="text-blue-900">Track</span></h1>
+        <div className="flex flex-col items-center gap-6 text-center">
+          <h1 className="text-6xl font-bold tracking-tight border-[4px] border-blue-900 px-2 py-1 inline-block">Medi<span className="text-blue-900">Track</span></h1>
+          <div className="flex items-center gap-3 w-full max-w-xl">
+            <div className="flex-1 h-px bg-border" />
+            <div className="flex-1 h-px bg-border" />
+          </div>
           <p className="text-sm text-muted-foreground max-w-xl leading-relaxed text-center">
             MediTrack is a medication catalog and ordering tool for hospital ward staff.
             Search retrieves and ranks products from the Swedish NPL register (Läkemedelsverket)
@@ -46,6 +51,13 @@ export default function HomePage() {
             intended to support diagnosis or treatment decisions. Ordering and stock data shown are
             synthetic and do not represent any real facility.
           </p>
+          <div className="flex items-center gap-3 w-full max-w-xl">
+            <div className="flex-1 h-px bg-border" />
+            <Link href="/info/scope" className="inline-flex items-center gap-0.5 text-sm text-muted-foreground hover:text-foreground transition-colors shrink-0">
+              Read more <ChevronRightIcon className="size-3.5" />
+            </Link>
+            <div className="flex-1 h-px bg-border" />
+          </div>
         </div>
 
         {/* Feature cards */}
@@ -54,9 +66,11 @@ export default function HomePage() {
             <Link key={f.href} href={f.href}>
               <Card className="h-full transition-colors hover:bg-accent cursor-pointer">
                 <CardContent className="pt-4 flex flex-col gap-3">
-                  <p className="font-medium">{f.title}</p>
+                  <p className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">{f.title}</p>
                   <p className="text-sm text-muted-foreground leading-relaxed flex-1">{f.description}</p>
-                  <span className="text-sm font-medium">View →</span>
+                  <span className="flex items-center gap-1 text-sm font-medium">
+                    View <ChevronRightIcon className="size-3.5" />
+                  </span>
                 </CardContent>
               </Card>
             </Link>

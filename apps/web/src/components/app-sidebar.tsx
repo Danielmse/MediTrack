@@ -33,7 +33,7 @@ export function AppSidebar(props: React.ComponentProps<typeof Sidebar>) {
               className="data-[slot=sidebar-menu-button]:p-1.5!"
               render={<Link href="/" />}
             >
-              <span className="text-base font-semibold">MediTrack</span>
+              <span className="text-base font-semibold border border-blue-900 px-1 py-px">Medi<span className="text-blue-900">Track</span></span>
             </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>
