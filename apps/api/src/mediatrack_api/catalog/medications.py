@@ -9,7 +9,7 @@ from ..deps import SessionDep, get_or_404
 from . import embeddings
 from .models import Document, Medication, MedicationDocument, Package, Substance
 from .schemas import (
-    DocumentRead,
+    DocumentReadWithText,
     MedicationDetails,
     MedicationHit,
     MedicationPage,
@@ -101,7 +101,10 @@ async def search_medications(
 ) -> list[MedicationHit]:
     """Semantically search medications, respecting the same filters as the list endpoint."""
     from sqlalchemy import exists, or_, text
-    [vector] = await embeddings.embed([q], is_query=True)
+    try:
+        [vector] = await embeddings.embed([q], is_query=True)
+    except Exception:
+        return []
     distance = Medication.embedding.cosine_distance(vector)
 
     stmt = (
@@ -155,7 +158,7 @@ async def get_medication_details(nplid: str, session: SessionDep) -> MedicationD
     ).all()
     return MedicationDetails(
         substance=substance,
-        documents=[DocumentRead.model_validate(d) for d in docs],
+        documents=[DocumentReadWithText.model_validate(d) for d in docs],
     )
 
 

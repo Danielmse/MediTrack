@@ -19,13 +19,16 @@ class DocumentRead(BaseModel):
     name: str
     language: str
     version_date: date | None
+
+
+class DocumentReadWithText(DocumentRead):
     text: str | None
 
 
 class MedicationDetails(BaseModel):
     """Substance and linked clinical documents for a single medication."""
     substance: SubstanceRead | None
-    documents: list[DocumentRead]
+    documents: list[DocumentReadWithText]
 
 
 class MedicationRead(BaseModel):
