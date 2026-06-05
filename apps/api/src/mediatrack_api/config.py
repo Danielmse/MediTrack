@@ -22,6 +22,7 @@ class Settings(BaseSettings):
     app_name: str = "MediTrack API"
     debug: bool = False
     api_v1_prefix: str = "/api/v1"
+    cors_origins: list[str] = []
 
 
 settings = Settings()
