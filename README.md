@@ -3,6 +3,8 @@
 **Medication management and ordering tool for Swedish care units (vårdenheter)** —
 built as a technical take-home for Medovia AB.
 
+**Live demo:** http://167.233.60.166
+
 ![MediTrack home page](docs/screenshot-home.png)
 
 ![MediTrack medication catalog](docs/screenshot-catalog.png)

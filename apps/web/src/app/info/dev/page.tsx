@@ -6,7 +6,7 @@ import { InfoTabs } from "@/components/info-tabs"
 
 export const metadata: Metadata = { title: "Info · Development" }
 
-function Section({ title, children }: { title: string; children: React.ReactNode }) {
+function Section({ title, children }: { title: string; children?: React.ReactNode }) {
   return (
     <section className="flex flex-col gap-2">
       <h2 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">{title}</h2>
