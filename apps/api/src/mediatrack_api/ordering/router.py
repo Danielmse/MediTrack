@@ -260,7 +260,7 @@ async def list_wards(
     session: SessionDep,
     region: Annotated[str | None, Query(description="Filter by region name")] = None,
     type: Annotated[str | None, Query(description="Filter by ward type")] = None,
-    limit: Annotated[int, Query(ge=1, le=500)] = 50,
+    limit: Annotated[int, Query(ge=1, le=100)] = 50,
     offset: Annotated[int, Query(ge=0)] = 0,
 ) -> WardPage:
     """List care units, optionally filtered by region and/or ward type."""
@@ -287,8 +287,13 @@ async def get_ward(ward_id: int, session: SessionDep) -> Ward:
 
 
 @router.get("/wards/{ward_id}/stock", response_model=list[StockCardRead])
-async def get_ward_stock(ward_id: int, session: SessionDep) -> list[StockCardRead]:
-    """List all stock cards for a care unit, ordered by package id."""
+async def get_ward_stock(
+    ward_id: int,
+    session: SessionDep,
+    limit: Annotated[int, Query(ge=1, le=100)] = 100,
+    offset: Annotated[int, Query(ge=0)] = 0,
+) -> list[StockCardRead]:
+    """List stock cards for a care unit, ordered by package id."""
     await get_or_404(session, Ward, ward_id, "ward not found")
     rows = (
         await session.execute(
@@ -297,6 +302,8 @@ async def get_ward_stock(ward_id: int, session: SessionDep) -> list[StockCardRea
             .join(Medication, Medication.nplid == Package.nplid, isouter=True)
             .where(StockCard.ward_id == ward_id)
             .order_by(StockCard.nplpackid)
+            .limit(limit)
+            .offset(offset)
         )
     ).all()
     result = []
@@ -313,7 +320,7 @@ async def get_ward_orders(
     ward_id: int,
     session: SessionDep,
     status: Annotated[str | None, Query(description="Filter by order status")] = None,
-    limit: Annotated[int, Query(ge=1, le=500)] = 50,
+    limit: Annotated[int, Query(ge=1, le=100)] = 50,
     offset: Annotated[int, Query(ge=0)] = 0,
 ) -> OrderPage:
     """List orders for a care unit, newest first."""
@@ -355,7 +362,7 @@ async def list_orders(
     ward_id: Annotated[int | None, Query(description="Filter by ward")] = None,
     supplier_id: Annotated[int | None, Query(description="Filter by supplier")] = None,
     status: Annotated[OrderStatus | None, Query(description="Filter by status")] = None,
-    limit: Annotated[int, Query(ge=1, le=500)] = 50,
+    limit: Annotated[int, Query(ge=1, le=100)] = 50,
     offset: Annotated[int, Query(ge=0)] = 0,
 ) -> OrderPage:
     """List orders with optional filters, newest first."""
@@ -481,7 +488,7 @@ async def get_ward_transactions(
     ward_id: int,
     session: SessionDep,
     nplpackid: Annotated[str | None, Query(description="Filter by package")] = None,
-    limit: Annotated[int, Query(ge=1, le=500)] = 100,
+    limit: Annotated[int, Query(ge=1, le=100)] = 100,
 ) -> Sequence[StockTransaction]:
     """Recent stock transactions for a ward, newest first."""
     await get_or_404(session, Ward, ward_id, "ward not found")
